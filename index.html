@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simpler Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f0f4f9;
+      color: #1f1f1f;
+    }
+    h1, h2, h3, .font-google {
+      font-family: 'Google Sans', 'Roboto', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #c4c7c5; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8e918f; }
+
+    .bubble-me {
+      background-color: #0b57d0;
+      color: #ffffff;
+      border-radius: 20px 20px 4px 20px;
+    }
+    .bubble-them {
+      background-color: #e9eef6;
+      color: #1f1f1f;
+      border-radius: 20px 20px 20px 4px;
+    }
+  </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col">
+
+  <!-- ==================== 1. AUTH SCREEN ==================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-[#f0f4f9] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-lg p-8 border border-[#e0e3e7]">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-[#0b57d0] flex items-center justify-center text-white mb-4 shadow-md">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold text-[#1f1f1f]">Simpler Talk</h1>
+        <p id="auth-subtitle" class="text-sm text-[#444746] mt-1">Sign in to message friends with your @handle</p>
+      </div>
+
+      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+      <!-- Google Sign-In -->
+      <button id="google-signin-btn" type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full border border-[#747775] hover:bg-[#f8fafd] transition font-medium text-sm text-[#1f1f1f] mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="relative flex py-2 items-center mb-4">
+        <div class="flex-grow border-t border-[#e0e3e7]"></div>
+        <span class="flex-shrink mx-3 text-xs text-[#747775] uppercase">or email</span>
+        <div class="flex-grow border-t border-[#e0e3e7]"></div>
+      </div>
+
+      <!-- Email / Password Form -->
+      <form id="email-auth-form" class="space-y-3">
+        <div>
+          <input id="auth-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm" />
+        </div>
+        <div>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Password (min. 6 characters)" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm" />
+        </div>
+        <button id="email-submit-btn" type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
+          Sign In
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-[#444746] mt-5">
+        <span id="auth-toggle-text">Don't have an account?</span>
+        <button id="auth-toggle-btn" type="button" class="text-[#0b57d0] font-semibold hover:underline ml-1">Create account</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PERMANENT @HANDLE ONBOARDING ==================== -->
+  <div id="handle-screen" class="hidden fixed inset-0 z-40 bg-[#f0f4f9] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-lg p-8 border border-[#e0e3e7]">
+      <div class="w-12 h-12 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-bold text-xl mb-4">@</div>
+      <h2 class="text-2xl font-bold text-[#1f1f1f]">Claim your permanent @handle</h2>
+      <p class="text-sm text-[#444746] mt-1">Friends will use this to find and message you. <strong>Once set, your @handle cannot be changed.</strong></p>
+
+      <div id="handle-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+
+      <form id="handle-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-[#444746] mb-1">Display Name</label>
+          <input id="setup-name" type="text" required maxlength="30" placeholder="e.g. Alex Rivera" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-[#444746] mb-1">Permanent @handle</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-4 text-[#444746] font-semibold">@</span>
+            <input id="setup-handle" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="alex_r" class="w-full pl-9 pr-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm lowercase" />
+          </div>
+          <p class="text-[11px] text-[#747775] mt-1">Letters, numbers, and underscores only (3–20 chars).</p>
+        </div>
+        <button id="claim-handle-btn" type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition">
+          Lock In @Handle & Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN GOOGLE MESSAGES INTERFACE ==================== -->
+  <div id="app-screen" class="hidden flex-1 flex h-full overflow-hidden">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="w-full md:w-96 bg-[#f8fafd] border-r border-[#e0e3e7] flex flex-col h-full">
+      <div class="p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0b57d0] text-white flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <span class="font-google text-xl font-medium text-[#1f1f1f]">Simpler Talk</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="my-profile-badge" class="px-3 py-1.5 rounded-full bg-[#e9eef6] text-xs font-medium text-[#041e49] truncate max-w-[140px]" title="Permanent @handle">@loading</div>
+          <button id="signout-btn" title="Sign Out" class="p-2 rounded-full hover:bg-[#e9eef6] text-[#444746] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-4 pb-3">
+        <button id="trigger-add-friend-bar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#e9eef6] hover:bg-[#dfe5ef] text-left text-sm text-[#444746] transition">
+          <svg class="w-4 h-4 text-[#444746]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+          <span>Find or add friend by @handle...</span>
+        </button>
+      </div>
+
+      <div class="px-4 flex gap-2 border-b border-[#e0e3e7] pb-2">
+        <button id="tab-chats" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]">Chats</button>
+        <button id="tab-friends" class="px-4 py-1.5 rounded-full text-xs font-medium text-[#444746] hover:bg-[#e9eef6]">Friends (<span id="friends-count">0</span>)</button>
+      </div>
+
+      <div id="sidebar-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+
+      <div class="p-4 flex justify-end">
+        <button id="fab-start-chat" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#c2e7ff] hover:bg-[#b3dcfd] text-[#001d35] font-google font-medium text-sm shadow-md transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Start chat / Add friend
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Chat Area -->
+    <main id="chat-pane" class="hidden md:flex flex-1 flex-col bg-white h-full">
+      <header class="h-16 px-4 border-b border-[#e0e3e7] flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <button id="mobile-back-btn" class="md:hidden p-2 rounded-full hover:bg-[#f0f4f9]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div id="chat-avatar" class="w-10 h-10 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm">#</div>
+          <div>
+            <h2 id="chat-title" class="font-google font-semibold text-base text-[#1f1f1f]">Global Lobby</h2>
+            <p id="chat-subtitle" class="text-xs text-[#444746]">RCS chat • Everyone</p>
+          </div>
+        </div>
+        <button id="chat-friend-action-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] transition">+ Add Friend</button>
+      </header>
+
+      <div id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-white"></div>
+
+      <form id="message-form" class="p-3 bg-white border-t border-[#e0e3e7] flex items-center gap-2">
+        <input id="message-input" type="text" autocomplete="off" placeholder="RCS message" class="flex-1 px-5 py-3 rounded-full bg-[#f0f4f9] focus:bg-[#e9eef6] focus:outline-none text-sm text-[#1f1f1f]" />
+        <button type="submit" class="w-11 h-11 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white flex items-center justify-center transition shadow-sm">
+          <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- ==================== 4. ADD FRIEND / @HANDLE DIRECTORY MODAL ==================== -->
+  <div id="add-friend-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-google text-lg font-bold text-[#1f1f1f]">Find People by @Handle</h3>
+        <button id="close-modal-btn" class="p-1.5 rounded-full hover:bg-[#f0f4f9] text-[#444746]">✕</button>
+      </div>
+      <div class="relative mb-4">
+        <span class="absolute left-4 top-3 text-[#444746] font-semibold text-sm">@</span>
+        <input id="directory-search-input" type="text" placeholder="Type a handle (e.g. alex_r)" class="w-full pl-8 pr-4 py-2.5 rounded-full bg-[#f0f4f9] focus:outline-none text-sm" />
+      </div>
+      <div id="directory-results" class="max-h-72 overflow-y-auto divide-y divide-[#f0f4f9]"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, addDoc, onSnapshot, orderBy, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const PROTECT_URL = "https://therealdev123.github.io/simplertalk/protect";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCarfOyuKjX25LwO3M3G0I909mr89FhTRA",
+      authDomain: "simpler-talk.firebaseapp.com",
+      projectId: "simpler-talk",
+      storageBucket: "simpler-talk.firebasestorage.app",
+      messagingSenderId: "1045334950117",
+      appId: "1:1045334950117:web:8869f3ec83183aba9d540c",
+      measurementId: "G-91J6NGS222"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let currentUserProfile = null;
+    let allUsers = [];
+    let activeTab = "chats";
+    let activeRoomId = "global_lobby";
+    let activePeer = null;
+    let unsubscribeMessages = null;
+    let isSignUpMode = false;
+
+    const authScreen = document.getElementById("auth-screen");
+    const handleScreen = document.getElementById("handle-screen");
+    const appScreen = document.getElementById("app-screen");
+    const authError = document.getElementById("auth-error");
+
+    function redirectToProtect(action) {
+      window.location.href = `${PROTECT_URL}?action=${encodeURIComponent(action)}`;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const verifiedAction = urlParams.get("verified");
+    if (verifiedAction === "login") {
+      sessionStorage.setItem("st_login_verified", "true");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (verifiedAction === "add_friend") {
+      sessionStorage.setItem("st_add_friend_verified", "true");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    document.getElementById("auth-toggle-btn").addEventListener("click", () => {
+      isSignUpMode = !isSignUpMode;
+      document.getElementById("email-submit-btn").textContent = isSignUpMode ? "Create Account" : "Sign In";
+      document.getElementById("auth-toggle-text").textContent = isSignUpMode ? "Already have an account?" : "Don't have an account?";
+      document.getElementById("auth-toggle-btn").textContent = isSignUpMode ? "Sign In" : "Create account";
+      authError.classList.add("hidden");
+    });
+
+    document.getElementById("google-signin-btn").addEventListener("click", async () => {
+      authError.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, googleProvider);
+        sessionStorage.removeItem("st_login_verified");
+        redirectToProtect("login");
+      } catch (err) {
+        authError.textContent = err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("email-auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.classList.add("hidden");
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+
+      try {
+        if (isSignUpMode) {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        sessionStorage.removeItem("st_login_verified");
+        redirectToProtect("login");
+      } catch (err) {
+        authError.textContent = err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null;
+        currentUserProfile = null;
+        authScreen.classList.remove("hidden");
+        handleScreen.classList.add("hidden");
+        appScreen.classList.add("hidden");
+        return;
+      }
+
+      currentUser = user;
+
+      if (sessionStorage.getItem("st_login_verified") !== "true") {
+        redirectToProtect("login");
+        return;
+      }
+
+      authScreen.classList.add("hidden");
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      if (!userSnap.exists() || !userSnap.data().handle) {
+        document.getElementById("setup-name").value = user.displayName || "";
+        handleScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+      } else {
+        currentUserProfile = userSnap.data();
+        enterApp();
+      }
+    });
+
+    document.getElementById("handle-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const handleError = document.getElementById("handle-error");
+      handleError.classList.add("hidden");
+
+      const displayName = document.getElementById("setup-name").value.trim();
+      const rawHandle = document.getElementById("setup-handle").value.trim().toLowerCase();
+
+      if (!/^[a-z0-9_]{3,20}$/.test(rawHandle)) {
+        handleError.textContent = "Handle must be 3-20 characters using only letters, numbers, or underscores.";
+        handleError.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const q = query(collection(db, "users"), where("handle", "==", rawHandle));
+        const existing = await getDocs(q);
+        if (!existing.empty) {
+          handleError.textContent = `@${rawHandle} is already taken. Choose another handle.`;
+          handleError.classList.remove("hidden");
+          return;
+        }
+
+        const profileData = {
+          uid: currentUser.uid,
+          displayName,
+          handle: rawHandle,
+          friends: [],
+          createdAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "users", currentUser.uid), profileData);
+        currentUserProfile = profileData;
+        handleScreen.classList.add("hidden");
+        enterApp();
+      } catch (err) {
+        handleError.textContent = err.message;
+        handleError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("signout-btn").addEventListener("click", () => {
+      signOut(auth);
+      sessionStorage.clear();
+    });
+
+    function enterApp() {
+      appScreen.classList.remove("hidden");
+      document.getElementById("my-profile-badge").textContent = `@${currentUserProfile.handle}`;
+
+      onSnapshot(doc(db, "users", currentUser.uid), (snap) => {
+        if (snap.exists()) {
+          currentUserProfile = snap.data();
+          document.getElementById("friends-count").textContent = (currentUserProfile.friends || []).length;
+          renderSidebar();
+          updateFriendActionButton();
+        }
+      });
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        allUsers = snap.docs.map(d => d.data()).filter(u => u.uid !== currentUser.uid && u.handle);
+        renderSidebar();
+        renderDirectory(document.getElementById("directory-search-input").value);
+      });
+
+      openRoom("global_lobby", null);
+
+      if (sessionStorage.getItem("st_add_friend_verified") === "true") {
+        sessionStorage.removeItem("st_add_friend_verified");
+        document.getElementById("add-friend-modal").classList.remove("hidden");
+        document.getElementById("directory-search-input").focus();
+      }
+    }
+
+    function handleOpenAddFriend() {
+      redirectToProtect("add_friend");
+    }
+
+    document.getElementById("fab-start-chat").addEventListener("click", handleOpenAddFriend);
+    document.getElementById("trigger-add-friend-bar").addEventListener("click", handleOpenAddFriend);
+    document.getElementById("close-modal-btn").addEventListener("click", () => {
+      document.getElementById("add-friend-modal").classList.add("hidden");
+    });
+
+    document.getElementById("directory-search-input").addEventListener("input", (e) => {
+      renderDirectory(e.target.value);
+    });
+
+    function renderDirectory(filterText = "") {
+      const container = document.getElementById("directory-results");
+      const term = filterText.toLowerCase().replace(/^@/, "").trim();
+      const filtered = allUsers.filter(u =>
+        u.handle.includes(term) || (u.displayName && u.displayName.toLowerCase().includes(term))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#747775] py-6 text-center">No users found matching "@${term}"</p>`;
+        return;
+      }
+
+      const myFriends = currentUserProfile?.friends || [];
+      container.innerHTML = filtered.map(u => {
+        const isFriend = myFriends.includes(u.uid);
+        return `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-bold text-xs uppercase">${u.handle.slice(0, 2)}</div>
+              <div class="truncate">
+                <p class="text-sm font-medium text-[#1f1f1f] truncate">${escapeHtml(u.displayName || u.handle)}</p>
+                <p class="text-xs text-[#444746]">@${escapeHtml(u.handle)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button data-toggle-friend="${u.uid}" class="px-3 py-1.5 rounded-full text-xs font-medium ${isFriend ? 'bg-[#e9eef6] text-[#1f1f1f]' : 'bg-[#d3e3fd] text-[#041e49]'}">
+                ${isFriend ? 'Added ✓' : '+ Friend'}
+              </button>
+              <button data-dm-uid="${u.uid}" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white">Message</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-toggle-friend]").forEach(btn => {
+        btn.addEventListener("click", () => toggleFriend(btn.dataset.toggleFriend));
+      });
+      container.querySelectorAll("[data-dm-uid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const peer = allUsers.find(u => u.uid === btn.dataset.dmUid);
+          if (peer) {
+            document.getElementById("add-friend-modal").classList.add("hidden");
+            startDirectChat(peer);
+          }
+        });
+      });
+    }
+
+    async function toggleFriend(targetUid) {
+      const myRef = doc(db, "users", currentUser.uid);
+      const isFriend = (currentUserProfile.friends || []).includes(targetUid);
+      await updateDoc(myRef, {
+        friends: isFriend ? arrayRemove(targetUid) : arrayUnion(targetUid)
+      });
+    }
+
+    document.getElementById("tab-chats").addEventListener("click", () => {
+      activeTab = "chats";
+      document.getElementById("tab-chats").className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]";
+      document.getElementById("tab-friends").className = "px-4 py-1.5 rounded-full text-xs font-medium text-[#444746] hover:bg-[#e9eef6]";
+      renderSidebar();
+    });
+
+    document.getElementById("tab-friends").addEventListener("click", () => {
+      activeTab = "friends";
+      document.getElementById("tab-friends").className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]";
+      document.getElementById("tab-chats").className = "px-4 py-1.5 rounded-full text-xs font-medium text-[#444746] hover:bg-[#e9eef6]";
+      renderSidebar();
+    });
+
+    function renderSidebar() {
+      const list = document.getElementById("sidebar-list");
+      const myFriends = currentUserProfile?.friends || [];
+
+      if (activeTab === "friends") {
+        const friendUsers = allUsers.filter(u => myFriends.includes(u.uid));
+        if (friendUsers.length === 0) {
+          list.innerHTML = `<div class="p-6 text-center text-xs text-[#747775]">No friends added yet. Click <strong>Start chat / Add friend</strong> below to find people by @handle.</div>`;
+          return;
+        }
+        list.innerHTML = friendUsers.map(u => `
+          <button data-peer-uid="${u.uid}" class="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-[#e9eef6] transition text-left">
+            <div class="w-11 h-11 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm uppercase">${u.handle.slice(0, 2)}</div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm text-[#1f1f1f] truncate">${escapeHtml(u.displayName)}</p>
+              <p class="text-xs text-[#444746] truncate">@${escapeHtml(u.handle)}</p>
+            </div>
+          </button>
+        `).join("");
+
+        list.querySelectorAll("[data-peer-uid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const peer = allUsers.find(u => u.uid === btn.dataset.peerUid);
+            if (peer) startDirectChat(peer);
+          });
+        });
+      } else {
+        const dmUsers = allUsers.filter(u => myFriends.includes(u.uid));
+        list.innerHTML = `
+          <button id="room-global-btn" class="w-full flex items-center gap-3 p-3 rounded-2xl ${activeRoomId === 'global_lobby' ? 'bg-[#d3e3fd]' : 'hover:bg-[#e9eef6]'} transition text-left">
+            <div class="w-11 h-11 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold">#</div>
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-sm text-[#1f1f1f]">Global Lobby</p>
+              <p class="text-xs text-[#444746] truncate">Public group chat</p>
+            </div>
+          </button>
+          ${dmUsers.map(u => {
+            const roomId = [currentUser.uid, u.uid].sort().join("_");
+            const isSelected = activeRoomId === roomId;
+            return `
+              <button data-peer-uid="${u.uid}" class="w-full flex items-center gap-3 p-3 rounded-2xl ${isSelected ? 'bg-[#d3e3fd]' : 'hover:bg-[#e9eef6]'} transition text-left">
+                <div class="w-11 h-11 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm uppercase">${u.handle.slice(0, 2)}</div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-medium text-sm text-[#1f1f1f] truncate">${escapeHtml(u.displayName)}</p>
+                  <p class="text-xs text-[#444746] truncate">@${escapeHtml(u.handle)}</p>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        `;
+
+        document.getElementById("room-global-btn").addEventListener("click", () => openRoom("global_lobby", null));
+        list.querySelectorAll("[data-peer-uid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const peer = allUsers.find(u => u.uid === btn.dataset.peerUid);
+            if (peer) startDirectChat(peer);
+          });
+        });
+      }
+    }
+
+    function openRoom(roomId, peer) {
+      activeRoomId = roomId;
+      activePeer = peer;
+
+      if (peer) {
+        document.getElementById("chat-title").textContent = peer.displayName;
+        document.getElementById("chat-subtitle").textContent = `@${peer.handle} • Direct Message`;
+        document.getElementById("chat-avatar").textContent = peer.handle.slice(0, 2).toUpperCase();
+      } else {
+        document.getElementById("chat-title").textContent = "Global Lobby";
+        document.getElementById("chat-subtitle").textContent = "RCS chat • Everyone";
+        document.getElementById("chat-avatar").textContent = "#";
+      }
+
+      updateFriendActionButton();
+      renderSidebar();
+
+      if (unsubscribeMessages) unsubscribeMessages();
+
+      const q = query(collection(db, "messages", activeRoomId, "chats"), orderBy("createdAt", "asc"));
+      unsubscribeMessages = onSnapshot(q, (snapshot) => {
+        const container = document.getElementById("messages-container");
+        const msgs = snapshot.docs.map(d => d.data());
+
+        if (msgs.length === 0) {
+          container.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#747775]">No messages here yet. Say hello!</div>`;
+          return;
+        }
+
+        container.innerHTML = msgs.map(m => {
+          const isMe = m.uid === currentUser.uid;
+          const timeStr = m.createdAt ? new Date(m.createdAt.toDate()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+          return `
+            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} mb-2">
+              ${!isMe && activeRoomId === 'global_lobby' ? `<span class="text-[10px] text-[#747775] ml-3 mb-0.5">@${escapeHtml(m.handle || 'user')}</span>` : ''}
+              <div class="max-w-[75%] px-4 py-2.5 text-sm ${isMe ? 'bubble-me' : 'bubble-them'}">
+                ${escapeHtml(m.text)}
+              </div>
+              <span class="text-[10px] text-[#747775] mt-1 mx-2">${timeStr}</span>
+            </div>
+          `;
+        }).join("");
+        container.scrollTop = container.scrollHeight;
+      });
+    }
+
+    function startDirectChat(peer) {
+      const roomId = [currentUser.uid, peer.uid].sort().join("_");
+      openRoom(roomId, peer);
+    }
+
+    function updateFriendActionButton() {
+      const btn = document.getElementById("chat-friend-action-btn");
+      if (!activePeer) {
+        btn.classList.add("hidden");
+        return;
+      }
+      btn.classList.remove("hidden");
+      const isFriend = (currentUserProfile?.friends || []).includes(activePeer.uid);
+      btn.textContent = isFriend ? "✓ Friend" : "+ Add Friend";
+    }
+
+    document.getElementById("chat-friend-action-btn").addEventListener("click", async () => {
+      if (!activePeer) return;
+      await toggleFriend(activePeer.uid);
+    });
+
+    document.getElementById("message-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("message-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      try {
+        await addDoc(collection(db, "messages", activeRoomId, "chats"), {
+          uid: currentUser.uid,
+          handle: currentUserProfile.handle,
+          text,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Error sending message:", err);
+      }
+    });
+
+    document.getElementById("mobile-back-btn").addEventListener("click", () => {
+      document.getElementById("chat-pane").classList.add("hidden");
+      document.getElementById("sidebar").classList.remove("hidden");
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>

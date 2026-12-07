@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Verification - Simpler Talk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc"></script>
+  <style>
+    body { font-family: 'Roboto', sans-serif; background-color: #f0f4f9; color: #1f1f1f; }
+    h1, h2, h3 { font-family: 'Google Sans', sans-serif; }
+  </style>
+</head>
+<body class="h-screen flex items-center justify-center p-4">
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-lg p-8 border border-[#e0e3e7] text-center">
+    <div class="w-14 h-14 rounded-2xl bg-[#0b57d0] text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+    </div>
+    <h1 class="text-2xl font-bold text-[#1f1f1f] mb-2">Security Check</h1>
+    <p id="protect-desc" class="text-sm text-[#444746] mb-6">Please complete the verification to continue to Simpler Talk.</p>
+
+    <div id="status-box" class="p-4 rounded-2xl bg-[#f8fafd] border border-[#e0e3e7] text-sm text-[#444746] mb-6">
+      Verifying browser integrity...
+    </div>
+
+    <button id="verify-btn" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
+      Verify & Continue
+    </button>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const action = urlParams.get("action") || "login";
+
+    const descEl = document.getElementById("protect-desc");
+    const statusBox = document.getElementById("status-box");
+    const verifyBtn = document.getElementById("verify-btn");
+
+    if (action === "add_friend") {
+      descEl.textContent = "Please complete the security check to open Add Friend.";
+    }
+
+    verifyBtn.addEventListener("click", () => {
+      statusBox.textContent = "Running reCAPTCHA Enterprise verification...";
+      grecaptcha.enterprise.ready(async () => {
+        try {
+          const token = await grecaptcha.enterprise.execute('6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc', { action: action.toUpperCase() });
+          
+          if (token) {
+            statusBox.textContent = "Verification successful! Redirecting...";
+            statusBox.classList.add("bg-green-50", "text-green-700", "border-green-200");
+            
+            setTimeout(() => {
+              window.location.href = `https://therealdev123.github.io/simplertalk/?verified=${encodeURIComponent(action)}`;
+            }, 1000);
+          } else {
+            throw new Error("Verification failed token generation.");
+          }
+        } catch (err) {
+          statusBox.textContent = "Verification error: " + err.message;
+          statusBox.classList.add("bg-red-50", "text-red-700", "border-red-200");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
