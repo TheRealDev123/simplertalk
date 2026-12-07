@@ -3,29 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security Verification - Simpler Talk</title>
+  <title>Security Check - Simpler Talk</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc"></script>
   <style>
     body { font-family: 'Roboto', sans-serif; background-color: #f0f4f9; color: #1f1f1f; }
     h1, h2, h3 { font-family: 'Google Sans', sans-serif; }
+
+    /* Custom Animated Checkmark */
+    .checkmark-circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      stroke-width: 2.5;
+      stroke-miterlimit: 10;
+      stroke: #16a34a;
+      fill: none;
+      animation: stroke 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+    .checkmark-check {
+      transform-origin: 50% 50%;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      stroke: #16a34a;
+      stroke-width: 3;
+      fill: none;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+    }
+    @keyframes stroke {
+      100% { stroke-dashoffset: 0; }
+    }
   </style>
 </head>
 <body class="h-screen flex items-center justify-center p-4">
-  <div class="bg-white w-full max-w-md rounded-3xl shadow-lg p-8 border border-[#e0e3e7] text-center">
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-8 border border-[#e0e3e7] text-center">
     <div class="w-14 h-14 rounded-2xl bg-[#0b57d0] text-white flex items-center justify-center mx-auto mb-4 shadow-md">
-      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-    </div>
-    <h1 class="text-2xl font-bold text-[#1f1f1f] mb-2">Security Check</h1>
-    <p id="protect-desc" class="text-sm text-[#444746] mb-6">Please complete the verification to continue to Simpler Talk.</p>
-
-    <div id="status-box" class="p-4 rounded-2xl bg-[#f8fafd] border border-[#e0e3e7] text-sm text-[#444746] mb-6">
-      Verifying browser integrity...
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
     </div>
 
-    <button id="verify-btn" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
-      Verify & Continue
+    <h1 class="text-2xl font-bold text-[#1f1f1f] mb-1">Security Verification</h1>
+    <p id="protect-desc" class="text-sm text-[#444746] mb-6">Check the box below to verify you are human and continue to Simpler Talk.</p>
+
+    <!-- Standard Website-Style Captcha Checkbox Box -->
+    <div id="captcha-box" class="mx-auto mb-6 p-4 rounded-2xl bg-[#f8fafd] border border-[#d3d7de] flex items-center justify-between shadow-2xs select-none">
+      <label class="flex items-center gap-3.5 cursor-pointer">
+        <!-- Interactive Checkbox Container -->
+        <div id="checkbox-trigger" role="checkbox" aria-checked="false" tabindex="0" class="w-7 h-7 rounded-md border-2 border-[#747775] bg-white hover:border-[#0b57d0] flex items-center justify-center transition">
+          <!-- Spinner (shown while verifying) -->
+          <svg id="captcha-spinner" class="hidden w-5 h-5 text-[#0b57d0] animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <!-- Animated Green Checkmark (shown once verified) -->
+          <svg id="captcha-check" class="hidden w-6 h-6" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="24"/>
+            <path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <span id="captcha-label" class="text-sm font-medium text-[#1f1f1f]">I'm not a robot</span>
+      </label>
+
+      <!-- reCAPTCHA Branding Badge -->
+      <div class="flex flex-col items-center text-[9px] text-[#747775] leading-tight">
+        <svg class="w-6 h-6 mb-0.5 text-[#0b57d0]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.93V19a1 1 0 01-2 0v-2.07A8 8 0 014.07 11H6a6 6 0 0011.92 1H20a8 8 0 01-7 4.93z"/></svg>
+        <span class="font-semibold">reCAPTCHA</span>
+        <span>Privacy - Terms</span>
+      </div>
+    </div>
+
+    <p id="error-msg" class="hidden text-xs text-red-600 mb-4"></p>
+
+    <!-- Continue Button (Disabled until checkbox shows the check) -->
+    <button id="continue-btn" disabled class="w-full py-3 rounded-full bg-[#0b57d0] text-white font-medium text-sm transition shadow-sm opacity-40 cursor-not-allowed">
+      Continue
     </button>
   </div>
 
@@ -34,34 +84,72 @@
     const action = urlParams.get("action") || "login";
 
     const descEl = document.getElementById("protect-desc");
-    const statusBox = document.getElementById("status-box");
-    const verifyBtn = document.getElementById("verify-btn");
+    const checkboxTrigger = document.getElementById("checkbox-trigger");
+    const spinner = document.getElementById("captcha-spinner");
+    const checkIcon = document.getElementById("captcha-check");
+    const captchaLabel = document.getElementById("captcha-label");
+    const continueBtn = document.getElementById("continue-btn");
+    const errorMsg = document.getElementById("error-msg");
+
+    let isVerified = false;
+    let isVerifying = false;
 
     if (action === "add_friend") {
-      descEl.textContent = "Please complete the security check to open Add Friend.";
+      descEl.textContent = "Check the box below to verify and open Add Friends.";
     }
 
-    verifyBtn.addEventListener("click", () => {
-      statusBox.textContent = "Running reCAPTCHA Enterprise verification...";
+    function runVerification() {
+      if (isVerified || isVerifying) return;
+      isVerifying = true;
+      errorMsg.classList.add("hidden");
+
+      // Show spinner inside checkbox
+      checkboxTrigger.classList.add("border-transparent");
+      spinner.classList.remove("hidden");
+      captchaLabel.textContent = "Verifying...";
+
       grecaptcha.enterprise.ready(async () => {
         try {
           const token = await grecaptcha.enterprise.execute('6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc', { action: action.toUpperCase() });
-          
-          if (token) {
-            statusBox.textContent = "Verification successful! Redirecting...";
-            statusBox.classList.add("bg-green-50", "text-green-700", "border-green-200");
-            
-            setTimeout(() => {
-              window.location.href = `https://therealdev123.github.io/simplertalk/?verified=${encodeURIComponent(action)}`;
-            }, 1000);
-          } else {
-            throw new Error("Verification failed token generation.");
-          }
+          if (!token) throw new Error("Verification token missing.");
+
+          setTimeout(() => {
+            spinner.classList.add("hidden");
+            checkIcon.classList.remove("hidden");
+            checkboxTrigger.setAttribute("aria-checked", "true");
+            captchaLabel.textContent = "Verified";
+            captchaLabel.classList.add("text-green-700", "font-semibold");
+
+            isVerified = true;
+            isVerifying = false;
+
+            // Enable the Continue button now that the check is shown
+            continueBtn.disabled = false;
+            continueBtn.classList.remove("opacity-40", "cursor-not-allowed");
+            continueBtn.classList.add("hover:bg-[#0842a0]", "cursor-pointer");
+          }, 650);
         } catch (err) {
-          statusBox.textContent = "Verification error: " + err.message;
-          statusBox.classList.add("bg-red-50", "text-red-700", "border-red-200");
+          isVerifying = false;
+          spinner.classList.add("hidden");
+          checkboxTrigger.classList.remove("border-transparent");
+          captchaLabel.textContent = "I'm not a robot";
+          errorMsg.textContent = "Verification failed. Please try checking the box again.";
+          errorMsg.classList.remove("hidden");
         }
       });
+    }
+
+    checkboxTrigger.addEventListener("click", runVerification);
+    checkboxTrigger.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        runVerification();
+      }
+    });
+
+    continueBtn.addEventListener("click", () => {
+      if (!isVerified) return;
+      window.location.href = `https://therealdev123.github.io/simplertalk/?verified=${encodeURIComponent(action)}`;
     });
   </script>
 </body>
