@@ -75,7 +75,6 @@
       border-radius: 20px 20px 20px 4px;
     }
 
-    /* Typing bounce dots */
     .typing-dot {
       animation: typingBounce 1.4s infinite ease-in-out both;
     }
@@ -89,7 +88,7 @@
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
 
-  <!-- ==================== 1. AUTH SCREEN ==================== -->
+  <!-- ==================== 1. AUTH SCREEN (SIGN IN / CREATE ACCOUNT) ==================== -->
   <div id="auth-screen" class="fixed inset-0 z-50 bg-[#f0f4f9] flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-8 border border-[#e0e3e7] my-auto">
       <div class="flex flex-col items-center text-center mb-6">
@@ -99,89 +98,106 @@
           </svg>
         </div>
         <h1 class="text-2xl font-bold text-[#1f1f1f]">Simpler Talk</h1>
-        <p id="auth-subtitle" class="text-sm text-[#444746] mt-1">Sign in to message friends with your @handle</p>
+        <p id="auth-subtitle" class="text-sm text-[#444746] mt-1">Sign in to message friends with your @simple</p>
       </div>
 
       <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
 
-      <!-- Google Sign-In -->
-      <button id="google-signin-btn" type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full border border-[#747775] hover:bg-[#f8fafd] transition font-medium text-sm text-[#1f1f1f] mb-4">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-        </svg>
-        Continue with Google
-      </button>
+      <!-- SIGN IN VIEW -->
+      <div id="signin-view">
+        <button id="google-signin-btn" type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full border border-[#747775] hover:bg-[#f8fafd] transition font-medium text-sm text-[#1f1f1f] mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          Continue with Google
+        </button>
 
-      <div class="relative flex py-2 items-center mb-4">
-        <div class="flex-grow border-t border-[#e0e3e7]"></div>
-        <span class="flex-shrink mx-3 text-xs text-[#747775] uppercase">or email</span>
-        <div class="flex-grow border-t border-[#e0e3e7]"></div>
+        <div class="relative flex py-2 items-center mb-4">
+          <div class="flex-grow border-t border-[#e0e3e7]"></div>
+          <span class="flex-shrink mx-3 text-xs text-[#747775] uppercase">or email</span>
+          <div class="flex-grow border-t border-[#e0e3e7]"></div>
+        </div>
+
+        <form id="signin-form" class="space-y-3">
+          <div>
+            <input id="signin-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          </div>
+          <div>
+            <input id="signin-password" type="password" required minlength="6" placeholder="Password" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
+            Sign In
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-[#444746] mt-5">
+          Don't have an account?
+          <button id="go-to-signup-btn" type="button" class="text-[#0b57d0] font-semibold hover:underline ml-1">Create account</button>
+        </p>
       </div>
 
-      <!-- Email / Password Form -->
-      <form id="email-auth-form" class="space-y-3">
-        <div>
-          <input id="auth-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
-        </div>
-        <div>
-          <input id="auth-password" type="password" required minlength="6" placeholder="Password (min. 6 characters)" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
-        </div>
-        <button id="email-submit-btn" type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
-          Sign In
-        </button>
-      </form>
+      <!-- CREATE ACCOUNT VIEW (Name -> @simple -> Email -> Password) -->
+      <div id="signup-view" class="hidden">
+        <form id="signup-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-[#444746] mb-1">Name</label>
+            <input id="signup-name" type="text" required maxlength="30" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#444746] mb-1">@simple</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-4 text-[#444746] font-semibold">@</span>
+              <input id="signup-simple" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="your_simple" class="w-full pl-9 pr-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm lowercase text-[#1f1f1f]" />
+            </div>
+            <p class="text-[11px] text-[#747775] mt-1">Letters, numbers, and underscores only (permanent).</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#444746] mb-1">Email</label>
+            <input id="signup-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#444746] mb-1">Password</label>
+            <input id="signup-password" type="password" required minlength="6" placeholder="Password (min. 6 characters)" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm mt-2">
+            Create Account
+          </button>
+        </form>
 
-      <p class="text-center text-xs text-[#444746] mt-5">
-        <span id="auth-toggle-text">Don't have an account?</span>
-        <button id="auth-toggle-btn" type="button" class="text-[#0b57d0] font-semibold hover:underline ml-1">Create account</button>
-      </p>
+        <p class="text-center text-xs text-[#444746] mt-5">
+          Already have an account?
+          <button id="go-to-signin-btn" type="button" class="text-[#0b57d0] font-semibold hover:underline ml-1">Sign In</button>
+        </p>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== 2. PERMANENT @HANDLE & LOCATION ONBOARDING ==================== -->
-  <div id="handle-screen" class="hidden fixed inset-0 z-40 bg-[#f0f4f9] flex items-center justify-center p-4 overflow-y-auto">
+  <!-- ==================== 2. GOOGLE SIGN-IN @SIMPLE SETUP (ONLY IF NEW GOOGLE USER) ==================== -->
+  <div id="simple-setup-screen" class="hidden fixed inset-0 z-40 bg-[#f0f4f9] flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-8 border border-[#e0e3e7] my-auto">
       <div class="w-12 h-12 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-bold text-xl mb-4">@</div>
-      <h2 class="text-2xl font-bold text-[#1f1f1f]">Set up your Simpler Talk profile</h2>
-      <p class="text-sm text-[#444746] mt-1">Claim your permanent @handle. <strong>Once set, your @handle cannot be changed.</strong></p>
+      <h2 class="text-2xl font-bold text-[#1f1f1f]">Claim your @simple</h2>
+      <p class="text-sm text-[#444746] mt-1">Set your display name and permanent @simple to finish setting up your profile.</p>
 
-      <div id="handle-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
+      <div id="simple-setup-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs"></div>
 
-      <form id="handle-form" class="mt-5 space-y-4">
+      <form id="simple-setup-form" class="mt-5 space-y-4">
         <div>
-          <label class="block text-xs font-medium text-[#444746] mb-1">Display Name</label>
-          <input id="setup-name" type="text" required maxlength="30" placeholder="e.g. Alex Rivera" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+          <label class="block text-xs font-medium text-[#444746] mb-1">Name</label>
+          <input id="google-setup-name" type="text" required maxlength="30" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-[#444746] mb-1">Permanent @handle</label>
+          <label class="block text-xs font-medium text-[#444746] mb-1">@simple</label>
           <div class="relative flex items-center">
             <span class="absolute left-4 text-[#444746] font-semibold">@</span>
-            <input id="setup-handle" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="alex_r" class="w-full pl-9 pr-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm lowercase text-[#1f1f1f]" />
-          </div>
-          <p class="text-[11px] text-[#747775] mt-1">Letters, numbers, and underscores only (3–20 chars).</p>
-        </div>
-
-        <!-- Optional Nearby Location Permission -->
-        <div class="p-3.5 rounded-2xl bg-[#f8fafd] border border-[#e0e3e7]">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-xs font-semibold text-[#1f1f1f] flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                Nearby Friends Discovery
-              </p>
-              <p id="location-status-text" class="text-[11px] text-[#444746] mt-0.5">Allow location to see recommended friends in your area.</p>
-            </div>
-            <button id="enable-location-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-[#d3e3fd] hover:bg-[#c2d7fa] text-[#041e49] text-xs font-medium transition">
-              Allow
-            </button>
+            <input id="google-setup-simple" type="text" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" placeholder="your_simple" class="w-full pl-9 pr-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm lowercase text-[#1f1f1f]" />
           </div>
         </div>
-
-        <button id="claim-handle-btn" type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
-          Lock In @Handle & Continue
+        <button type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white font-medium text-sm transition shadow-sm">
+          Save & Enter Simpler Talk
         </button>
       </form>
     </div>
@@ -194,18 +210,22 @@
     <aside id="sidebar" class="w-full md:w-96 flex flex-col h-full border-r" style="background-color: var(--bg-sidebar); border-color: var(--border-color);">
       <!-- Top App Bar -->
       <div class="px-4 pt-4 pb-2 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-[#0b57d0] text-white flex items-center justify-center shadow-sm">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <button id="open-my-profile-btn" class="flex items-center gap-2.5 text-left hover:opacity-85 transition">
+          <div class="w-9 h-9 rounded-xl bg-[#0b57d0] text-white flex items-center justify-center shadow-sm font-bold text-xs uppercase" id="my-avatar-badge">
+            ST
           </div>
           <div>
             <span class="font-google text-lg font-bold tracking-tight block leading-none" style="color: var(--text-primary);">Simpler Talk</span>
             <span id="my-profile-badge" class="text-[11px] font-medium" style="color: var(--text-secondary);">@loading</span>
           </div>
-        </div>
+        </button>
 
-        <!-- Header Icons: Friend Requests Bell & Settings Gear -->
+        <!-- Header Icons: My Profile, Friend Requests Bell, Settings Gear -->
         <div class="flex items-center gap-1">
+          <button id="open-my-profile-icon" title="My Profile" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </button>
+
           <button id="open-requests-btn" title="Friend Requests" class="relative p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
             <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
             <span id="requests-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
@@ -217,15 +237,15 @@
         </div>
       </div>
 
-      <!-- Search / Add Friend Bar -->
+      <!-- Search / Add Friend Bar (No captcha redirect!) -->
       <div class="px-4 py-2">
         <button id="trigger-add-friend-bar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-left text-sm transition" style="background-color: var(--bubble-them); color: var(--text-secondary);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
-          <span>Search or add friends by @handle...</span>
+          <span>Search by exact @simple or view mutuals...</span>
         </button>
       </div>
 
-      <!-- Incoming Friend Requests Banner (Appears automatically when requests exist) -->
+      <!-- Incoming Friend Requests Banner -->
       <div id="incoming-requests-banner" class="hidden mx-4 mb-2 p-3 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-between cursor-pointer">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-[#0b57d0] animate-ping"></span>
@@ -247,7 +267,7 @@
       <div class="p-4 flex justify-end">
         <button id="fab-start-chat" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#0b57d0] hover:bg-[#0842a0] text-white font-google font-medium text-sm shadow-lg transition active:scale-95">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Add Friend / Chat
+          Add Friend / Mutuals
         </button>
       </div>
     </aside>
@@ -260,19 +280,21 @@
           <button id="mobile-back-btn" class="md:hidden p-2 rounded-full hover:bg-black/5">
             <svg class="w-5 h-5" style="color: var(--text-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <div class="relative">
-            <div id="chat-avatar" class="w-10 h-10 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm">@</div>
-            <span id="chat-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 ring-2 ring-white"></span>
-          </div>
-          <div class="truncate">
-            <h2 id="chat-title" class="font-google font-semibold text-base truncate" style="color: var(--text-primary);">Select a conversation</h2>
-            <p id="chat-subtitle" class="text-xs truncate" style="color: var(--text-secondary);">Choose a friend from your sidebar</p>
-          </div>
+          <button id="chat-header-profile-btn" class="flex items-center gap-3 min-w-0 text-left hover:opacity-85 transition">
+            <div class="relative">
+              <div id="chat-avatar" class="w-10 h-10 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm">@</div>
+              <span id="chat-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 ring-2 ring-white"></span>
+            </div>
+            <div class="truncate">
+              <h2 id="chat-title" class="font-google font-semibold text-base truncate" style="color: var(--text-primary);">Select a conversation</h2>
+              <p id="chat-subtitle" class="text-xs truncate" style="color: var(--text-secondary);">Tap a friend from your sidebar or view profiles</p>
+            </div>
+          </button>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="chat-friend-action-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] transition">
-            + Add Friend
+          <button id="view-peer-profile-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] transition">
+            View Profile
           </button>
         </div>
       </header>
@@ -281,7 +303,7 @@
       <div id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-2.5">
         <div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
           <p class="text-sm font-medium">No conversation selected</p>
-          <p class="text-xs mt-1">Select a friend or add someone new to start texting!</p>
+          <p class="text-xs mt-1">Select a friend or search an exact @simple to connect!</p>
         </div>
       </div>
 
@@ -338,7 +360,46 @@
     </main>
   </div>
 
-  <!-- ==================== 4. MESSAGE ACTION MODAL (Long Press / Right Click) ==================== -->
+  <!-- ==================== 4. USER PROFILE MODAL (VIEW & EDIT BIO / STATUS) ==================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-google text-lg font-bold" id="profile-modal-heading">Profile</h3>
+        <button id="close-profile-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+      </div>
+
+      <div class="flex flex-col items-center text-center pb-5 border-b" style="border-color: var(--border-color);">
+        <div id="profile-modal-avatar" class="w-20 h-20 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-2xl uppercase mb-3 shadow-md">
+          ST
+        </div>
+        <h4 id="profile-modal-name" class="font-google text-xl font-bold">Display Name</h4>
+        <p id="profile-modal-simple" class="text-sm font-semibold text-[#0b57d0]">@simple</p>
+        <p id="profile-modal-mutuals-badge" class="hidden mt-2 px-3 py-1 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49]">
+          0 Mutual Friends
+        </p>
+      </div>
+
+      <!-- Bio / About Section -->
+      <div class="py-4 space-y-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: var(--text-secondary);">About / Bio</span>
+          <p id="profile-modal-bio-text" class="text-sm p-3 rounded-2xl" style="background-color: var(--bubble-them);">No bio yet.</p>
+          <textarea id="profile-modal-bio-input" rows="2" maxlength="140" placeholder="Write a short bio about yourself..." class="hidden w-full p-3 rounded-2xl text-sm border focus:outline-none mt-1" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);"></textarea>
+        </div>
+
+        <!-- Mutual Friends List on Profile -->
+        <div id="profile-modal-mutual-list-wrap" class="hidden">
+          <span class="text-xs font-bold uppercase tracking-wider block mb-1.5" style="color: var(--text-secondary);">Mutual Friends</span>
+          <div id="profile-modal-mutual-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Profile Action Buttons -->
+      <div id="profile-modal-actions" class="pt-2 flex gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MESSAGE ACTION MODAL (Long Press / Right Click) ==================== -->
   <div id="message-action-modal" class="hidden fixed inset-0 z-[80] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl shadow-2xl p-4 space-y-1.5" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color: var(--border-color);">
@@ -360,7 +421,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5. EDIT MESSAGE MODAL ==================== -->
+  <!-- ==================== 6. EDIT MESSAGE MODAL ==================== -->
   <div id="edit-message-modal" class="hidden fixed inset-0 z-[85] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6" style="background-color: var(--bg-main); color: var(--text-primary);">
       <h3 class="font-google text-lg font-bold mb-3">Edit Message</h3>
@@ -372,37 +433,36 @@
     </div>
   </div>
 
-  <!-- ==================== 6. ADD FRIEND & RECOMMENDED FRIENDS MODAL ==================== -->
+  <!-- ==================== 7. ADD FRIEND (EXACT @SIMPLE SEARCH & MUTUAL FRIENDS ONLY) ==================== -->
   <div id="add-friend-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[85vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-google text-lg font-bold">Add Friends</h3>
+        <h3 class="font-google text-lg font-bold">Add Friends & Mutuals</h3>
         <button id="close-add-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
       </div>
 
       <div class="relative mb-4">
         <span class="absolute left-4 top-2.5 font-semibold text-sm" style="color: var(--text-secondary);">@</span>
-        <input id="directory-search-input" type="text" placeholder="Search by @handle or name..." class="w-full pl-8 pr-4 py-2.5 rounded-full focus:outline-none text-sm" style="background-color: var(--bubble-them); color: var(--text-primary);" />
+        <input id="directory-search-input" type="text" placeholder="Type exact @simple to find someone..." class="w-full pl-8 pr-4 py-2.5 rounded-full focus:outline-none text-sm" style="background-color: var(--bubble-them); color: var(--text-primary);" />
       </div>
 
       <div class="overflow-y-auto flex-1 space-y-4 pr-1">
-        <div id="recommended-section">
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Recommended Friends</h4>
-            <button id="modal-enable-loc-btn" class="text-[11px] font-semibold text-[#0b57d0] hover:underline">Update Location</button>
-          </div>
-          <div id="recommended-list" class="space-y-2"></div>
+        <!-- Exact @simple Search Result -->
+        <div id="exact-search-section" class="hidden">
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">@simple Search Match</h4>
+          <div id="exact-search-result" class="divide-y" style="border-color: var(--border-color);"></div>
         </div>
 
+        <!-- Mutual Friends Only (People who share at least 1 friend with you) -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">All People</h4>
-          <div id="directory-results" class="divide-y" style="border-color: var(--border-color);"></div>
+          <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Mutual Friends</h4>
+          <div id="mutual-friends-list" class="divide-y" style="border-color: var(--border-color);"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 7. INCOMING FRIEND REQUESTS MODAL ==================== -->
+  <!-- ==================== 8. INCOMING FRIEND REQUESTS MODAL ==================== -->
   <div id="requests-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[80vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
@@ -413,7 +473,7 @@
     </div>
   </div>
 
-  <!-- ==================== 8. SETTINGS & BETA FEATURES MODAL ==================== -->
+  <!-- ==================== 9. SETTINGS & BETA FEATURES MODAL ==================== -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[88vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4 shrink-0">
@@ -422,11 +482,13 @@
       </div>
 
       <div class="overflow-y-auto flex-1 space-y-5 pr-1">
-        <div class="p-4 rounded-2xl border" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
-          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">Your Account</p>
-          <p id="settings-display-name" class="font-bold text-base">User</p>
-          <p id="settings-handle" class="text-xs font-medium text-[#0b57d0]">@handle (Locked permanently)</p>
-          <p id="settings-location-info" class="text-[11px] mt-1.5" style="color: var(--text-secondary);">Location: Not shared</p>
+        <div class="p-4 rounded-2xl border flex items-center justify-between" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">Your Account</p>
+            <p id="settings-display-name" class="font-bold text-base">User</p>
+            <p id="settings-handle" class="text-xs font-medium text-[#0b57d0]">@simple (Permanent)</p>
+          </div>
+          <button id="settings-view-profile-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#d3e3fd] text-[#041e49] text-xs font-semibold">Edit Profile</button>
         </div>
 
         <div class="p-4 rounded-2xl bg-[#d3e3fd] text-[#041e49]">
@@ -471,14 +533,6 @@
               </div>
               <button data-beta-feature="sounds" class="beta-trigger-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0b57d0]/10 text-[#0b57d0]">Configure</button>
             </div>
-
-            <div class="p-3.5 rounded-2xl border flex items-center justify-between" style="border-color: var(--border-color);">
-              <div>
-                <p class="text-sm font-medium">Area Radar Precision <span class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800">BETA</span></p>
-                <p class="text-xs" style="color: var(--text-secondary);">Match recommended friends within 25 miles</p>
-              </div>
-              <button data-beta-feature="nearby_radar" class="beta-trigger-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0b57d0]/10 text-[#0b57d0]">Configure</button>
-            </div>
           </div>
         </div>
 
@@ -489,7 +543,7 @@
     </div>
   </div>
 
-  <!-- ==================== 9. BETA WARNING CONFIRMATION DIALOG ==================== -->
+  <!-- ==================== 10. BETA WARNING CONFIRMATION DIALOG ==================== -->
   <div id="beta-warning-modal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white text-[#1f1f1f] w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3">
@@ -514,7 +568,7 @@
     </div>
   </div>
 
-  <!-- ==================== 10. FULLSCREEN IMAGE LIGHTBOX ==================== -->
+  <!-- ==================== 11. FULLSCREEN IMAGE LIGHTBOX ==================== -->
   <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
     <img id="lightbox-img" src="" alt="Full view" class="max-h-[90vh] max-w-[95vw] rounded-2xl shadow-2xl" />
   </div>
@@ -550,17 +604,18 @@
     let activeRoomId = null;
     let activePeer = null;
     let unsubscribeMessages = null;
-    let isSignUpMode = false;
-    let pendingLocation = null;
     let pendingImageBase64 = null;
     let deferredInstallPrompt = null;
     let currentBetaFeature = null;
 
-    // Message action state for long-press / right-click
+    // Pending signup profile data before verification
+    let pendingSignupProfile = null;
+
+    // Message action state
     let selectedMessageId = null;
     let selectedMessageData = null;
 
-    const betaPrefs = JSON.parse(localStorage.getItem("st_beta_prefs") || '{"theme":"light","rcs_status":true,"sounds":false,"nearby_radar":true}');
+    const betaPrefs = JSON.parse(localStorage.getItem("st_beta_prefs") || '{"theme":"light","rcs_status":true,"sounds":false}');
     applyTheme(betaPrefs.theme);
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -568,110 +623,130 @@
       deferredInstallPrompt = e;
     });
 
-    function redirectToProtect(action) {
-      window.location.href = `${PROTECT_URL}?action=${encodeURIComponent(action)}`;
+    function redirectToProtectLogin() {
+      window.location.href = `${PROTECT_URL}?action=login`;
     }
 
+    // Check if returning from login device verification
     const urlParams = new URLSearchParams(window.location.search);
     const verifiedAction = urlParams.get("verified");
     if (verifiedAction === "login") {
       sessionStorage.setItem("st_login_verified", "true");
       window.history.replaceState({}, document.title, window.location.pathname);
-    } else if (verifiedAction === "add_friend") {
-      sessionStorage.setItem("st_add_friend_verified", "true");
-      window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    document.getElementById("auth-toggle-btn").addEventListener("click", () => {
-      isSignUpMode = !isSignUpMode;
-      document.getElementById("email-submit-btn").textContent = isSignUpMode ? "Create Account" : "Sign In";
-      document.getElementById("auth-toggle-text").textContent = isSignUpMode ? "Already have an account?" : "Don't have an account?";
-      document.getElementById("auth-toggle-btn").textContent = isSignUpMode ? "Sign In" : "Create account";
+    // Toggle between Sign In View and Create Account View
+    document.getElementById("go-to-signup-btn").addEventListener("click", () => {
+      document.getElementById("signin-view").classList.add("hidden");
+      document.getElementById("signup-view").classList.remove("hidden");
+      document.getElementById("auth-subtitle").textContent = "Create your Simpler Talk account";
       document.getElementById("auth-error").classList.add("hidden");
     });
 
+    document.getElementById("go-to-signin-btn").addEventListener("click", () => {
+      document.getElementById("signup-view").classList.add("hidden");
+      document.getElementById("signin-view").classList.remove("hidden");
+      document.getElementById("auth-subtitle").textContent = "Sign in to message friends with your @simple";
+      document.getElementById("auth-error").classList.add("hidden");
+    });
+
+    // Google Sign-In -> Verify device ONLY on login
     document.getElementById("google-signin-btn").addEventListener("click", async () => {
       const authError = document.getElementById("auth-error");
       authError.classList.add("hidden");
       try {
         await signInWithPopup(auth, googleProvider);
         sessionStorage.removeItem("st_login_verified");
-        redirectToProtect("login");
+        redirectToProtectLogin();
       } catch (err) {
         authError.textContent = err.message;
         authError.classList.remove("hidden");
       }
     });
 
-    document.getElementById("email-auth-form").addEventListener("submit", async (e) => {
+    // Email Sign-In -> Verify device ONLY on login
+    document.getElementById("signin-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const authError = document.getElementById("auth-error");
       authError.classList.add("hidden");
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
+      const email = document.getElementById("signin-email").value.trim();
+      const password = document.getElementById("signin-password").value;
 
       try {
-        if (isSignUpMode) {
-          await createUserWithEmailAndPassword(auth, email, password);
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
+        await signInWithEmailAndPassword(auth, email, password);
         sessionStorage.removeItem("st_login_verified");
-        redirectToProtect("login");
+        redirectToProtectLogin();
       } catch (err) {
         authError.textContent = err.message;
-        authError.classList.add("hidden");
+        authError.classList.remove("hidden");
       }
     });
 
-    function requestUserLocation(statusEl, saveToFirestore = false) {
-      if (!navigator.geolocation) {
-        if (statusEl) statusEl.textContent = "Geolocation is not supported by your browser.";
+    // Create Account Form (1. Name, 2. @simple, 3. Email, 4. Password)
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const authError = document.getElementById("auth-error");
+      authError.classList.add("hidden");
+
+      const displayName = document.getElementById("signup-name").value.trim();
+      const rawSimple = document.getElementById("signup-simple").value.trim().toLowerCase();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
+
+      if (!/^[a-z0-9_]{3,20}$/.test(rawSimple)) {
+        authError.textContent = "@simple must be 3-20 characters using only letters, numbers, or underscores.";
+        authError.classList.remove("hidden");
         return;
       }
-      if (statusEl) statusEl.textContent = "Requesting location permission...";
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const loc = {
-            lat: Number(pos.coords.latitude.toFixed(3)),
-            lng: Number(pos.coords.longitude.toFixed(3)),
-            updatedAt: Date.now()
-          };
-          pendingLocation = loc;
-          if (statusEl) statusEl.textContent = "Location enabled! You'll see friends nearby.";
-          if (saveToFirestore && currentUser) {
-            await updateDoc(doc(db, "users", currentUser.uid), { location: loc });
-          }
-        },
-        () => {
-          if (statusEl) statusEl.textContent = "Location permission declined. You can still search by @handle.";
+
+      try {
+        // Check if @simple is already taken
+        const q = query(collection(db, "users"), where("handle", "==", rawSimple));
+        const existing = await getDocs(q);
+        if (!existing.empty) {
+          authError.textContent = `@${rawSimple} is already taken. Choose another @simple.`;
+          authError.classList.remove("hidden");
+          return;
         }
-      );
-    }
 
-    document.getElementById("enable-location-btn").addEventListener("click", () => {
-      requestUserLocation(document.getElementById("location-status-text"), false);
+        // Create Firebase Auth account
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const profileData = {
+          uid: cred.user.uid,
+          displayName,
+          handle: rawSimple,
+          bio: "",
+          friends: [],
+          incomingRequests: [],
+          outgoingRequests: [],
+          createdAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "users", cred.user.uid), profileData);
+        sessionStorage.removeItem("st_login_verified");
+        redirectToProtectLogin();
+      } catch (err) {
+        authError.textContent = err.message;
+        authError.classList.remove("hidden");
+      }
     });
 
-    document.getElementById("modal-enable-loc-btn").addEventListener("click", () => {
-      requestUserLocation(null, true);
-      alert("Location updated! Refreshing nearby recommended friends.");
-    });
-
+    // Auth State Observer
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         currentUser = null;
         currentUserProfile = null;
         document.getElementById("auth-screen").classList.remove("hidden");
-        document.getElementById("handle-screen").classList.add("hidden");
+        document.getElementById("simple-setup-screen").classList.add("hidden");
         document.getElementById("app-screen").classList.add("hidden");
         return;
       }
 
       currentUser = user;
 
+      // Verify device ONLY on login
       if (sessionStorage.getItem("st_login_verified") !== "true") {
-        redirectToProtect("login");
+        redirectToProtectLogin();
         return;
       }
 
@@ -680,8 +755,8 @@
       const userSnap = await getDoc(userRef);
 
       if (!userSnap.exists() || !userSnap.data().handle) {
-        document.getElementById("setup-name").value = user.displayName || "";
-        document.getElementById("handle-screen").classList.remove("hidden");
+        document.getElementById("google-setup-name").value = user.displayName || "";
+        document.getElementById("simple-setup-screen").classList.remove("hidden");
         document.getElementById("app-screen").classList.add("hidden");
       } else {
         currentUserProfile = userSnap.data();
@@ -689,66 +764,64 @@
       }
     });
 
-    document.getElementById("handle-form").addEventListener("submit", async (e) => {
+    // Google Sign-In fallback @simple setup
+    document.getElementById("simple-setup-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const handleError = document.getElementById("handle-error");
-      handleError.classList.add("hidden");
+      const errBox = document.getElementById("simple-setup-error");
+      errBox.classList.add("hidden");
 
-      const displayName = document.getElementById("setup-name").value.trim();
-      const rawHandle = document.getElementById("setup-handle").value.trim().toLowerCase();
+      const displayName = document.getElementById("google-setup-name").value.trim();
+      const rawSimple = document.getElementById("google-setup-simple").value.trim().toLowerCase();
 
-      if (!/^[a-z0-9_]{3,20}$/.test(rawHandle)) {
-        handleError.textContent = "Handle must be 3-20 characters using only letters, numbers, or underscores.";
-        handleError.classList.remove("hidden");
+      if (!/^[a-z0-9_]{3,20}$/.test(rawSimple)) {
+        errBox.textContent = "@simple must be 3-20 characters using only letters, numbers, or underscores.";
+        errBox.classList.remove("hidden");
         return;
       }
 
       try {
-        const q = query(collection(db, "users"), where("handle", "==", rawHandle));
+        const q = query(collection(db, "users"), where("handle", "==", rawSimple));
         const existing = await getDocs(q);
         if (!existing.empty) {
-          handleError.textContent = `@${rawHandle} is already taken. Choose another handle.`;
-          handleError.classList.remove("hidden");
+          errBox.textContent = `@${rawSimple} is already taken. Choose another @simple.`;
+          errBox.classList.remove("hidden");
           return;
         }
 
         const profileData = {
           uid: currentUser.uid,
           displayName,
-          handle: rawHandle,
+          handle: rawSimple,
+          bio: "",
           friends: [],
           incomingRequests: [],
           outgoingRequests: [],
-          location: pendingLocation || null,
           createdAt: serverTimestamp()
         };
 
         await setDoc(doc(db, "users", currentUser.uid), profileData);
         currentUserProfile = profileData;
-        document.getElementById("handle-screen").classList.add("hidden");
+        document.getElementById("simple-setup-screen").classList.add("hidden");
         enterApp();
       } catch (err) {
-        handleError.textContent = err.message;
-        handleError.classList.remove("hidden");
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
       }
     });
 
     function enterApp() {
       document.getElementById("app-screen").classList.remove("hidden");
-      document.getElementById("my-profile-badge").textContent = `@${currentUserProfile.handle}`;
-      document.getElementById("settings-display-name").textContent = currentUserProfile.displayName;
-      document.getElementById("settings-handle").textContent = `@${currentUserProfile.handle} • Permanent`;
+      updateHeaderBadges();
 
       onSnapshot(doc(db, "users", currentUser.uid), (snap) => {
         if (snap.exists()) {
           currentUserProfile = snap.data();
+          updateHeaderBadges();
+
           const friends = currentUserProfile.friends || [];
           const incoming = currentUserProfile.incomingRequests || [];
 
           document.getElementById("friends-count").textContent = friends.length;
-          document.getElementById("settings-location-info").textContent = currentUserProfile.location
-            ? "Location: Shared (Nearby friends active)"
-            : "Location: Not shared";
 
           const badge = document.getElementById("requests-badge");
           const banner = document.getElementById("incoming-requests-banner");
@@ -775,25 +848,137 @@
         renderRequestsModal();
         renderAddFriendModal(document.getElementById("directory-search-input").value);
       });
+    }
 
-      if (sessionStorage.getItem("st_add_friend_verified") === "true") {
-        sessionStorage.removeItem("st_add_friend_verified");
-        document.getElementById("add-friend-modal").classList.remove("hidden");
-        document.getElementById("directory-search-input").focus();
+    function updateHeaderBadges() {
+      if (!currentUserProfile) return;
+      document.getElementById("my-profile-badge").textContent = `@${currentUserProfile.handle}`;
+      document.getElementById("my-avatar-badge").textContent = currentUserProfile.handle.slice(0, 2).toUpperCase();
+      document.getElementById("settings-display-name").textContent = currentUserProfile.displayName;
+      document.getElementById("settings-handle").textContent = `@${currentUserProfile.handle} • Permanent`;
+    }
+
+    // ==================== MUTUAL FRIENDS HELPER ====================
+    function getMutualFriends(targetUser) {
+      const myFriends = currentUserProfile?.friends || [];
+      const theirFriends = targetUser?.friends || [];
+      const mutualUids = myFriends.filter(uid => theirFriends.includes(uid));
+      return mutualUids.map(uid => allUsers.find(u => u.uid === uid)).filter(Boolean);
+    }
+
+    // ==================== PROFILES MODAL ====================
+    function openUserProfile(userObj) {
+      const isMe = userObj.uid === currentUser.uid;
+      const modal = document.getElementById("profile-modal");
+      const heading = document.getElementById("profile-modal-heading");
+      const avatar = document.getElementById("profile-modal-avatar");
+      const nameEl = document.getElementById("profile-modal-name");
+      const simpleEl = document.getElementById("profile-modal-simple");
+      const mutualBadge = document.getElementById("profile-modal-mutuals-badge");
+      const bioText = document.getElementById("profile-modal-bio-text");
+      const bioInput = document.getElementById("profile-modal-bio-input");
+      const mutualListWrap = document.getElementById("profile-modal-mutual-list-wrap");
+      const mutualList = document.getElementById("profile-modal-mutual-list");
+      const actionsEl = document.getElementById("profile-modal-actions");
+
+      heading.textContent = isMe ? "My Profile" : "Profile";
+      avatar.textContent = (userObj.handle || "ST").slice(0, 2).toUpperCase();
+      nameEl.textContent = userObj.displayName || userObj.handle;
+      simpleEl.textContent = `@${userObj.handle}`;
+
+      if (isMe) {
+        mutualBadge.classList.add("hidden");
+        mutualListWrap.classList.add("hidden");
+        bioText.classList.add("hidden");
+        bioInput.classList.remove("hidden");
+        bioInput.value = userObj.bio || "";
+
+        actionsEl.innerHTML = `
+          <button id="save-my-bio-btn" type="button" class="w-full py-2.5 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white text-xs font-semibold transition">
+            Save Profile Bio
+          </button>
+        `;
+        document.getElementById("save-my-bio-btn").addEventListener("click", async () => {
+          const newBio = bioInput.value.trim();
+          await updateDoc(doc(db, "users", currentUser.uid), { bio: newBio });
+          modal.classList.add("hidden");
+        });
+      } else {
+        bioInput.classList.add("hidden");
+        bioText.classList.remove("hidden");
+        bioText.textContent = userObj.bio ? userObj.bio : "No bio added yet.";
+
+        const mutuals = getMutualFriends(userObj);
+        mutualBadge.textContent = mutuals.length === 1 ? "1 Mutual Friend" : `${mutuals.length} Mutual Friends`;
+        mutualBadge.classList.remove("hidden");
+
+        if (mutuals.length > 0) {
+          mutualListWrap.classList.remove("hidden");
+          mutualList.innerHTML = mutuals.map(m => `
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-black/5 dark:bg-white/10">
+              ${escapeHtml(m.displayName)} (@${escapeHtml(m.handle)})
+            </span>
+          `).join("");
+        } else {
+          mutualListWrap.classList.add("hidden");
+        }
+
+        const myFriends = currentUserProfile?.friends || [];
+        const outgoing = currentUserProfile?.outgoingRequests || [];
+        const incoming = currentUserProfile?.incomingRequests || [];
+
+        if (myFriends.includes(userObj.uid)) {
+          actionsEl.innerHTML = `
+            <button id="profile-msg-btn" type="button" class="flex-1 py-2.5 rounded-full bg-[#0b57d0] text-white text-xs font-semibold">Message</button>
+          `;
+          document.getElementById("profile-msg-btn").addEventListener("click", () => {
+            modal.classList.add("hidden");
+            startDirectChat(userObj);
+          });
+        } else if (incoming.includes(userObj.uid)) {
+          actionsEl.innerHTML = `
+            <button id="profile-accept-btn" type="button" class="flex-1 py-2.5 rounded-full bg-green-600 text-white text-xs font-semibold">Accept Request</button>
+          `;
+          document.getElementById("profile-accept-btn").addEventListener("click", async () => {
+            await acceptFriendRequest(userObj.uid);
+            modal.classList.add("hidden");
+          });
+        } else if (outgoing.includes(userObj.uid)) {
+          actionsEl.innerHTML = `
+            <div class="w-full py-2.5 rounded-full bg-black/10 text-center text-xs font-semibold opacity-75">Friend Request Sent ✓</div>
+          `;
+        } else {
+          actionsEl.innerHTML = `
+            <button id="profile-add-btn" type="button" class="w-full py-2.5 rounded-full bg-[#0b57d0] text-white text-xs font-semibold">+ Send Friend Request</button>
+          `;
+          document.getElementById("profile-add-btn").addEventListener("click", async () => {
+            await sendFriendRequest(userObj.uid);
+            modal.classList.add("hidden");
+          });
+        }
       }
+
+      modal.classList.remove("hidden");
     }
 
-    function getDistanceMiles(loc1, loc2) {
-      if (!loc1 || !loc2) return null;
-      const R = 3958.8;
-      const dLat = (loc2.lat - loc1.lat) * Math.PI / 180;
-      const dLon = (loc2.lng - loc1.lng) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(loc1.lat * Math.PI / 180) * Math.cos(loc2.lat * Math.PI / 180) *
-                Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
+    document.getElementById("open-my-profile-btn").addEventListener("click", () => openUserProfile(currentUserProfile));
+    document.getElementById("open-my-profile-icon").addEventListener("click", () => openUserProfile(currentUserProfile));
+    document.getElementById("settings-view-profile-btn").addEventListener("click", () => {
+      document.getElementById("settings-modal").classList.add("hidden");
+      openUserProfile(currentUserProfile);
+    });
+    document.getElementById("close-profile-modal-btn").addEventListener("click", () => {
+      document.getElementById("profile-modal").classList.add("hidden");
+    });
 
+    document.getElementById("chat-header-profile-btn").addEventListener("click", () => {
+      if (activePeer) openUserProfile(activePeer);
+    });
+    document.getElementById("view-peer-profile-btn").addEventListener("click", () => {
+      if (activePeer) openUserProfile(activePeer);
+    });
+
+    // ==================== FRIEND REQUEST ACTIONS (NO CAPTCHA REDIRECT) ====================
     async function sendFriendRequest(targetUid) {
       await updateDoc(doc(db, "users", currentUser.uid), {
         outgoingRequests: arrayUnion(targetUid)
@@ -823,12 +1008,15 @@
       });
     }
 
-    function triggerProtectedAddFriend() {
-      redirectToProtect("add_friend");
+    function openAddFriendModalDirectly() {
+      document.getElementById("add-friend-modal").classList.remove("hidden");
+      document.getElementById("directory-search-input").value = "";
+      renderAddFriendModal("");
+      document.getElementById("directory-search-input").focus();
     }
 
-    document.getElementById("fab-start-chat").addEventListener("click", triggerProtectedAddFriend);
-    document.getElementById("trigger-add-friend-bar").addEventListener("click", triggerProtectedAddFriend);
+    document.getElementById("fab-start-chat").addEventListener("click", openAddFriendModalDirectly);
+    document.getElementById("trigger-add-friend-bar").addEventListener("click", openAddFriendModalDirectly);
     document.getElementById("close-add-modal-btn").addEventListener("click", () => {
       document.getElementById("add-friend-modal").classList.add("hidden");
     });
@@ -837,46 +1025,47 @@
       renderAddFriendModal(e.target.value);
     });
 
+    // Renders ONLY Mutual Friends and Exact @simple Search Matches (No "All People" or "Near You")
     function renderAddFriendModal(filterText = "") {
-      const recContainer = document.getElementById("recommended-list");
-      const dirContainer = document.getElementById("directory-results");
+      const exactSection = document.getElementById("exact-search-section");
+      const exactContainer = document.getElementById("exact-search-result");
+      const mutualContainer = document.getElementById("mutual-friends-list");
+
       const myFriends = currentUserProfile?.friends || [];
       const outgoing = currentUserProfile?.outgoingRequests || [];
       const incoming = currentUserProfile?.incomingRequests || [];
 
-      const nonFriends = allUsers.filter(u => !myFriends.includes(u.uid));
-      const scored = nonFriends.map(u => {
-        const dist = getDistanceMiles(currentUserProfile?.location, u.location);
-        return { ...u, dist };
-      }).sort((a, b) => {
-        if (a.dist !== null && b.dist !== null) return a.dist - b.dist;
-        if (a.dist !== null) return -1;
-        if (b.dist !== null) return 1;
-        return 0;
-      });
+      const term = filterText.toLowerCase().replace(/^@/, "").trim();
 
-      const recommended = scored.slice(0, 4);
-      if (recommended.length === 0) {
-        recContainer.innerHTML = `<p class="text-xs opacity-60 py-2">No new recommendations right now.</p>`;
+      if (term.length > 0) {
+        exactSection.classList.remove("hidden");
+        const exactMatch = allUsers.find(u => u.handle === term);
+        if (!exactMatch) {
+          exactContainer.innerHTML = `<p class="text-xs opacity-60 py-3">No user with exact @simple "@${escapeHtml(term)}"</p>`;
+        } else {
+          const mutuals = getMutualFriends(exactMatch);
+          const tag = mutuals.length > 0 ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#d3e3fd] text-[#041e49]">${mutuals.length} mutual</span>` : "";
+          exactContainer.innerHTML = renderUserActionRow(exactMatch, tag, outgoing, incoming, myFriends);
+        }
       } else {
-        recContainer.innerHTML = recommended.map(u => {
-          const isNearby = u.dist !== null && u.dist <= 35;
-          const tag = isNearby
-            ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-800">📍 In your area (${Math.max(1, Math.round(u.dist))} mi)</span>`
-            : `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#d3e3fd] text-[#041e49]">Suggested</span>`;
-          return renderUserActionRow(u, tag, outgoing, incoming, myFriends);
-        }).join("");
+        exactSection.classList.add("hidden");
       }
 
-      const term = filterText.toLowerCase().replace(/^@/, "").trim();
-      const filtered = allUsers.filter(u =>
-        u.handle.includes(term) || (u.displayName && u.displayName.toLowerCase().includes(term))
-      );
+      // Compute Mutual Friends (non-friends who share at least 1 friend with current user)
+      const mutualCandidates = allUsers
+        .filter(u => !myFriends.includes(u.uid))
+        .map(u => ({ user: u, mutuals: getMutualFriends(u) }))
+        .filter(item => item.mutuals.length > 0)
+        .sort((a, b) => b.mutuals.length - a.mutuals.length);
 
-      if (filtered.length === 0) {
-        dirContainer.innerHTML = `<p class="text-xs opacity-60 py-6 text-center">No users found matching "@${escapeHtml(term)}"</p>`;
+      if (mutualCandidates.length === 0) {
+        mutualContainer.innerHTML = `<p class="text-xs opacity-60 py-6 text-center">No mutual friends yet. Search an exact @simple above to add your first friends!</p>`;
       } else {
-        dirContainer.innerHTML = filtered.map(u => renderUserActionRow(u, "", outgoing, incoming, myFriends)).join("");
+        mutualContainer.innerHTML = mutualCandidates.map(({ user, mutuals }) => {
+          const mutualNames = mutuals.slice(0, 2).map(m => `@${m.handle}`).join(", ");
+          const tag = `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#d3e3fd] text-[#041e49]">Mutual: ${escapeHtml(mutualNames)}</span>`;
+          return renderUserActionRow(user, tag, outgoing, incoming, myFriends);
+        }).join("");
       }
 
       bindUserActionButtons(document.getElementById("add-friend-modal"));
@@ -887,16 +1076,16 @@
       if (myFriends.includes(u.uid)) {
         actionBtn = `<button data-dm-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0b57d0] text-white">Message</button>`;
       } else if (incoming.includes(u.uid)) {
-        actionBtn = `<button data-accept-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-600 text-white">Accept Request</button>`;
+        actionBtn = `<button data-accept-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-600 text-white">Accept</button>`;
       } else if (outgoing.includes(u.uid)) {
         actionBtn = `<span class="px-3 py-1.5 rounded-full text-xs font-medium bg-black/10 opacity-75">Requested ✓</span>`;
       } else {
-        actionBtn = `<button data-send-req-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa]">+ Add Friend</button>`;
+        actionBtn = `<button data-send-req-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa]">+ Add</button>`;
       }
 
       return `
         <div class="py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-3 min-w-0">
+          <button type="button" data-view-profile-uid="${u.uid}" class="flex items-center gap-3 min-w-0 text-left hover:opacity-80 transition">
             <div class="w-9 h-9 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-xs uppercase shrink-0">${u.handle.slice(0, 2)}</div>
             <div class="truncate">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -905,13 +1094,22 @@
               </div>
               <p class="text-xs opacity-70">@${escapeHtml(u.handle)}</p>
             </div>
-          </div>
+          </button>
           <div class="shrink-0">${actionBtn}</div>
         </div>
       `;
     }
 
     function bindUserActionButtons(container) {
+      container.querySelectorAll("[data-view-profile-uid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const peer = allUsers.find(u => u.uid === btn.dataset.viewProfileUid);
+          if (peer) {
+            document.getElementById("add-friend-modal").classList.add("hidden");
+            openUserProfile(peer);
+          }
+        });
+      });
       container.querySelectorAll("[data-send-req-uid]").forEach(btn => {
         btn.addEventListener("click", () => sendFriendRequest(btn.dataset.sendReqUid));
       });
@@ -951,13 +1149,13 @@
         const sender = allUsers.find(u => u.uid === uid) || { uid, displayName: "Simpler Talk User", handle: "user" };
         return `
           <div class="py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3 min-w-0">
+            <button type="button" data-req-profile="${uid}" class="flex items-center gap-3 min-w-0 text-left hover:opacity-80">
               <div class="w-10 h-10 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-xs uppercase">${sender.handle.slice(0, 2)}</div>
               <div class="truncate">
                 <p class="text-sm font-semibold truncate">${escapeHtml(sender.displayName)}</p>
                 <p class="text-xs opacity-70">@${escapeHtml(sender.handle)}</p>
               </div>
-            </div>
+            </button>
             <div class="flex items-center gap-1.5">
               <button data-req-accept="${uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0b57d0] text-white">Accept</button>
               <button data-req-decline="${uid}" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/10">Ignore</button>
@@ -966,6 +1164,15 @@
         `;
       }).join("");
 
+      list.querySelectorAll("[data-req-profile]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sender = allUsers.find(u => u.uid === btn.dataset.reqProfile);
+          if (sender) {
+            document.getElementById("requests-modal").classList.add("hidden");
+            openUserProfile(sender);
+          }
+        });
+      });
       list.querySelectorAll("[data-req-accept]").forEach(btn => {
         btn.addEventListener("click", () => acceptFriendRequest(btn.dataset.reqAccept));
       });
@@ -995,24 +1202,27 @@
 
       if (activeTab === "friends") {
         if (friendUsers.length === 0) {
-          list.innerHTML = `<div class="p-6 text-center text-xs opacity-70">No friends yet. Tap <strong>Add Friend / Chat</strong> below to find recommended people!</div>`;
+          list.innerHTML = `<div class="p-6 text-center text-xs opacity-70">No friends yet. Tap <strong>Add Friend / Mutuals</strong> below to add someone by @simple!</div>`;
           return;
         }
         list.innerHTML = friendUsers.map(u => `
-          <button data-peer-uid="${u.uid}" class="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition text-left">
-            <div class="relative">
-              <div class="w-11 h-11 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm uppercase">${u.handle.slice(0, 2)}</div>
-              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 ring-2 ring-white"></span>
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="font-medium text-sm truncate">${escapeHtml(u.displayName)}</p>
-              <p class="text-xs opacity-70 truncate">@${escapeHtml(u.handle)}</p>
-            </div>
-          </button>
+          <div class="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition">
+            <button data-peer-uid="${u.uid}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+              <div class="relative">
+                <div class="w-11 h-11 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-sm uppercase">${u.handle.slice(0, 2)}</div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-500 ring-2 ring-white"></span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-sm truncate">${escapeHtml(u.displayName)}</p>
+                <p class="text-xs opacity-70 truncate">@${escapeHtml(u.handle)}</p>
+              </div>
+            </button>
+            <button data-sidebar-profile="${u.uid}" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/5 dark:bg-white/10 hover:opacity-80">Profile</button>
+          </div>
         `).join("");
       } else {
         if (friendUsers.length === 0) {
-          list.innerHTML = `<div class="p-6 text-center text-xs opacity-70">No active chats yet. Tap <strong>Add Friend / Chat</strong> to connect with friends!</div>`;
+          list.innerHTML = `<div class="p-6 text-center text-xs opacity-70">No active chats yet. Tap <strong>Add Friend / Mutuals</strong> to connect!</div>`;
           return;
         }
         list.innerHTML = friendUsers.map(u => {
@@ -1039,6 +1249,13 @@
           if (peer) startDirectChat(peer);
         });
       });
+
+      list.querySelectorAll("[data-sidebar-profile]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const peer = allUsers.find(u => u.uid === btn.dataset.sidebarProfile);
+          if (peer) openUserProfile(peer);
+        });
+      });
     }
 
     function openRoom(roomId, peer) {
@@ -1053,9 +1270,10 @@
 
       if (peer) {
         document.getElementById("chat-title").textContent = peer.displayName;
-        document.getElementById("chat-subtitle").textContent = `@${peer.handle} • Direct Message`;
+        document.getElementById("chat-subtitle").textContent = `@${peer.handle} • Tap to view profile`;
         document.getElementById("chat-avatar").textContent = peer.handle.slice(0, 2).toUpperCase();
         document.getElementById("chat-online-dot").classList.remove("hidden");
+        document.getElementById("view-peer-profile-btn").classList.remove("hidden");
       }
 
       renderSidebar();
@@ -1099,19 +1317,17 @@
         }).join("");
         container.scrollTop = container.scrollHeight;
 
-        // Bind long-press and right-click event listeners for message actions
+        // Bind long-press and right-click event listeners
         container.querySelectorAll(".message-item").forEach(el => {
           const msgId = el.dataset.msgId;
           const msgUid = el.dataset.msgUid;
           const msgText = el.dataset.msgText;
 
-          // Right click
           el.addEventListener("contextmenu", (e) => {
             e.preventDefault();
             openMessageActionModal(msgId, msgUid, msgText);
           });
 
-          // Long press on mobile/touch
           let pressTimer = null;
           el.addEventListener("touchstart", () => {
             pressTimer = setTimeout(() => {
@@ -1368,15 +1584,6 @@
           betaPrefs.sounds = e.target.checked;
           saveBetaPrefs();
           if (betaPrefs.sounds) playTextPop();
-        });
-      } else if (currentBetaFeature === "nearby_radar") {
-        controls.innerHTML = `
-          <p class="text-xs font-semibold mb-2">Nearby Area Radar Active</p>
-          <button id="beta-refresh-loc" type="button" class="w-full py-2 rounded-xl bg-[#0b57d0] text-white text-xs font-semibold">Refresh GPS Area Coordinates</button>
-        `;
-        document.getElementById("beta-refresh-loc").addEventListener("click", () => {
-          requestUserLocation(null, true);
-          document.getElementById("beta-warning-modal").classList.add("hidden");
         });
       }
     });

@@ -11,7 +11,6 @@
     body { font-family: 'Roboto', sans-serif; background-color: #f0f4f9; color: #1f1f1f; }
     h1, h2, h3 { font-family: 'Google Sans', sans-serif; }
 
-    /* Custom Animated Checkmark */
     .checkmark-circle {
       stroke-dasharray: 166;
       stroke-dashoffset: 166;
@@ -41,20 +40,16 @@
       <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
     </div>
 
-    <h1 class="text-2xl font-bold text-[#1f1f1f] mb-1">Security Verification</h1>
-    <p id="protect-desc" class="text-sm text-[#444746] mb-6">Check the box below to verify you are human and continue to Simpler Talk.</p>
+    <h1 class="text-2xl font-bold text-[#1f1f1f] mb-1">Device Verification</h1>
+    <p class="text-sm text-[#444746] mb-6">Check the box below to verify your device and sign in to Simpler Talk.</p>
 
-    <!-- Standard Website-Style Captcha Checkbox Box -->
     <div id="captcha-box" class="mx-auto mb-6 p-4 rounded-2xl bg-[#f8fafd] border border-[#d3d7de] flex items-center justify-between shadow-2xs select-none">
       <label class="flex items-center gap-3.5 cursor-pointer">
-        <!-- Interactive Checkbox Container -->
         <div id="checkbox-trigger" role="checkbox" aria-checked="false" tabindex="0" class="w-7 h-7 rounded-md border-2 border-[#747775] bg-white hover:border-[#0b57d0] flex items-center justify-center transition">
-          <!-- Spinner (shown while verifying) -->
           <svg id="captcha-spinner" class="hidden w-5 h-5 text-[#0b57d0] animate-spin" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
           </svg>
-          <!-- Animated Green Checkmark (shown once verified) -->
           <svg id="captcha-check" class="hidden w-6 h-6" viewBox="0 0 52 52">
             <circle class="checkmark-circle" cx="26" cy="26" r="24"/>
             <path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
@@ -63,7 +58,6 @@
         <span id="captcha-label" class="text-sm font-medium text-[#1f1f1f]">I'm not a robot</span>
       </label>
 
-      <!-- reCAPTCHA Branding Badge -->
       <div class="flex flex-col items-center text-[9px] text-[#747775] leading-tight">
         <svg class="w-6 h-6 mb-0.5 text-[#0b57d0]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.93V19a1 1 0 01-2 0v-2.07A8 8 0 014.07 11H6a6 6 0 0011.92 1H20a8 8 0 01-7 4.93z"/></svg>
         <span class="font-semibold">reCAPTCHA</span>
@@ -73,17 +67,12 @@
 
     <p id="error-msg" class="hidden text-xs text-red-600 mb-4"></p>
 
-    <!-- Continue Button (Disabled until checkbox shows the check) -->
     <button id="continue-btn" disabled class="w-full py-3 rounded-full bg-[#0b57d0] text-white font-medium text-sm transition shadow-sm opacity-40 cursor-not-allowed">
-      Continue
+      Continue to Simpler Talk
     </button>
   </div>
 
   <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const action = urlParams.get("action") || "login";
-
-    const descEl = document.getElementById("protect-desc");
     const checkboxTrigger = document.getElementById("checkbox-trigger");
     const spinner = document.getElementById("captcha-spinner");
     const checkIcon = document.getElementById("captcha-check");
@@ -94,23 +83,18 @@
     let isVerified = false;
     let isVerifying = false;
 
-    if (action === "add_friend") {
-      descEl.textContent = "Check the box below to verify and open Add Friends.";
-    }
-
     function runVerification() {
       if (isVerified || isVerifying) return;
       isVerifying = true;
       errorMsg.classList.add("hidden");
 
-      // Show spinner inside checkbox
       checkboxTrigger.classList.add("border-transparent");
       spinner.classList.remove("hidden");
       captchaLabel.textContent = "Verifying...";
 
       grecaptcha.enterprise.ready(async () => {
         try {
-          const token = await grecaptcha.enterprise.execute('6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc', { action: action.toUpperCase() });
+          const token = await grecaptcha.enterprise.execute('6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc', { action: 'LOGIN' });
           if (!token) throw new Error("Verification token missing.");
 
           setTimeout(() => {
@@ -123,7 +107,6 @@
             isVerified = true;
             isVerifying = false;
 
-            // Enable the Continue button now that the check is shown
             continueBtn.disabled = false;
             continueBtn.classList.remove("opacity-40", "cursor-not-allowed");
             continueBtn.classList.add("hover:bg-[#0842a0]", "cursor-pointer");
@@ -149,7 +132,7 @@
 
     continueBtn.addEventListener("click", () => {
       if (!isVerified) return;
-      window.location.href = `https://therealdev123.github.io/simplertalk/?verified=${encodeURIComponent(action)}`;
+      window.location.href = `https://therealdev123.github.io/simplertalk/?verified=login`;
     });
   </script>
 </body>
