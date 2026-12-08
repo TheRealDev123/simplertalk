@@ -92,9 +92,10 @@
   <div id="auth-screen" class="fixed inset-0 z-50 bg-[#f0f4f9] flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-8 border border-[#e0e3e7] my-auto">
       <div class="flex flex-col items-center text-center mb-6">
+        <!-- Custom Simpler Talk Brand Mark (No Google Photos logo) -->
         <div class="w-14 h-14 rounded-2xl bg-[#0b57d0] flex items-center justify-center text-white mb-4 shadow-md">
-          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
           </svg>
         </div>
         <h1 class="text-2xl font-bold text-[#1f1f1f]">Simpler Talk</h1>
@@ -117,13 +118,13 @@
 
         <div class="relative flex py-2 items-center mb-4">
           <div class="flex-grow border-t border-[#e0e3e7]"></div>
-          <span class="flex-shrink mx-3 text-xs text-[#747775] uppercase">or email</span>
+          <span class="flex-shrink mx-3 text-xs text-[#747775] uppercase">or email / @simple</span>
           <div class="flex-grow border-t border-[#e0e3e7]"></div>
         </div>
 
         <form id="signin-form" class="space-y-3">
           <div>
-            <input id="signin-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
+            <input id="signin-identifier" type="text" required placeholder="Email address or @simple" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
           </div>
           <div>
             <input id="signin-password" type="password" required minlength="6" placeholder="Password" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
@@ -139,7 +140,7 @@
         </p>
       </div>
 
-      <!-- CREATE ACCOUNT VIEW (Name -> @simple -> Email -> Password) -->
+      <!-- CREATE ACCOUNT VIEW (Name -> @simple -> Verification Method: Email or @simple -> Password) -->
       <div id="signup-view" class="hidden">
         <form id="signup-form" class="space-y-3.5">
           <div>
@@ -154,10 +155,31 @@
             </div>
             <p class="text-[11px] text-[#747775] mt-1">Letters, numbers, and underscores only (permanent).</p>
           </div>
+
+          <!-- Verification Method Switcher: Email vs @simple -->
           <div>
+            <label class="block text-xs font-medium text-[#444746] mb-1">Verification Method</label>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#f0f4f9] border border-[#e0e3e7]">
+              <button id="verify-method-email-btn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold bg-[#0b57d0] text-white transition">
+                Email
+              </button>
+              <button id="verify-method-simple-btn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold text-[#444746] hover:bg-white/60 transition">
+                @simple (No Email)
+              </button>
+            </div>
+          </div>
+
+          <!-- Email Input (shown when Email verification selected) -->
+          <div id="signup-email-wrap">
             <label class="block text-xs font-medium text-[#444746] mb-1">Email</label>
             <input id="signup-email" type="email" required placeholder="Email address" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
           </div>
+
+          <!-- @simple Security Notice (shown when @simple verification selected) -->
+          <div id="signup-simple-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs leading-relaxed">
+            <strong>Less secure. If you lose your account, we cannot send you verification email.</strong>
+          </div>
+
           <div>
             <label class="block text-xs font-medium text-[#444746] mb-1">Password</label>
             <input id="signup-password" type="password" required minlength="6" placeholder="Password (min. 6 characters)" class="w-full px-4 py-3 rounded-xl border border-[#747775] focus:border-[#0b57d0] focus:outline-none text-sm text-[#1f1f1f]" />
@@ -220,8 +242,12 @@
           </div>
         </button>
 
-        <!-- Header Icons: My Profile, Friend Requests Bell, Settings Gear -->
+        <!-- Header Icons: Gallery Button, My Profile, Friend Requests Bell, Settings Gear -->
         <div class="flex items-center gap-1">
+          <button id="open-gallery-btn" title="Photo Gallery" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </button>
+
           <button id="open-my-profile-icon" title="My Profile" class="p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
             <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           </button>
@@ -237,7 +263,7 @@
         </div>
       </div>
 
-      <!-- Search / Add Friend Bar (No captcha redirect!) -->
+      <!-- Search / Add Friend Bar -->
       <div class="px-4 py-2">
         <button id="trigger-add-friend-bar" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-left text-sm transition" style="background-color: var(--bubble-them); color: var(--text-secondary);">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
@@ -293,6 +319,9 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <button id="chat-gallery-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/5 dark:bg-white/10 hover:opacity-80 transition">
+            Gallery
+          </button>
           <button id="view-peer-profile-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa] transition">
             View Profile
           </button>
@@ -300,7 +329,7 @@
       </header>
 
       <!-- Messages Stream -->
-      <div id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+      <div id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-3">
         <div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
           <p class="text-sm font-medium">No conversation selected</p>
           <p class="text-xs mt-1">Select a friend or search an exact @simple to connect!</p>
@@ -317,13 +346,25 @@
         <span id="typing-text">typing...</span>
       </div>
 
+      <!-- Active Reply Banner Strip -->
+      <div id="reply-preview-bar" class="hidden px-4 py-2 border-t flex items-center justify-between gap-2" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
+        <div class="flex items-center gap-2.5 min-w-0 border-l-4 border-[#0b57d0] pl-3">
+          <img id="reply-preview-thumb" src="" alt="" class="hidden h-10 w-10 rounded-lg object-cover shrink-0" />
+          <div class="min-w-0">
+            <p id="reply-preview-author" class="text-[11px] font-bold text-[#0b57d0] truncate">Replying to @user</p>
+            <p id="reply-preview-text" class="text-xs truncate opacity-80"></p>
+          </div>
+        </div>
+        <button id="cancel-reply-btn" type="button" class="p-1.5 rounded-full hover:bg-black/10 text-xs font-bold shrink-0">✕</button>
+      </div>
+
       <!-- Image Attachment Preview Strip -->
       <div id="image-preview-bar" class="hidden px-4 py-2 border-t flex items-center justify-between" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
         <div class="flex items-center gap-3">
           <img id="image-preview-thumb" src="" alt="Preview" class="h-14 w-14 object-cover rounded-xl border border-black/10" />
           <div>
             <p class="text-xs font-medium" style="color: var(--text-primary);">Photo ready to send</p>
-            <p class="text-[11px]" style="color: var(--text-secondary);">Compressed for instant RCS delivery</p>
+            <p class="text-[11px]" style="color: var(--text-secondary);">Compressed for instant messaging</p>
           </div>
         </div>
         <button id="cancel-image-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-xs font-bold" style="color: var(--text-secondary);">✕</button>
@@ -360,7 +401,74 @@
     </main>
   </div>
 
-  <!-- ==================== 4. USER PROFILE MODAL (VIEW & EDIT BIO / STATUS) ==================== -->
+  <!-- ==================== 4. BUILT-IN WEBSITE IMAGE GALLERY MODAL ==================== -->
+  <div id="gallery-modal" class="hidden fixed inset-0 z-[78] bg-[#131314]/95 text-white flex flex-col">
+    <!-- Top Gallery Header -->
+    <div class="h-16 px-4 border-b border-white/10 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <!-- Custom Gallery Emblem (Not Google Photos) -->
+        <div class="w-9 h-9 rounded-xl bg-[#0b57d0] flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="gallery-title" class="font-google font-bold text-base">Simpler Talk Gallery</h3>
+          <p id="gallery-subtitle" class="text-xs text-white/60">Photos in this conversation</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="gallery-forward-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-xs font-semibold transition">
+          Forward Photo
+        </button>
+        <button id="close-gallery-btn" type="button" class="p-2 rounded-full hover:bg-white/10 text-sm font-bold">✕</button>
+      </div>
+    </div>
+
+    <!-- Main Viewer Stage -->
+    <div class="flex-1 flex items-center justify-between px-3 sm:px-6 py-4 min-h-0 relative">
+      <button id="gallery-prev-btn" type="button" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0">
+        ‹
+      </button>
+
+      <div class="flex flex-col items-center justify-center max-h-full max-w-4xl mx-auto px-2">
+        <img id="gallery-active-img" src="" alt="Gallery photo" class="max-h-[62vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+        <div class="mt-3 text-center">
+          <p id="gallery-caption" class="text-xs text-white/80"></p>
+          <p id="gallery-counter" class="text-[11px] text-white/50 mt-0.5"></p>
+        </div>
+      </div>
+
+      <button id="gallery-next-btn" type="button" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0">
+        ›
+      </button>
+    </div>
+
+    <!-- Bottom Filmstrip Thumbnails -->
+    <div id="gallery-filmstrip" class="h-24 px-4 py-3 border-t border-white/10 flex items-center gap-2.5 overflow-x-auto bg-black/40 shrink-0"></div>
+  </div>
+
+  <!-- ==================== 5. FORWARD MESSAGE / IMAGE MODAL ==================== -->
+  <div id="forward-modal" class="hidden fixed inset-0 z-[86] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[80vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-google text-lg font-bold">Forward to Friend</h3>
+        <button id="close-forward-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+      </div>
+
+      <div class="p-3 rounded-2xl mb-4 flex items-center gap-3 border" style="border-color: var(--border-color); background-color: var(--bubble-them);">
+        <img id="forward-preview-img" src="" alt="" class="hidden h-12 w-12 rounded-xl object-cover shrink-0" />
+        <p id="forward-preview-text" class="text-xs italic truncate"></p>
+      </div>
+
+      <div id="forward-friends-list" class="overflow-y-auto flex-1 divide-y" style="border-color: var(--border-color);"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. USER PROFILE MODAL ==================== -->
   <div id="profile-modal" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
@@ -379,7 +487,6 @@
         </p>
       </div>
 
-      <!-- Bio / About Section -->
       <div class="py-4 space-y-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: var(--text-secondary);">About / Bio</span>
@@ -387,25 +494,31 @@
           <textarea id="profile-modal-bio-input" rows="2" maxlength="140" placeholder="Write a short bio about yourself..." class="hidden w-full p-3 rounded-2xl text-sm border focus:outline-none mt-1" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);"></textarea>
         </div>
 
-        <!-- Mutual Friends List on Profile -->
         <div id="profile-modal-mutual-list-wrap" class="hidden">
           <span class="text-xs font-bold uppercase tracking-wider block mb-1.5" style="color: var(--text-secondary);">Mutual Friends</span>
           <div id="profile-modal-mutual-list" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <!-- Profile Action Buttons -->
       <div id="profile-modal-actions" class="pt-2 flex gap-2"></div>
     </div>
   </div>
 
-  <!-- ==================== 5. MESSAGE ACTION MODAL (Long Press / Right Click) ==================== -->
+  <!-- ==================== 7. MESSAGE ACTION MODAL (Reply, Forward, Edit, Copy, Delete) ==================== -->
   <div id="message-action-modal" class="hidden fixed inset-0 z-[80] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-xs rounded-3xl shadow-2xl p-4 space-y-1.5" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color: var(--border-color);">
         <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Message Options</span>
         <button id="close-msg-action-btn" class="p-1 rounded-full hover:bg-black/10 text-xs font-bold">✕</button>
       </div>
+      <button id="msg-action-reply" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
+        <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+        Reply
+      </button>
+      <button id="msg-action-forward" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
+        <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a8 8 0 00-8 8v2m18-10l-6 6m6-6l-6-6"/></svg>
+        Forward
+      </button>
       <button id="msg-action-edit" class="hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
         <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
         Edit Message
@@ -421,7 +534,7 @@
     </div>
   </div>
 
-  <!-- ==================== 6. EDIT MESSAGE MODAL ==================== -->
+  <!-- ==================== 8. EDIT MESSAGE MODAL ==================== -->
   <div id="edit-message-modal" class="hidden fixed inset-0 z-[85] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6" style="background-color: var(--bg-main); color: var(--text-primary);">
       <h3 class="font-google text-lg font-bold mb-3">Edit Message</h3>
@@ -433,7 +546,7 @@
     </div>
   </div>
 
-  <!-- ==================== 7. ADD FRIEND (EXACT @SIMPLE SEARCH & MUTUAL FRIENDS ONLY) ==================== -->
+  <!-- ==================== 9. ADD FRIEND (EXACT @SIMPLE SEARCH & MUTUAL FRIENDS ONLY) ==================== -->
   <div id="add-friend-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[85vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
@@ -447,13 +560,11 @@
       </div>
 
       <div class="overflow-y-auto flex-1 space-y-4 pr-1">
-        <!-- Exact @simple Search Result -->
         <div id="exact-search-section" class="hidden">
           <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">@simple Search Match</h4>
           <div id="exact-search-result" class="divide-y" style="border-color: var(--border-color);"></div>
         </div>
 
-        <!-- Mutual Friends Only (People who share at least 1 friend with you) -->
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Mutual Friends</h4>
           <div id="mutual-friends-list" class="divide-y" style="border-color: var(--border-color);"></div>
@@ -462,7 +573,7 @@
     </div>
   </div>
 
-  <!-- ==================== 8. INCOMING FRIEND REQUESTS MODAL ==================== -->
+  <!-- ==================== 10. INCOMING FRIEND REQUESTS MODAL ==================== -->
   <div id="requests-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[80vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
@@ -473,7 +584,7 @@
     </div>
   </div>
 
-  <!-- ==================== 9. SETTINGS & BETA FEATURES MODAL ==================== -->
+  <!-- ==================== 11. SETTINGS & BETA FEATURES MODAL ==================== -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[88vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4 shrink-0">
@@ -543,7 +654,7 @@
     </div>
   </div>
 
-  <!-- ==================== 10. BETA WARNING CONFIRMATION DIALOG ==================== -->
+  <!-- ==================== 12. BETA WARNING CONFIRMATION DIALOG ==================== -->
   <div id="beta-warning-modal" class="hidden fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white text-[#1f1f1f] w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3">
@@ -566,11 +677,6 @@
         </button>
       </div>
     </div>
-  </div>
-
-  <!-- ==================== 11. FULLSCREEN IMAGE LIGHTBOX ==================== -->
-  <div id="image-lightbox" class="hidden fixed inset-0 z-[70] bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
-    <img id="lightbox-img" src="" alt="Full view" class="max-h-[90vh] max-w-[95vw] rounded-2xl shadow-2xl" />
   </div>
 
   <!-- ==================== FIREBASE & APP LOGIC ==================== -->
@@ -603,17 +709,26 @@
     let activeTab = "chats";
     let activeRoomId = null;
     let activePeer = null;
+    let currentRoomMessages = [];
     let unsubscribeMessages = null;
     let pendingImageBase64 = null;
     let deferredInstallPrompt = null;
     let currentBetaFeature = null;
 
-    // Pending signup profile data before verification
-    let pendingSignupProfile = null;
+    // Sign-up verification method ('email' or 'simple')
+    let signupVerificationMethod = "email";
 
-    // Message action state
+    // Reply state
+    let replyingToMessage = null;
+
+    // Message action & forward state
     let selectedMessageId = null;
     let selectedMessageData = null;
+    let forwardPayload = null;
+
+    // Gallery state
+    let galleryPhotos = [];
+    let galleryIndex = 0;
 
     const betaPrefs = JSON.parse(localStorage.getItem("st_beta_prefs") || '{"theme":"light","rcs_status":true,"sounds":false}');
     applyTheme(betaPrefs.theme);
@@ -627,7 +742,6 @@
       window.location.href = `${PROTECT_URL}?action=login`;
     }
 
-    // Check if returning from login device verification
     const urlParams = new URLSearchParams(window.location.search);
     const verifiedAction = urlParams.get("verified");
     if (verifiedAction === "login") {
@@ -635,7 +749,7 @@
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    // Toggle between Sign In View and Create Account View
+    // Switch between Sign In and Create Account
     document.getElementById("go-to-signup-btn").addEventListener("click", () => {
       document.getElementById("signin-view").classList.add("hidden");
       document.getElementById("signup-view").classList.remove("hidden");
@@ -650,7 +764,32 @@
       document.getElementById("auth-error").classList.add("hidden");
     });
 
-    // Google Sign-In -> Verify device ONLY on login
+    // Verification Method Toggle on Create Account: Email vs @simple
+    const emailMethodBtn = document.getElementById("verify-method-email-btn");
+    const simpleMethodBtn = document.getElementById("verify-method-simple-btn");
+    const signupEmailWrap = document.getElementById("signup-email-wrap");
+    const signupEmailInput = document.getElementById("signup-email");
+    const signupSimpleNotice = document.getElementById("signup-simple-notice");
+
+    emailMethodBtn.addEventListener("click", () => {
+      signupVerificationMethod = "email";
+      emailMethodBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold bg-[#0b57d0] text-white transition";
+      simpleMethodBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold text-[#444746] hover:bg-white/60 transition";
+      signupEmailWrap.classList.remove("hidden");
+      signupEmailInput.required = true;
+      signupSimpleNotice.classList.add("hidden");
+    });
+
+    simpleMethodBtn.addEventListener("click", () => {
+      signupVerificationMethod = "simple";
+      simpleMethodBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold bg-[#0b57d0] text-white transition";
+      emailMethodBtn.className = "py-2 px-3 rounded-lg text-xs font-semibold text-[#444746] hover:bg-white/60 transition";
+      signupEmailWrap.classList.add("hidden");
+      signupEmailInput.required = false;
+      signupSimpleNotice.classList.remove("hidden");
+    });
+
+    // Google Sign-In
     document.getElementById("google-signin-btn").addEventListener("click", async () => {
       const authError = document.getElementById("auth-error");
       authError.classList.add("hidden");
@@ -664,16 +803,28 @@
       }
     });
 
-    // Email Sign-In -> Verify device ONLY on login
+    // Sign In with Email or @simple
     document.getElementById("signin-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const authError = document.getElementById("auth-error");
       authError.classList.add("hidden");
-      const email = document.getElementById("signin-email").value.trim();
+      let identifier = document.getElementById("signin-identifier").value.trim();
       const password = document.getElementById("signin-password").value;
 
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        let loginEmail = identifier;
+        if (!identifier.includes("@") || identifier.startsWith("@")) {
+          const cleanSimple = identifier.replace(/^@/, "").toLowerCase();
+          const q = query(collection(db, "users"), where("handle", "==", cleanSimple));
+          const snap = await getDocs(q);
+          if (snap.empty) {
+            throw new Error(`No account found with @simple "@${cleanSimple}".`);
+          }
+          const foundUser = snap.docs[0].data();
+          loginEmail = foundUser.authEmail || `${cleanSimple}@simple.simplertalk.local`;
+        }
+
+        await signInWithEmailAndPassword(auth, loginEmail, password);
         sessionStorage.removeItem("st_login_verified");
         redirectToProtectLogin();
       } catch (err) {
@@ -682,7 +833,7 @@
       }
     });
 
-    // Create Account Form (1. Name, 2. @simple, 3. Email, 4. Password)
+    // Create Account Form (Name -> @simple -> Verification Method -> Password)
     document.getElementById("signup-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const authError = document.getElementById("auth-error");
@@ -690,7 +841,6 @@
 
       const displayName = document.getElementById("signup-name").value.trim();
       const rawSimple = document.getElementById("signup-simple").value.trim().toLowerCase();
-      const email = document.getElementById("signup-email").value.trim();
       const password = document.getElementById("signup-password").value;
 
       if (!/^[a-z0-9_]{3,20}$/.test(rawSimple)) {
@@ -699,8 +849,19 @@
         return;
       }
 
+      let authEmail = "";
+      if (signupVerificationMethod === "email") {
+        authEmail = signupEmailInput.value.trim();
+        if (!authEmail) {
+          authError.textContent = "Please enter your email address.";
+          authError.classList.remove("hidden");
+          return;
+        }
+      } else {
+        authEmail = `${rawSimple}@simple.simplertalk.local`;
+      }
+
       try {
-        // Check if @simple is already taken
         const q = query(collection(db, "users"), where("handle", "==", rawSimple));
         const existing = await getDocs(q);
         if (!existing.empty) {
@@ -709,12 +870,13 @@
           return;
         }
 
-        // Create Firebase Auth account
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const cred = await createUserWithEmailAndPassword(auth, authEmail, password);
         const profileData = {
           uid: cred.user.uid,
           displayName,
           handle: rawSimple,
+          verificationMethod: signupVerificationMethod,
+          authEmail,
           bio: "",
           friends: [],
           incomingRequests: [],
@@ -744,7 +906,6 @@
 
       currentUser = user;
 
-      // Verify device ONLY on login
       if (sessionStorage.getItem("st_login_verified") !== "true") {
         redirectToProtectLogin();
         return;
@@ -792,6 +953,7 @@
           uid: currentUser.uid,
           displayName,
           handle: rawSimple,
+          verificationMethod: "google",
           bio: "",
           friends: [],
           incomingRequests: [],
@@ -978,7 +1140,7 @@
       if (activePeer) openUserProfile(activePeer);
     });
 
-    // ==================== FRIEND REQUEST ACTIONS (NO CAPTCHA REDIRECT) ====================
+    // ==================== FRIEND REQUEST ACTIONS ====================
     async function sendFriendRequest(targetUid) {
       await updateDoc(doc(db, "users", currentUser.uid), {
         outgoingRequests: arrayUnion(targetUid)
@@ -1025,7 +1187,6 @@
       renderAddFriendModal(e.target.value);
     });
 
-    // Renders ONLY Mutual Friends and Exact @simple Search Matches (No "All People" or "Near You")
     function renderAddFriendModal(filterText = "") {
       const exactSection = document.getElementById("exact-search-section");
       const exactContainer = document.getElementById("exact-search-result");
@@ -1051,7 +1212,6 @@
         exactSection.classList.add("hidden");
       }
 
-      // Compute Mutual Friends (non-friends who share at least 1 friend with current user)
       const mutualCandidates = allUsers
         .filter(u => !myFriends.includes(u.uid))
         .map(u => ({ user: u, mutuals: getMutualFriends(u) }))
@@ -1078,7 +1238,7 @@
       } else if (incoming.includes(u.uid)) {
         actionBtn = `<button data-accept-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-600 text-white">Accept</button>`;
       } else if (outgoing.includes(u.uid)) {
-        actionBtn = `<span class="px-3 py-1.5 rounded-full text-xs font-medium bg-black/10 opacity-75">Requested ✓</span>`;
+        actionBtn = `<span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/10 opacity-75">Requested ✓</span>`;
       } else {
         actionBtn = `<button data-send-req-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa]">+ Add</button>`;
       }
@@ -1258,9 +1418,95 @@
       });
     }
 
+    // ==================== BUILT-IN WEBSITE GALLERY ====================
+    function openGalleryWithPhotos(photos, startIdx = 0, titleLabel = "Simpler Talk Gallery") {
+      if (!photos || photos.length === 0) return;
+      galleryPhotos = photos;
+      galleryIndex = Math.max(0, Math.min(startIdx, photos.length - 1));
+      document.getElementById("gallery-title").textContent = titleLabel;
+      document.getElementById("gallery-modal").classList.remove("hidden");
+      renderGalleryViewer();
+    }
+
+    function renderGalleryViewer() {
+      const current = galleryPhotos[galleryIndex];
+      if (!current) return;
+
+      document.getElementById("gallery-active-img").src = current.imageUrl;
+      document.getElementById("gallery-caption").textContent = current.caption
+        ? `${current.caption} — from @${current.handle}`
+        : `Sent by @${current.handle}`;
+      document.getElementById("gallery-counter").textContent = `${galleryIndex + 1} of ${galleryPhotos.length}`;
+
+      const strip = document.getElementById("gallery-filmstrip");
+      strip.innerHTML = galleryPhotos.map((p, idx) => `
+        <button type="button" data-gal-idx="${idx}" class="h-16 w-16 rounded-xl overflow-hidden shrink-0 border-2 ${idx === galleryIndex ? 'border-[#0b57d0] scale-105' : 'border-transparent opacity-60 hover:opacity-100'} transition">
+          <img src="${p.imageUrl}" alt="Thumbnail" class="h-full w-full object-cover" />
+        </button>
+      `).join("");
+
+      strip.querySelectorAll("[data-gal-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          galleryIndex = Number(btn.dataset.galIdx);
+          renderGalleryViewer();
+        });
+      });
+    }
+
+    document.getElementById("close-gallery-btn").addEventListener("click", () => {
+      document.getElementById("gallery-modal").classList.add("hidden");
+    });
+
+    document.getElementById("gallery-prev-btn").addEventListener("click", () => {
+      if (galleryPhotos.length === 0) return;
+      galleryIndex = (galleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+      renderGalleryViewer();
+    });
+
+    document.getElementById("gallery-next-btn").addEventListener("click", () => {
+      if (galleryPhotos.length === 0) return;
+      galleryIndex = (galleryIndex + 1) % galleryPhotos.length;
+      renderGalleryViewer();
+    });
+
+    document.getElementById("gallery-forward-btn").addEventListener("click", () => {
+      const current = galleryPhotos[galleryIndex];
+      if (!current) return;
+      openForwardModal({
+        text: current.caption || "",
+        imageUrl: current.imageUrl,
+        forwardedFrom: current.handle
+      });
+    });
+
+    document.getElementById("open-gallery-btn").addEventListener("click", () => {
+      const roomPhotos = currentRoomMessages
+        .filter(m => m.imageUrl)
+        .map(m => ({ imageUrl: m.imageUrl, caption: m.text || "", handle: m.handle || "user" }));
+
+      if (roomPhotos.length === 0) {
+        alert("No photos in the active chat yet. Open a conversation with photos or click any photo in chat!");
+        return;
+      }
+      openGalleryWithPhotos(roomPhotos, 0, activePeer ? `Photos with @${activePeer.handle}` : "Chat Gallery");
+    });
+
+    document.getElementById("chat-gallery-btn").addEventListener("click", () => {
+      const roomPhotos = currentRoomMessages
+        .filter(m => m.imageUrl)
+        .map(m => ({ imageUrl: m.imageUrl, caption: m.text || "", handle: m.handle || "user" }));
+      if (roomPhotos.length === 0) {
+        alert("No photos shared in this chat yet.");
+        return;
+      }
+      openGalleryWithPhotos(roomPhotos, 0, activePeer ? `Photos with @${activePeer.handle}` : "Chat Gallery");
+    });
+
+    // ==================== CHAT ROOM & MESSAGES ====================
     function openRoom(roomId, peer) {
       activeRoomId = roomId;
       activePeer = peer;
+      clearReplyState();
 
       if (window.innerWidth < 768) {
         document.getElementById("sidebar").classList.add("hidden");
@@ -1274,6 +1520,7 @@
         document.getElementById("chat-avatar").textContent = peer.handle.slice(0, 2).toUpperCase();
         document.getElementById("chat-online-dot").classList.remove("hidden");
         document.getElementById("view-peer-profile-btn").classList.remove("hidden");
+        document.getElementById("chat-gallery-btn").classList.remove("hidden");
       }
 
       renderSidebar();
@@ -1283,9 +1530,9 @@
       const q = query(collection(db, "messages", activeRoomId, "chats"), orderBy("createdAt", "asc"));
       unsubscribeMessages = onSnapshot(q, (snapshot) => {
         const container = document.getElementById("messages-container");
-        const msgs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        currentRoomMessages = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
 
-        if (msgs.length === 0) {
+        if (currentRoomMessages.length === 0) {
           container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
             <p class="text-sm font-medium">No messages in this chat yet</p>
             <p class="text-xs mt-1">Send a text or photo to start talking!</p>
@@ -1293,21 +1540,38 @@
           return;
         }
 
-        container.innerHTML = msgs.map((m, idx) => {
+        const photoMessages = currentRoomMessages.filter(m => m.imageUrl);
+
+        container.innerHTML = currentRoomMessages.map((m, idx) => {
           const isMe = m.uid === currentUser.uid;
           const timeStr = m.createdAt ? new Date(m.createdAt.toDate()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Sending...';
-          const isLast = idx === msgs.length - 1;
+          const isLast = idx === currentRoomMessages.length - 1;
           const rcsFooter = isMe && isLast && betaPrefs.rcs_status ? ` • Read` : '';
 
-          const imgHtml = m.imageUrl
-            ? `<img src="${m.imageUrl}" alt="Photo" class="rounded-2xl max-h-64 w-auto object-cover mb-1 cursor-pointer hover:opacity-95" onclick="document.getElementById('lightbox-img').src=this.src;document.getElementById('image-lightbox').classList.remove('hidden');" />`
+          const forwardedTag = m.forwardedFrom
+            ? `<div class="text-[10px] font-semibold opacity-80 mb-1 flex items-center gap-1">↪ Forwarded from @${escapeHtml(m.forwardedFrom)}</div>`
             : '';
+
+          const replyQuoteHtml = m.replyTo
+            ? `<div class="mb-1.5 px-2.5 py-1.5 rounded-xl text-xs border-l-2 ${isMe ? 'bg-white/15 border-white' : 'bg-black/5 dark:bg-white/10 border-[#0b57d0]'}">
+                 <p class="font-bold text-[10px] opacity-90">@${escapeHtml(m.replyTo.handle || 'user')}</p>
+                 <p class="truncate opacity-85">${escapeHtml(m.replyTo.text || (m.replyTo.imageUrl ? '📷 Photo' : ''))}</p>
+               </div>`
+            : '';
+
+          let imgHtml = '';
+          if (m.imageUrl) {
+            const photoIdx = photoMessages.findIndex(pm => pm.id === m.id);
+            imgHtml = `<img src="${m.imageUrl}" alt="Photo" data-photo-idx="${photoIdx}" class="gallery-photo-trigger rounded-2xl max-h-64 w-auto object-cover mb-1 cursor-pointer hover:opacity-95" />`;
+          }
 
           const textHtml = m.text ? `<p class="selectable-text break-words">${escapeHtml(m.text)}</p>` : '';
 
           return `
-            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} message-item" data-msg-id="${m.id}" data-msg-uid="${m.uid}" data-msg-text="${escapeHtml(m.text || '')}">
+            <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} message-item" data-msg-id="${m.id}">
               <div class="max-w-[78%] ${m.imageUrl && !m.text ? 'p-1.5' : 'px-4 py-2.5'} text-sm shadow-xs ${isMe ? 'bubble-me' : 'bubble-them'} cursor-pointer select-none">
+                ${forwardedTag}
+                ${replyQuoteHtml}
                 ${imgHtml}
                 ${textHtml}
               </div>
@@ -1317,21 +1581,38 @@
         }).join("");
         container.scrollTop = container.scrollHeight;
 
-        // Bind long-press and right-click event listeners
+        // Open built-in website gallery when clicking any image
+        container.querySelectorAll(".gallery-photo-trigger").forEach(imgEl => {
+          imgEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const startIdx = Number(imgEl.dataset.photoIdx) || 0;
+            const formattedPhotos = photoMessages.map(pm => ({
+              imageUrl: pm.imageUrl,
+              caption: pm.text || "",
+              handle: pm.handle || "user"
+            }));
+            openGalleryWithPhotos(
+              formattedPhotos,
+              startIdx,
+              activePeer ? `Photos with @${activePeer.handle}` : "Simpler Talk Gallery"
+            );
+          });
+        });
+
+        // Bind long-press and right-click message actions
         container.querySelectorAll(".message-item").forEach(el => {
-          const msgId = el.dataset.msgId;
-          const msgUid = el.dataset.msgUid;
-          const msgText = el.dataset.msgText;
+          const msgObj = currentRoomMessages.find(item => item.id === el.dataset.msgId);
+          if (!msgObj) return;
 
           el.addEventListener("contextmenu", (e) => {
             e.preventDefault();
-            openMessageActionModal(msgId, msgUid, msgText);
+            openMessageActionModal(msgObj);
           });
 
           let pressTimer = null;
           el.addEventListener("touchstart", () => {
             pressTimer = setTimeout(() => {
-              openMessageActionModal(msgId, msgUid, msgText);
+              openMessageActionModal(msgObj);
             }, 500);
           });
           el.addEventListener("touchend", () => {
@@ -1344,14 +1625,14 @@
       });
     }
 
-    function openMessageActionModal(msgId, msgUid, msgText) {
-      selectedMessageId = msgId;
-      selectedMessageData = { uid: msgUid, text: msgText };
+    function openMessageActionModal(msgObj) {
+      selectedMessageId = msgObj.id;
+      selectedMessageData = msgObj;
 
       const editBtn = document.getElementById("msg-action-edit");
       const deleteBtn = document.getElementById("msg-action-delete");
 
-      if (msgUid === currentUser.uid) {
+      if (msgObj.uid === currentUser.uid) {
         editBtn.classList.remove("hidden");
         deleteBtn.classList.remove("hidden");
       } else {
@@ -1364,6 +1645,116 @@
 
     document.getElementById("close-msg-action-btn").addEventListener("click", () => {
       document.getElementById("message-action-modal").classList.add("hidden");
+    });
+
+    // Reply to Message (text or image)
+    document.getElementById("msg-action-reply").addEventListener("click", () => {
+      document.getElementById("message-action-modal").classList.add("hidden");
+      if (!selectedMessageData) return;
+
+      replyingToMessage = {
+        id: selectedMessageData.id,
+        handle: selectedMessageData.handle || "user",
+        text: selectedMessageData.text || "",
+        imageUrl: selectedMessageData.imageUrl || null
+      };
+
+      const bar = document.getElementById("reply-preview-bar");
+      const thumb = document.getElementById("reply-preview-thumb");
+      document.getElementById("reply-preview-author").textContent = `Replying to @${replyingToMessage.handle}`;
+      document.getElementById("reply-preview-text").textContent = replyingToMessage.text || (replyingToMessage.imageUrl ? "📷 Photo" : "");
+
+      if (replyingToMessage.imageUrl) {
+        thumb.src = replyingToMessage.imageUrl;
+        thumb.classList.remove("hidden");
+      } else {
+        thumb.classList.add("hidden");
+      }
+
+      bar.classList.remove("hidden");
+      document.getElementById("message-input").focus();
+    });
+
+    function clearReplyState() {
+      replyingToMessage = null;
+      document.getElementById("reply-preview-bar").classList.add("hidden");
+      document.getElementById("reply-preview-thumb").src = "";
+      document.getElementById("reply-preview-thumb").classList.add("hidden");
+    }
+
+    document.getElementById("cancel-reply-btn").addEventListener("click", clearReplyState);
+
+    // Forward Message (text or image)
+    document.getElementById("msg-action-forward").addEventListener("click", () => {
+      document.getElementById("message-action-modal").classList.add("hidden");
+      if (!selectedMessageData) return;
+      openForwardModal({
+        text: selectedMessageData.text || "",
+        imageUrl: selectedMessageData.imageUrl || null,
+        forwardedFrom: selectedMessageData.handle || currentUserProfile.handle
+      });
+    });
+
+    function openForwardModal(payload) {
+      forwardPayload = payload;
+      const modal = document.getElementById("forward-modal");
+      const imgEl = document.getElementById("forward-preview-img");
+      const txtEl = document.getElementById("forward-preview-text");
+      const listEl = document.getElementById("forward-friends-list");
+
+      if (payload.imageUrl) {
+        imgEl.src = payload.imageUrl;
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+      txtEl.textContent = payload.text || (payload.imageUrl ? "Forwarded photo" : "");
+
+      const myFriends = currentUserProfile?.friends || [];
+      const friendUsers = allUsers.filter(u => myFriends.includes(u.uid));
+
+      if (friendUsers.length === 0) {
+        listEl.innerHTML = `<p class="text-xs opacity-60 py-6 text-center">You don't have any friends to forward to yet.</p>`;
+      } else {
+        listEl.innerHTML = friendUsers.map(u => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-[#0b57d0] text-white flex items-center justify-center font-bold text-xs uppercase">${u.handle.slice(0, 2)}</div>
+              <div class="truncate">
+                <p class="text-sm font-medium truncate">${escapeHtml(u.displayName)}</p>
+                <p class="text-xs opacity-70">@${escapeHtml(u.handle)}</p>
+              </div>
+            </div>
+            <button type="button" data-forward-to-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full bg-[#0b57d0] text-white text-xs font-semibold">
+              Send
+            </button>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-forward-to-uid]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const targetUid = btn.dataset.forwardToUid;
+            const targetRoomId = [currentUser.uid, targetUid].sort().join("_");
+            await addDoc(collection(db, "messages", targetRoomId, "chats"), {
+              uid: currentUser.uid,
+              handle: currentUserProfile.handle,
+              text: forwardPayload.text || "",
+              imageUrl: forwardPayload.imageUrl || null,
+              forwardedFrom: forwardPayload.forwardedFrom || null,
+              createdAt: serverTimestamp()
+            });
+            modal.classList.add("hidden");
+            const peer = allUsers.find(u => u.uid === targetUid);
+            if (peer) startDirectChat(peer);
+          });
+        });
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    document.getElementById("close-forward-btn").addEventListener("click", () => {
+      document.getElementById("forward-modal").classList.add("hidden");
     });
 
     document.getElementById("msg-action-copy").addEventListener("click", () => {
@@ -1389,7 +1780,7 @@
     document.getElementById("msg-action-edit").addEventListener("click", () => {
       document.getElementById("message-action-modal").classList.add("hidden");
       if (selectedMessageData) {
-        document.getElementById("edit-message-input").value = selectedMessageData.text;
+        document.getElementById("edit-message-input").value = selectedMessageData.text || "";
         document.getElementById("edit-message-modal").classList.remove("hidden");
       }
     });
@@ -1475,6 +1866,7 @@
       const input = document.getElementById("message-input");
       const text = input.value.trim();
       const imageUrl = pendingImageBase64;
+      const replyPayload = replyingToMessage;
 
       if (!text && !imageUrl) return;
 
@@ -1483,6 +1875,7 @@
       document.getElementById("image-file-input").value = "";
       document.getElementById("image-preview-bar").classList.add("hidden");
       document.getElementById("emoji-tray").classList.add("hidden");
+      clearReplyState();
 
       if (betaPrefs.sounds) playTextPop();
 
@@ -1492,6 +1885,7 @@
           handle: currentUserProfile.handle,
           text,
           imageUrl: imageUrl || null,
+          replyTo: replyPayload || null,
           createdAt: serverTimestamp()
         });
       } catch (err) {
