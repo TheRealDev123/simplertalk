@@ -115,6 +115,10 @@
           </svg>
           Continue with Google
         </button>
+        <button id="github-signin-btn" type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-full border border-[#747775] hover:bg-[#f8fafd] transition font-medium text-sm text-[#1f1f1f] mb-4">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 00-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.64-1.23-1.64-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.64 3.76 1.87.1-.73.39-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 015.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0012 .9z"/></svg>
+          Continue with GitHub
+        </button>
 
         <div class="relative flex py-2 items-center mb-4">
           <div class="flex-grow border-t border-[#e0e3e7]"></div>
@@ -282,19 +286,24 @@
 
       <!-- Filter Tabs -->
       <div class="px-4 flex gap-2 border-b pb-2.5" style="border-color: var(--border-color);">
-        <button id="tab-chats" class="px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white">Chats</button>
-        <button id="tab-friends" class="px-4 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Friends (<span id="friends-count">0</span>)</button>
+        <button id="tab-chats" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white">Chats</button>
+        <button id="tab-friends" class="px-3 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Friends (<span id="friends-count">0</span>)</button>
+        <button id="tab-smails" class="px-3 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Smails</button>
       </div>
 
       <!-- Conversation / Friends List -->
       <div id="sidebar-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
 
-      <!-- Floating Start Chat / Add Friend Button -->
       <div class="p-4 flex justify-end">
-        <button id="fab-start-chat" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#0b57d0] hover:bg-[#0842a0] text-white font-google font-medium text-sm shadow-lg transition active:scale-95">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Add Friend / Mutuals
-        </button>
+        <div class="relative">
+          <button id="sidebar-plus-btn" type="button" aria-label="Create or invite" aria-expanded="false" aria-controls="sidebar-plus-menu" class="w-14 h-14 rounded-2xl bg-[#0b57d0] hover:bg-[#0842a0] text-white flex items-center justify-center shadow-lg transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          </button>
+          <div id="sidebar-plus-menu" class="hidden absolute bottom-full right-0 mb-2 w-56 p-2 rounded-2xl shadow-xl border z-30" style="background-color: var(--bg-main); border-color: var(--border-color);">
+            <button id="menu-create-group-btn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-sm hover:bg-black/5">Create a group</button>
+            <button id="menu-add-friend-btn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-sm hover:bg-black/5">Add friends / mutuals</button>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -319,6 +328,12 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <button id="start-voice-call-btn" type="button" title="Start voice call" class="hidden p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Start voice call">
+            <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.3a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.2 1.1a11 11 0 005.47 5.47l1.1-2.2a1 1 0 011.2-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.16 21 3 14.84 3 7V5z"/></svg>
+          </button>
+          <button id="start-video-call-btn" type="button" title="Start video call" class="hidden p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Start video call">
+            <svg class="w-5 h-5" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 10l5-3v10l-5-3"/></svg>
+          </button>
           <button id="chat-gallery-btn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/5 dark:bg-white/10 hover:opacity-80 transition">
             Gallery
           </button>
@@ -327,6 +342,12 @@
           </button>
         </div>
       </header>
+
+      <div id="group-pinned-banner" class="hidden px-4 py-2 border-b flex items-center gap-2 text-xs" style="border-color: var(--border-color); background-color: var(--accent-soft); color: var(--text-primary);">
+        <span aria-hidden="true">📌</span>
+        <span class="font-semibold shrink-0">Pinned</span>
+        <span id="group-pinned-text" class="truncate flex-1"></span>
+      </div>
 
       <!-- Messages Stream -->
       <div id="messages-container" class="flex-1 overflow-y-auto p-4 space-y-3">
@@ -398,6 +419,42 @@
           <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </form>
+    </main>
+
+    <main id="smails-pane" class="hidden flex-1 flex-col h-full" style="background-color: var(--bg-main); color: var(--text-primary);">
+      <header class="h-16 px-4 border-b flex items-center gap-3 shrink-0" style="border-color: var(--border-color); background-color: var(--bg-main);">
+        <button id="smails-back-btn" type="button" class="md:hidden p-2 rounded-full hover:bg-black/5" aria-label="Back to sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div>
+          <h2 class="font-google font-bold text-lg">Smails</h2>
+          <p class="text-xs opacity-70">Email your friends from your real email address</p>
+        </div>
+      </header>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <form id="smail-form" class="max-w-2xl mx-auto space-y-4">
+          <div class="p-4 rounded-2xl border" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
+            <p class="text-xs font-semibold uppercase tracking-wide opacity-70">Reply-to address</p>
+            <p id="smail-sender-email" class="mt-1 text-sm font-medium">Loading account email…</p>
+            <p class="mt-1 text-xs opacity-70">Smails are delivered by the configured verified sender. Replies go to your account email.</p>
+          </div>
+          <label class="block text-sm font-medium">To
+            <select id="smail-recipient" required class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);">
+              <option value="">Choose a friend</option>
+            </select>
+          </label>
+          <label class="block text-sm font-medium">Subject
+            <input id="smail-subject" type="text" required maxlength="160" placeholder="What's this Smail about?" class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);" />
+          </label>
+          <label class="block text-sm font-medium">Message
+            <textarea id="smail-body" required maxlength="10000" rows="10" placeholder="Write your email…" class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none resize-y" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);"></textarea>
+          </label>
+          <p id="smail-status" class="hidden text-sm" role="status" aria-live="polite"></p>
+          <div class="flex justify-end">
+            <button id="send-smail-btn" type="submit" class="px-6 py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-semibold">Send Smail</button>
+          </div>
+        </form>
+      </div>
     </main>
   </div>
 
@@ -515,6 +572,20 @@
         <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
         Reply
       </button>
+      <button id="msg-action-react" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
+        <span class="w-4 text-center">👍</span>
+        React
+      </button>
+      <div id="message-reaction-picker" class="hidden px-3 pb-2 flex items-center justify-between gap-1">
+        <button type="button" data-react-emoji="👍" aria-label="React with thumbs up" class="text-xl hover:scale-125 transition">👍</button>
+        <button type="button" data-react-emoji="❤️" aria-label="React with heart" class="text-xl hover:scale-125 transition">❤️</button>
+        <button type="button" data-react-emoji="😂" aria-label="React with laugh" class="text-xl hover:scale-125 transition">😂</button>
+        <button type="button" data-react-emoji="🎉" aria-label="React with celebration" class="text-xl hover:scale-125 transition">🎉</button>
+      </div>
+      <button id="msg-action-pin" type="button" class="hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
+        <span class="w-4 text-center">📌</span>
+        <span id="msg-action-pin-label">Pin for everyone</span>
+      </button>
       <button id="msg-action-forward" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
         <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a8 8 0 00-8 8v2m18-10l-6 6m6-6l-6-6"/></svg>
         Forward
@@ -568,6 +639,58 @@
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">Mutual Friends</h4>
           <div id="mutual-friends-list" class="divide-y" style="border-color: var(--border-color);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="create-group-modal" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[85vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-google text-lg font-bold">Create a group</h3>
+          <p class="text-xs opacity-70 mt-1">Start a team or a group chat with friends.</p>
+        </div>
+        <button id="close-create-group-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-sm" aria-label="Close">✕</button>
+      </div>
+      <form id="create-group-form" class="flex flex-col min-h-0 gap-3">
+        <label class="text-xs font-semibold">Group name
+          <input id="group-name-input" type="text" required maxlength="50" placeholder="Weekend plans" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal focus:outline-none" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);" />
+        </label>
+        <label class="text-xs font-semibold">Group mention
+          <div class="mt-1 flex items-center rounded-xl border px-3" style="background-color: var(--bubble-them); border-color: var(--border-color);">
+            <span class="text-sm opacity-70">@</span>
+            <input id="group-alias-input" type="text" required minlength="2" maxlength="24" pattern="[a-zA-Z0-9_-]+" placeholder="weekend" class="w-full px-2 py-2.5 bg-transparent text-sm font-normal focus:outline-none" />
+          </div>
+          <span class="block mt-1 font-normal opacity-70">Members can notify everyone with <strong>@weekend</strong> or <strong>#weekend</strong>.</span>
+        </label>
+        <p id="create-group-error" class="hidden text-xs text-red-600" role="alert"></p>
+        <div class="text-xs font-semibold">Add people by @simple</div>
+        <div id="group-member-picker" class="flex-1 min-h-20 overflow-y-auto rounded-xl border px-3 divide-y" style="border-color: var(--border-color);"></div>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-semibold">Create group</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="call-modal" class="hidden fixed inset-0 z-[100] bg-[#101114] text-white flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-3xl">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <p id="call-title" class="font-google font-bold">Call</p>
+          <p id="call-status" class="text-sm text-white/70">Connecting…</p>
+        </div>
+        <button id="hangup-call-btn" type="button" class="rounded-full bg-red-600 hover:bg-red-700 px-5 py-3 text-sm font-semibold">End call</button>
+      </div>
+      <div class="relative aspect-video rounded-2xl bg-black overflow-hidden">
+        <video id="remote-call-video" autoplay playsinline class="w-full h-full object-cover"></video>
+        <video id="local-call-video" autoplay muted playsinline class="absolute right-3 bottom-3 w-1/4 max-h-40 aspect-video object-cover rounded-xl border border-white/30 bg-black"></video>
+        <div id="incoming-call-actions" class="hidden absolute inset-0 bg-black/70 flex items-center justify-center gap-3">
+          <button id="reject-call-btn" type="button" class="rounded-full bg-red-600 px-5 py-3 font-semibold">Decline</button>
+          <button id="accept-call-btn" type="button" class="rounded-full bg-green-600 px-5 py-3 font-semibold">Answer</button>
+        </div>
+        <div class="absolute left-3 bottom-3 flex gap-2">
+          <button id="toggle-call-mic-btn" type="button" class="rounded-full bg-black/60 px-3 py-2 text-xs">Mute mic</button>
+          <button id="toggle-call-camera-btn" type="button" class="rounded-full bg-black/60 px-3 py-2 text-xs">Turn camera off</button>
         </div>
       </div>
     </div>
@@ -682,8 +805,9 @@
   <!-- ==================== FIREBASE & APP LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where, getDocs, addDoc, onSnapshot, orderBy, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-functions.js";
 
     const PROTECT_URL = "https://therealdev123.github.io/simplertalk/protect";
 
@@ -700,7 +824,11 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const functions = getFunctions(app, "us-central1");
+    const sendSmailRequest = httpsCallable(functions, "sendSmail");
     const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
+    githubProvider.addScope("user:email");
 
     // App State
     let currentUser = null;
@@ -711,6 +839,10 @@
     let activePeer = null;
     let currentRoomMessages = [];
     let unsubscribeMessages = null;
+    let groups = [];
+    let activeGroup = null;
+    let unsubscribeGroups = null;
+    let unsubscribeIncomingCalls = null;
     let pendingImageBase64 = null;
     let deferredInstallPrompt = null;
     let currentBetaFeature = null;
@@ -729,6 +861,12 @@
     // Gallery state
     let galleryPhotos = [];
     let galleryIndex = 0;
+    let activeCall = null;
+    let activeCallPeerConnection = null;
+    let activeCallLocalStream = null;
+    let activeCallDocUnsubscribe = null;
+    let activeCallCandidatesUnsubscribe = null;
+    let pendingCallIceCandidates = [];
 
     const betaPrefs = JSON.parse(localStorage.getItem("st_beta_prefs") || '{"theme":"light","rcs_status":true,"sounds":false}');
     applyTheme(betaPrefs.theme);
@@ -795,6 +933,19 @@
       authError.classList.add("hidden");
       try {
         await signInWithPopup(auth, googleProvider);
+        sessionStorage.removeItem("st_login_verified");
+        redirectToProtectLogin();
+      } catch (err) {
+        authError.textContent = err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("github-signin-btn").addEventListener("click", async () => {
+      const authError = document.getElementById("auth-error");
+      authError.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, githubProvider);
         sessionStorage.removeItem("st_login_verified");
         redirectToProtectLogin();
       } catch (err) {
@@ -896,6 +1047,18 @@
     // Auth State Observer
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
+        if (unsubscribeGroups) unsubscribeGroups();
+        if (unsubscribeIncomingCalls) unsubscribeIncomingCalls();
+        if (unsubscribeMessages) unsubscribeMessages();
+        cleanupActiveCall();
+        groups = [];
+        allUsers = [];
+        activeRoomId = null;
+        activePeer = null;
+        activeGroup = null;
+        currentRoomMessages = [];
+        document.getElementById("smails-pane").classList.add("hidden");
+        document.getElementById("sidebar").classList.remove("hidden");
         currentUser = null;
         currentUserProfile = null;
         document.getElementById("auth-screen").classList.remove("hidden");
@@ -953,7 +1116,8 @@
           uid: currentUser.uid,
           displayName,
           handle: rawSimple,
-          verificationMethod: "google",
+          verificationMethod: currentUser.providerData.some(provider => provider.providerId === "github.com") ? "github" : "google",
+          authEmail: currentUser.email || "",
           bio: "",
           friends: [],
           incomingRequests: [],
@@ -974,6 +1138,36 @@
     function enterApp() {
       document.getElementById("app-screen").classList.remove("hidden");
       updateHeaderBadges();
+
+      if (unsubscribeGroups) unsubscribeGroups();
+      unsubscribeGroups = onSnapshot(
+        query(collection(db, "groups"), where("members", "array-contains", currentUser.uid)),
+        (snap) => {
+          groups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeGroup) {
+            activeGroup = groups.find(group => group.id === activeGroup.id) || activeGroup;
+            renderGroupPinnedBanner();
+          }
+          renderSidebar();
+        },
+        (err) => {
+          console.error("Could not load groups:", err);
+          alert(`Could not load your groups: ${err.message}`);
+        }
+      );
+
+      if (unsubscribeIncomingCalls) unsubscribeIncomingCalls();
+      unsubscribeIncomingCalls = onSnapshot(
+        query(collection(db, "calls"), where("calleeUid", "==", currentUser.uid)),
+        (snap) => {
+          const incoming = snap.docs.find(call => call.data().status === "ringing");
+          if (incoming && !activeCall) showIncomingCall(incoming.id, incoming.data());
+        },
+        (err) => {
+          console.error("Could not listen for incoming calls:", err);
+          alert(`Could not listen for incoming calls: ${err.message}`);
+        }
+      );
 
       onSnapshot(doc(db, "users", currentUser.uid), (snap) => {
         if (snap.exists()) {
@@ -999,6 +1193,7 @@
           }
 
           renderSidebar();
+          renderSmailRecipients();
           renderRequestsModal();
           renderAddFriendModal(document.getElementById("directory-search-input").value);
         }
@@ -1007,6 +1202,7 @@
       onSnapshot(collection(db, "users"), (snap) => {
         allUsers = snap.docs.map(d => d.data()).filter(u => u.uid !== currentUser.uid && u.handle);
         renderSidebar();
+        renderSmailRecipients();
         renderRequestsModal();
         renderAddFriendModal(document.getElementById("directory-search-input").value);
       });
@@ -1177,7 +1373,6 @@
       document.getElementById("directory-search-input").focus();
     }
 
-    document.getElementById("fab-start-chat").addEventListener("click", openAddFriendModalDirectly);
     document.getElementById("trigger-add-friend-bar").addEventListener("click", openAddFriendModalDirectly);
     document.getElementById("close-add-modal-btn").addEventListener("click", () => {
       document.getElementById("add-friend-modal").classList.add("hidden");
@@ -1341,18 +1536,188 @@
       });
     }
 
-    document.getElementById("tab-chats").addEventListener("click", () => {
-      activeTab = "chats";
-      document.getElementById("tab-chats").className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white";
-      document.getElementById("tab-friends").className = "px-4 py-1.5 rounded-full text-xs font-medium opacity-75";
-      renderSidebar();
+    function setSidebarTab(tab) {
+      activeTab = tab;
+      ["chats", "friends", "smails"].forEach(name => {
+        const button = document.getElementById(`tab-${name}`);
+        button.className = name === tab
+          ? "px-3 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white"
+          : "px-3 py-1.5 rounded-full text-xs font-medium opacity-75";
+      });
+
+      const chatPane = document.getElementById("chat-pane");
+      const smailsPane = document.getElementById("smails-pane");
+      const sidebar = document.getElementById("sidebar");
+      if (tab === "smails") {
+        chatPane.style.display = "none";
+        smailsPane.classList.remove("hidden");
+        smailsPane.classList.add("flex");
+        if (window.innerWidth < 768) sidebar.classList.add("hidden");
+        renderSmailRecipients();
+      } else {
+        smailsPane.classList.add("hidden");
+        smailsPane.classList.remove("flex");
+        chatPane.style.display = "";
+        if (window.innerWidth < 768) {
+          sidebar.classList.remove("hidden");
+          chatPane.classList.add("hidden");
+          chatPane.classList.remove("flex");
+        }
+        renderSidebar();
+      }
+    }
+
+    document.getElementById("tab-chats").addEventListener("click", () => setSidebarTab("chats"));
+    document.getElementById("tab-friends").addEventListener("click", () => setSidebarTab("friends"));
+    document.getElementById("tab-smails").addEventListener("click", () => setSidebarTab("smails"));
+    document.getElementById("smails-back-btn").addEventListener("click", () => setSidebarTab("chats"));
+
+    function renderSmailRecipients() {
+      const select = document.getElementById("smail-recipient");
+      const friendUids = currentUserProfile?.friends || [];
+      const friends = allUsers.filter(user => friendUids.includes(user.uid));
+      const selectedUid = select.value;
+      select.innerHTML = `<option value="">Choose a friend</option>${friends.map(friend =>
+        `<option value="${escapeHtml(friend.uid)}">${escapeHtml(friend.displayName || friend.handle)} (@${escapeHtml(friend.handle)})</option>`
+      ).join("")}`;
+      if (friends.some(friend => friend.uid === selectedUid)) select.value = selectedUid;
+      document.getElementById("smail-sender-email").textContent =
+        currentUser?.email || "No email address is available on this sign-in.";
+    }
+
+    function setSmailStatus(message, isError = false) {
+      const status = document.getElementById("smail-status");
+      status.textContent = message;
+      status.classList.toggle("hidden", !message);
+      status.classList.toggle("text-red-600", isError);
+      status.classList.toggle("text-green-700", !isError);
+    }
+
+    document.getElementById("smail-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const recipientUid = document.getElementById("smail-recipient").value;
+      const subject = document.getElementById("smail-subject").value.trim();
+      const body = document.getElementById("smail-body").value.trim();
+      const sendButton = document.getElementById("send-smail-btn");
+      if (!currentUser?.email) {
+        setSmailStatus("Your sign-in does not provide an email address, so Smails cannot be sent from this account.", true);
+        return;
+      }
+      if (!recipientUid || !subject || !body) return;
+
+      sendButton.disabled = true;
+      sendButton.textContent = "Sending…";
+      setSmailStatus("");
+      try {
+        await sendSmailRequest({ recipientUid, subject, body });
+        const friend = allUsers.find(user => user.uid === recipientUid);
+        setSmailStatus(`Smail sent to ${friend ? `@${friend.handle}` : "your friend"}.`);
+        document.getElementById("smail-subject").value = "";
+        document.getElementById("smail-body").value = "";
+      } catch (err) {
+        console.error("Could not send Smail:", err);
+        setSmailStatus(`Could not send Smail: ${err.message}`, true);
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send Smail";
+      }
     });
 
-    document.getElementById("tab-friends").addEventListener("click", () => {
-      activeTab = "friends";
-      document.getElementById("tab-friends").className = "px-4 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white";
-      document.getElementById("tab-chats").className = "px-4 py-1.5 rounded-full text-xs font-medium opacity-75";
-      renderSidebar();
+    function openCreateGroupModal() {
+      document.getElementById("create-group-error").classList.add("hidden");
+      document.getElementById("create-group-form").reset();
+      renderGroupMemberPicker();
+      document.getElementById("create-group-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("sidebar-plus-btn").addEventListener("click", () => {
+      const menu = document.getElementById("sidebar-plus-menu");
+      const isOpen = menu.classList.toggle("hidden") === false;
+      document.getElementById("sidebar-plus-btn").setAttribute("aria-expanded", String(isOpen));
+    });
+    document.getElementById("menu-create-group-btn").addEventListener("click", () => {
+      document.getElementById("sidebar-plus-menu").classList.add("hidden");
+      document.getElementById("sidebar-plus-btn").setAttribute("aria-expanded", "false");
+      openCreateGroupModal();
+    });
+    document.getElementById("menu-add-friend-btn").addEventListener("click", () => {
+      document.getElementById("sidebar-plus-menu").classList.add("hidden");
+      document.getElementById("sidebar-plus-btn").setAttribute("aria-expanded", "false");
+      openAddFriendModalDirectly();
+    });
+    document.addEventListener("click", (event) => {
+      const menuWrap = document.getElementById("sidebar-plus-btn").parentElement;
+      if (!menuWrap.contains(event.target)) {
+        document.getElementById("sidebar-plus-menu").classList.add("hidden");
+        document.getElementById("sidebar-plus-btn").setAttribute("aria-expanded", "false");
+      }
+    });
+    document.getElementById("close-create-group-btn").addEventListener("click", () => {
+      document.getElementById("create-group-modal").classList.add("hidden");
+    });
+
+    function renderGroupMemberPicker() {
+      const picker = document.getElementById("group-member-picker");
+      if (allUsers.length === 0) {
+        picker.innerHTML = `<p class="py-4 text-xs opacity-70">No other Simpler Talk users are available yet.</p>`;
+        return;
+      }
+      picker.innerHTML = allUsers.map(user => `
+        <label class="py-2.5 flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" name="group-member" value="${escapeHtml(user.uid)}" class="w-4 h-4 accent-[#0b57d0]" />
+          <span class="min-w-0">
+            <span class="block text-sm font-medium truncate">${escapeHtml(user.displayName || user.handle)}</span>
+            <span class="block text-xs opacity-70">@${escapeHtml(user.handle)}</span>
+          </span>
+        </label>
+      `).join("");
+    }
+
+    document.getElementById("create-group-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const error = document.getElementById("create-group-error");
+      error.classList.add("hidden");
+      const name = document.getElementById("group-name-input").value.trim();
+      const alias = document.getElementById("group-alias-input").value.trim().toLowerCase().replace(/^[@#]/, "");
+      const selectedMembers = [...document.querySelectorAll('input[name="group-member"]:checked')].map(input => input.value);
+      if (!/^[a-z0-9_-]{2,24}$/.test(alias)) {
+        error.textContent = "The group mention must be 2–24 letters, numbers, underscores, or hyphens.";
+        error.classList.remove("hidden");
+        return;
+      }
+      if (selectedMembers.length === 0) {
+        error.textContent = "Choose at least one person to create a group.";
+        error.classList.remove("hidden");
+        return;
+      }
+      if (groups.some(group => (group.alias || "").toLowerCase() === alias)) {
+        error.textContent = "You already have a group with that mention. Choose another one.";
+        error.classList.remove("hidden");
+        return;
+      }
+      try {
+        const groupRef = doc(collection(db, "groups"));
+        const memberUids = [...new Set([currentUser.uid, ...selectedMembers])];
+        const memberHandles = Object.fromEntries(
+          memberUids.map(uid => {
+            const member = uid === currentUser.uid ? currentUserProfile : allUsers.find(user => user.uid === uid);
+            return [uid, member?.handle || "user"];
+          })
+        );
+        await setDoc(groupRef, {
+          name,
+          alias,
+          roomId: `group_${groupRef.id}`,
+          createdBy: currentUser.uid,
+          members: memberUids,
+          memberHandles,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("create-group-modal").classList.add("hidden");
+      } catch (err) {
+        error.textContent = `Could not create the group: ${err.message}`;
+        error.classList.remove("hidden");
+      }
     });
 
     function renderSidebar() {
@@ -1381,11 +1746,20 @@
           </div>
         `).join("");
       } else {
-        if (friendUsers.length === 0) {
+        const groupItems = groups.map(group => `
+          <button data-group-id="${escapeHtml(group.id)}" class="w-full flex items-center gap-3 p-3 rounded-2xl ${activeGroup?.id === group.id ? 'bg-[#0b57d0]/15' : 'hover:bg-black/5'} transition text-left">
+            <div class="w-11 h-11 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-bold text-lg">#</div>
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-sm truncate">${escapeHtml(group.name)}</p>
+              <p class="text-xs opacity-70 truncate">@${escapeHtml(group.alias)} · ${(group.members || []).length} members</p>
+            </div>
+          </button>
+        `).join("");
+        if (friendUsers.length === 0 && groups.length === 0) {
           list.innerHTML = `<div class="p-6 text-center text-xs opacity-70">No active chats yet. Tap <strong>Add Friend / Mutuals</strong> to connect!</div>`;
           return;
         }
-        list.innerHTML = friendUsers.map(u => {
+        const friendItems = friendUsers.map(u => {
           const roomId = [currentUser.uid, u.uid].sort().join("_");
           const isSelected = activeRoomId === roomId;
           return `
@@ -1401,7 +1775,15 @@
             </button>
           `;
         }).join("");
+        list.innerHTML = `${groupItems}${friendItems}`;
       }
+
+      list.querySelectorAll("[data-group-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const group = groups.find(item => item.id === btn.dataset.groupId);
+          if (group) openRoom(group.roomId, null, group);
+        });
+      });
 
       list.querySelectorAll("[data-peer-uid]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1503,10 +1885,24 @@
     });
 
     // ==================== CHAT ROOM & MESSAGES ====================
-    function openRoom(roomId, peer) {
+    function renderGroupPinnedBanner() {
+      const banner = document.getElementById("group-pinned-banner");
+      const pinnedMessage = activeGroup?.pinnedMessage;
+      if (!pinnedMessage) {
+        banner.classList.add("hidden");
+        return;
+      }
+      document.getElementById("group-pinned-text").textContent =
+        `${pinnedMessage.handle ? `@${pinnedMessage.handle}: ` : ""}${pinnedMessage.text || "Photo"}`;
+      banner.classList.remove("hidden");
+    }
+
+    function openRoom(roomId, peer, group = null) {
       activeRoomId = roomId;
       activePeer = peer;
+      activeGroup = group;
       clearReplyState();
+      renderGroupPinnedBanner();
 
       if (window.innerWidth < 768) {
         document.getElementById("sidebar").classList.add("hidden");
@@ -1521,6 +1917,17 @@
         document.getElementById("chat-online-dot").classList.remove("hidden");
         document.getElementById("view-peer-profile-btn").classList.remove("hidden");
         document.getElementById("chat-gallery-btn").classList.remove("hidden");
+        document.getElementById("start-voice-call-btn").classList.remove("hidden");
+        document.getElementById("start-video-call-btn").classList.remove("hidden");
+      } else if (group) {
+        document.getElementById("chat-title").textContent = group.name;
+        document.getElementById("chat-subtitle").textContent = `@${group.alias} · ${(group.members || []).length} members · mention @${group.alias} or #${group.alias}`;
+        document.getElementById("chat-avatar").textContent = "#";
+        document.getElementById("chat-online-dot").classList.add("hidden");
+        document.getElementById("view-peer-profile-btn").classList.add("hidden");
+        document.getElementById("chat-gallery-btn").classList.remove("hidden");
+        document.getElementById("start-voice-call-btn").classList.add("hidden");
+        document.getElementById("start-video-call-btn").classList.add("hidden");
       }
 
       renderSidebar();
@@ -1565,21 +1972,50 @@
             imgHtml = `<img src="${m.imageUrl}" alt="Photo" data-photo-idx="${photoIdx}" class="gallery-photo-trigger rounded-2xl max-h-64 w-auto object-cover mb-1 cursor-pointer hover:opacity-95" />`;
           }
 
-          const textHtml = m.text ? `<p class="selectable-text break-words">${escapeHtml(m.text)}</p>` : '';
+          let formattedText = escapeHtml(m.text || "");
+          if (activeGroup && activeGroup.alias) {
+            const alias = activeGroup.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const mentionPattern = new RegExp(`(^|\\s)([@#](?:${alias}|all))(?=$|\\s|[,.!?])`, "gi");
+            formattedText = formattedText.replace(mentionPattern, '$1<span class="font-bold underline">$2</span>');
+          }
+          const textHtml = m.text ? `<p class="selectable-text break-words">${formattedText}</p>` : '';
 
+          const senderHtml = activeGroup
+            ? `<p class="text-[10px] font-semibold opacity-75 mb-1">${isMe ? "You" : `@${escapeHtml(m.handle || "user")}`}</p>`
+            : "";
+          const reactionGroups = (Array.isArray(m.reactions) ? m.reactions : []).reduce((result, reaction) => {
+            if (!reaction || typeof reaction.emoji !== "string" || typeof reaction.uid !== "string") return result;
+            result[reaction.emoji] = result[reaction.emoji] || [];
+            result[reaction.emoji].push(reaction);
+            return result;
+          }, {});
+          const reactionHtml = Object.entries(reactionGroups).map(([emoji, reactions]) => `
+            <button type="button" data-message-reaction="${m.id}" data-reaction-emoji="${escapeHtml(emoji)}" aria-label="${reactions.length} reactions: ${escapeHtml(emoji)}" class="px-2 py-0.5 rounded-full border text-xs ${reactions.some(reaction => reaction.uid === currentUser.uid) ? 'border-[#0b57d0] bg-[#d3e3fd]' : 'border-black/10 bg-white/80'}">
+              ${escapeHtml(emoji)} ${reactions.length}
+            </button>
+          `).join("");
           return `
             <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} message-item" data-msg-id="${m.id}">
               <div class="max-w-[78%] ${m.imageUrl && !m.text ? 'p-1.5' : 'px-4 py-2.5'} text-sm shadow-xs ${isMe ? 'bubble-me' : 'bubble-them'} cursor-pointer select-none">
+                ${senderHtml}
                 ${forwardedTag}
                 ${replyQuoteHtml}
                 ${imgHtml}
                 ${textHtml}
               </div>
+              ${reactionHtml ? `<div class="flex gap-1 mt-1">${reactionHtml}</div>` : ""}
               <span class="text-[10px] opacity-60 mt-1 mx-2">${timeStr}${rcsFooter}</span>
             </div>
           `;
         }).join("");
         container.scrollTop = container.scrollHeight;
+
+        container.querySelectorAll("[data-message-reaction]").forEach(button => {
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            toggleMessageReaction(button.dataset.messageReaction, button.dataset.reactionEmoji);
+          });
+        });
 
         // Open built-in website gallery when clicking any image
         container.querySelectorAll(".gallery-photo-trigger").forEach(imgEl => {
@@ -1639,12 +2075,65 @@
         editBtn.classList.add("hidden");
         deleteBtn.classList.add("hidden");
       }
+      const pinBtn = document.getElementById("msg-action-pin");
+      const pinned = activeGroup?.pinnedMessage?.messageId === msgObj.id;
+      pinBtn.classList.toggle("hidden", !activeGroup);
+      document.getElementById("msg-action-pin-label").textContent = pinned ? "Unpin for everyone" : "Pin for everyone";
+      document.getElementById("message-reaction-picker").classList.add("hidden");
 
       document.getElementById("message-action-modal").classList.remove("hidden");
     }
 
     document.getElementById("close-msg-action-btn").addEventListener("click", () => {
       document.getElementById("message-action-modal").classList.add("hidden");
+    });
+
+    document.getElementById("msg-action-react").addEventListener("click", () => {
+      document.getElementById("message-reaction-picker").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll("[data-react-emoji]").forEach(button => {
+      button.addEventListener("click", async () => {
+        document.getElementById("message-action-modal").classList.add("hidden");
+        document.getElementById("message-reaction-picker").classList.add("hidden");
+        if (selectedMessageId) await toggleMessageReaction(selectedMessageId, button.dataset.reactEmoji);
+      });
+    });
+
+    async function toggleMessageReaction(messageId, emoji) {
+      const message = currentRoomMessages.find(item => item.id === messageId);
+      if (!message || !activeRoomId) return;
+      const reaction = { uid: currentUser.uid, emoji };
+      const existing = (Array.isArray(message.reactions) ? message.reactions : [])
+        .find(item => item.uid === currentUser.uid && item.emoji === emoji);
+      try {
+        await updateDoc(doc(db, "messages", activeRoomId, "chats", messageId), {
+          reactions: existing ? arrayRemove(reaction) : arrayUnion(reaction)
+        });
+      } catch (err) {
+        console.error("Could not update message reaction:", err);
+        alert(`Could not update reaction: ${err.message}`);
+      }
+    }
+
+    document.getElementById("msg-action-pin").addEventListener("click", async () => {
+      if (!activeGroup || !selectedMessageData) return;
+      const group = activeGroup;
+      const currentlyPinned = group.pinnedMessage?.messageId === selectedMessageData.id;
+      const pinnedMessage = currentlyPinned ? null : {
+        messageId: selectedMessageData.id,
+        handle: selectedMessageData.handle || currentUserProfile.handle,
+        text: selectedMessageData.text || "Photo"
+      };
+      try {
+        await updateDoc(doc(db, "groups", group.id), { pinnedMessage });
+        activeGroup = { ...group, pinnedMessage };
+        renderGroupPinnedBanner();
+        document.getElementById("message-action-modal").classList.add("hidden");
+      } catch (err) {
+        console.error("Could not update pinned group message:", err);
+        alert(`Could not update pinned message: ${err.message}`);
+      }
     });
 
     // Reply to Message (text or image)
@@ -1808,6 +2297,250 @@
       openRoom(roomId, peer);
     }
 
+    document.getElementById("start-voice-call-btn").addEventListener("click", () => startCall("audio"));
+    document.getElementById("start-video-call-btn").addEventListener("click", () => startCall("video"));
+
+    function setCallStatus(message) {
+      document.getElementById("call-status").textContent = message;
+    }
+
+    function showIncomingCall(callId, callData) {
+      activeCall = {
+        id: callId,
+        direction: "incoming",
+        mode: callData.mode || "audio",
+        peerUid: callData.callerUid,
+        peerName: callData.callerName || callData.callerHandle || "Simpler Talk user"
+      };
+      document.getElementById("call-title").textContent = `${activeCall.mode === "video" ? "Video" : "Voice"} call from ${activeCall.peerName}`;
+      setCallStatus("Incoming call…");
+      document.getElementById("incoming-call-actions").classList.remove("hidden");
+      document.getElementById("toggle-call-camera-btn").classList.toggle("hidden", activeCall.mode !== "video");
+      document.getElementById("call-modal").classList.remove("hidden");
+    }
+
+    async function addPendingIceCandidates() {
+      if (!activeCallPeerConnection || !activeCallPeerConnection.remoteDescription) return;
+      const candidates = pendingCallIceCandidates;
+      pendingCallIceCandidates = [];
+      for (const candidate of candidates) {
+        await activeCallPeerConnection.addIceCandidate(candidate);
+      }
+    }
+
+    function listenForRemoteIceCandidates(callId, subcollectionName) {
+      activeCallCandidatesUnsubscribe = onSnapshot(
+        collection(db, "calls", callId, subcollectionName),
+        (snap) => {
+          snap.docChanges().forEach(change => {
+            if (change.type !== "added") return;
+            const candidateData = change.doc.data().candidate;
+            if (!candidateData || !activeCallPeerConnection) return;
+            const candidate = new RTCIceCandidate(candidateData);
+            if (activeCallPeerConnection.remoteDescription) {
+              activeCallPeerConnection.addIceCandidate(candidate).catch(err => {
+                console.error("Could not add a call ICE candidate:", err);
+                setCallStatus("Network setup failed. Check your connection.");
+              });
+            } else {
+              pendingCallIceCandidates.push(candidate);
+            }
+          });
+        },
+        (err) => {
+          console.error("Could not receive call network candidates:", err);
+          setCallStatus(`Call connection error: ${err.message}`);
+        }
+      );
+    }
+
+    function createCallPeerConnection() {
+      const connection = new RTCPeerConnection({
+        iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+      });
+      connection.onicecandidate = (event) => {
+        if (!event.candidate || !activeCall) return;
+        const collectionName = activeCall.direction === "outgoing" ? "callerCandidates" : "calleeCandidates";
+        addDoc(collection(db, "calls", activeCall.id, collectionName), {
+          candidate: event.candidate.toJSON()
+        }).catch(err => {
+          console.error("Could not send call network candidate:", err);
+          setCallStatus("Network setup failed. Check your connection.");
+        });
+      };
+      connection.ontrack = (event) => {
+        document.getElementById("remote-call-video").srcObject = event.streams[0];
+      };
+      connection.onconnectionstatechange = () => {
+        if (connection.connectionState === "connected") setCallStatus("Connected");
+        if (connection.connectionState === "failed") setCallStatus("Could not connect. Try again.");
+      };
+      return connection;
+    }
+
+    async function startCall(mode) {
+      if (!activePeer || activeGroup) return;
+      if (activeCall) {
+        alert("Finish your current call before starting another one.");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Calls need camera and microphone access on a secure connection (HTTPS or localhost).");
+        return;
+      }
+      const peer = activePeer;
+      const callRef = doc(collection(db, "calls"));
+      activeCall = {
+        id: callRef.id,
+        direction: "outgoing",
+        mode,
+        peerUid: peer.uid,
+        peerName: peer.displayName || peer.handle
+      };
+      document.getElementById("call-title").textContent = `${mode === "video" ? "Video" : "Voice"} call with ${activeCall.peerName}`;
+      setCallStatus("Requesting microphone and camera…");
+      document.getElementById("incoming-call-actions").classList.add("hidden");
+      document.getElementById("toggle-call-camera-btn").classList.toggle("hidden", mode !== "video");
+      document.getElementById("call-modal").classList.remove("hidden");
+
+      try {
+        activeCallLocalStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: mode === "video" ? { facingMode: "user" } : false
+        });
+        document.getElementById("local-call-video").srcObject = activeCallLocalStream;
+        activeCallPeerConnection = createCallPeerConnection();
+        activeCallLocalStream.getTracks().forEach(track => activeCallPeerConnection.addTrack(track, activeCallLocalStream));
+        listenForRemoteIceCandidates(callRef.id, "calleeCandidates");
+        const offer = await activeCallPeerConnection.createOffer();
+        await activeCallPeerConnection.setLocalDescription(offer);
+        await setDoc(callRef, {
+          callerUid: currentUser.uid,
+          callerName: currentUserProfile.displayName || currentUserProfile.handle,
+          callerHandle: currentUserProfile.handle,
+          calleeUid: peer.uid,
+          mode,
+          status: "ringing",
+          offer: { type: offer.type, sdp: offer.sdp },
+          createdAt: serverTimestamp()
+        });
+        setCallStatus(`Calling @${peer.handle}…`);
+        activeCallDocUnsubscribe = onSnapshot(callRef, async (snap) => {
+          if (!snap.exists() || !activeCallPeerConnection) return;
+          const call = snap.data();
+          if (call.status === "ended") {
+            cleanupActiveCall();
+            return;
+          }
+          if (call.answer && !activeCallPeerConnection.currentRemoteDescription) {
+            try {
+              await activeCallPeerConnection.setRemoteDescription(new RTCSessionDescription(call.answer));
+              await addPendingIceCandidates();
+              setCallStatus("Connecting…");
+            } catch (err) {
+              console.error("Could not apply the call answer:", err);
+              setCallStatus(`Could not connect: ${err.message}`);
+            }
+          }
+        }, (err) => {
+          console.error("Could not follow call status:", err);
+          setCallStatus(`Call error: ${err.message}`);
+        });
+      } catch (err) {
+        cleanupActiveCall();
+        alert(`Could not start the call: ${err.message}`);
+      }
+    }
+
+    document.getElementById("accept-call-btn").addEventListener("click", async () => {
+      if (!activeCall || activeCall.direction !== "incoming") return;
+      const call = activeCall;
+      document.getElementById("incoming-call-actions").classList.add("hidden");
+      setCallStatus("Requesting microphone and camera…");
+      try {
+        activeCallLocalStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: call.mode === "video" ? { facingMode: "user" } : false
+        });
+        document.getElementById("local-call-video").srcObject = activeCallLocalStream;
+        activeCallPeerConnection = createCallPeerConnection();
+        activeCallLocalStream.getTracks().forEach(track => activeCallPeerConnection.addTrack(track, activeCallLocalStream));
+        const callRef = doc(db, "calls", call.id);
+        const callSnap = await getDoc(callRef);
+        if (!callSnap.exists() || callSnap.data().status !== "ringing") {
+          throw new Error("This call is no longer available.");
+        }
+        await activeCallPeerConnection.setRemoteDescription(new RTCSessionDescription(callSnap.data().offer));
+        await addPendingIceCandidates();
+        listenForRemoteIceCandidates(call.id, "callerCandidates");
+        const answer = await activeCallPeerConnection.createAnswer();
+        await activeCallPeerConnection.setLocalDescription(answer);
+        await updateDoc(callRef, {
+          answer: { type: answer.type, sdp: answer.sdp },
+          status: "active"
+        });
+        activeCallDocUnsubscribe = onSnapshot(callRef, (snap) => {
+          if (!snap.exists() || snap.data().status === "ended") cleanupActiveCall();
+        }, (err) => {
+          console.error("Could not follow call status:", err);
+          setCallStatus(`Call error: ${err.message}`);
+        });
+        setCallStatus("Connecting…");
+      } catch (err) {
+        cleanupActiveCall();
+        alert(`Could not answer the call: ${err.message}`);
+      }
+    });
+
+    async function endCall() {
+      if (!activeCall) return;
+      const callRef = doc(db, "calls", activeCall.id);
+      try {
+        await updateDoc(callRef, { status: "ended" });
+      } catch (err) {
+        console.error("Could not signal call end:", err);
+        alert(`Could not end the call cleanly: ${err.message}`);
+      } finally {
+        cleanupActiveCall();
+      }
+    }
+
+    function cleanupActiveCall() {
+      if (activeCallDocUnsubscribe) activeCallDocUnsubscribe();
+      if (activeCallCandidatesUnsubscribe) activeCallCandidatesUnsubscribe();
+      if (activeCallPeerConnection) activeCallPeerConnection.close();
+      if (activeCallLocalStream) activeCallLocalStream.getTracks().forEach(track => track.stop());
+      activeCallDocUnsubscribe = null;
+      activeCallCandidatesUnsubscribe = null;
+      activeCallPeerConnection = null;
+      activeCallLocalStream = null;
+      activeCall = null;
+      pendingCallIceCandidates = [];
+      document.getElementById("local-call-video").srcObject = null;
+      document.getElementById("remote-call-video").srcObject = null;
+      document.getElementById("toggle-call-mic-btn").textContent = "Mute mic";
+      document.getElementById("toggle-call-camera-btn").textContent = "Turn camera off";
+      document.getElementById("call-modal").classList.add("hidden");
+      document.getElementById("incoming-call-actions").classList.add("hidden");
+    }
+
+    document.getElementById("reject-call-btn").addEventListener("click", endCall);
+    document.getElementById("hangup-call-btn").addEventListener("click", endCall);
+    document.getElementById("toggle-call-mic-btn").addEventListener("click", (event) => {
+      if (!activeCallLocalStream) return;
+      const track = activeCallLocalStream.getAudioTracks()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      event.currentTarget.textContent = track.enabled ? "Mute mic" : "Unmute mic";
+    });
+    document.getElementById("toggle-call-camera-btn").addEventListener("click", (event) => {
+      if (!activeCallLocalStream) return;
+      const track = activeCallLocalStream.getVideoTracks()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      event.currentTarget.textContent = track.enabled ? "Turn camera off" : "Turn camera on";
+    });
+
     document.getElementById("attach-image-btn").addEventListener("click", () => {
       document.getElementById("image-file-input").click();
     });
@@ -1880,16 +2613,25 @@
       if (betaPrefs.sounds) playTextPop();
 
       try {
+        const groupMentionPattern = activeGroup
+          ? new RegExp(`(^|\\s)[@#](?:${activeGroup.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|all)(?=$|\\s|[,.!?])`, "i")
+          : null;
+        const mentions = activeGroup && text && groupMentionPattern.test(text)
+          ? (activeGroup.members || [])
+          : [];
         await addDoc(collection(db, "messages", activeRoomId, "chats"), {
           uid: currentUser.uid,
           handle: currentUserProfile.handle,
           text,
           imageUrl: imageUrl || null,
           replyTo: replyPayload || null,
+          mentions,
           createdAt: serverTimestamp()
         });
       } catch (err) {
         console.error("Send error:", err);
+        input.value = text;
+        alert(`Could not send your message: ${err.message}`);
       }
     });
 
