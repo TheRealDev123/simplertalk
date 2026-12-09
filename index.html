@@ -80,9 +80,27 @@
     }
     .typing-dot:nth-child(1) { animation-delay: -0.32s; }
     .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    .page-enter { animation: pageEnter 220ms ease-out both; }
+    .menu-enter { transform-origin: top left; animation: menuEnter 160ms ease-out both; }
+    .post-enter { animation: postEnter 240ms ease-out both; }
     @keyframes typingBounce {
       0%, 80%, 100% { transform: scale(0); }
       40% { transform: scale(1); }
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes menuEnter {
+      from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes postEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -285,7 +303,8 @@
       </div>
 
       <!-- Filter Tabs -->
-      <div class="px-4 flex gap-2 border-b pb-2.5" style="border-color: var(--border-color);">
+      <div class="px-4 flex gap-2 border-b pb-2.5 overflow-x-auto whitespace-nowrap" style="border-color: var(--border-color);">
+        <button id="tab-texting" class="px-3 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Texting</button>
         <button id="tab-chats" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white">Chats</button>
         <button id="tab-friends" class="px-3 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Friends (<span id="friends-count">0</span>)</button>
         <button id="tab-smails" class="px-3 py-1.5 rounded-full text-xs font-medium" style="color: var(--text-secondary);">Smails</button>
@@ -434,9 +453,9 @@
       <div class="flex-1 overflow-y-auto p-4 sm:p-8">
         <form id="smail-form" class="max-w-2xl mx-auto space-y-4">
           <div class="p-4 rounded-2xl border" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
-            <p class="text-xs font-semibold uppercase tracking-wide opacity-70">Reply-to address</p>
-            <p id="smail-sender-email" class="mt-1 text-sm font-medium">Loading account email…</p>
-            <p class="mt-1 text-xs opacity-70">Smails are delivered by the configured verified sender. Replies go to your account email.</p>
+            <p class="text-xs font-semibold uppercase tracking-wide opacity-70">From</p>
+            <p id="smail-sender-identity" class="mt-1 text-sm font-semibold">Loading identity…</p>
+            <p class="mt-1 text-xs opacity-70">Replies go to your account email; it is not shown as the sender.</p>
           </div>
           <label class="block text-sm font-medium">To
             <select id="smail-recipient" required class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);">
@@ -454,6 +473,50 @@
             <button id="send-smail-btn" type="submit" class="px-6 py-3 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white text-sm font-semibold">Send Smail</button>
           </div>
         </form>
+      </div>
+    </main>
+
+    <main id="texting-pane" class="hidden flex-1 flex-col h-full min-w-0" style="background-color: var(--bg-main); color: var(--text-primary);">
+      <header class="h-16 px-4 border-b flex items-center gap-3 shrink-0" style="border-color: var(--border-color); background-color: var(--bg-main);">
+        <button id="texting-back-btn" type="button" class="md:hidden p-2 rounded-full hover:bg-black/5" aria-label="Back to sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div>
+          <h2 class="font-google font-bold text-lg">Texting</h2>
+          <p class="text-xs opacity-70">Your topics. Your people. Your feed.</p>
+        </div>
+      </header>
+      <div class="flex-1 overflow-y-auto" id="texting-feed-scroll">
+        <div class="max-w-2xl mx-auto p-4 sm:p-6 space-y-4">
+          <div class="relative" id="texting-search-wrap">
+            <label class="sr-only" for="texting-search">Search people and topics</label>
+            <input id="texting-search" type="search" autocomplete="off" placeholder="Search people or #topics" class="w-full px-4 py-3 rounded-2xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#0b57d0]/30" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);" />
+            <div id="texting-search-results" class="hidden absolute top-full left-0 right-0 mt-2 max-h-72 overflow-y-auto rounded-2xl border shadow-xl z-20 p-2" style="background-color: var(--bg-main); border-color: var(--border-color);"></div>
+          </div>
+          <form id="texting-post-form" class="rounded-3xl border p-4 sm:p-5 space-y-3" style="background-color: var(--bg-sidebar); border-color: var(--border-color);">
+            <div class="flex items-center gap-2">
+              <span id="texting-author-badge" class="w-9 h-9 rounded-full bg-[#0b57d0] text-white flex items-center justify-center text-xs font-bold">ST</span>
+              <div>
+                <p id="texting-author-name" class="text-sm font-semibold">Share a thought</p>
+                <p id="texting-author-handle" class="text-xs opacity-70">@simple</p>
+              </div>
+            </div>
+            <label class="sr-only" for="texting-post-input">Write a post</label>
+            <textarea id="texting-post-input" required maxlength="500" rows="3" placeholder="What's on your mind? Add #topics so people can find it." class="w-full resize-y rounded-2xl px-4 py-3 text-sm focus:outline-none" style="background-color: var(--bg-main); color: var(--text-primary);"></textarea>
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-xs opacity-60">Posts with hashtags help personalize recommendations.</p>
+              <button id="texting-post-submit" type="submit" class="shrink-0 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-white px-5 py-2.5 text-xs font-semibold">Post</button>
+            </div>
+            <p id="texting-post-status" class="hidden text-xs" role="status" aria-live="polite"></p>
+          </form>
+          <div class="flex items-center gap-2 border-b pb-3" style="border-color: var(--border-color);">
+            <button id="texting-for-you-btn" type="button" class="px-4 py-2 rounded-full bg-[#0b57d0] text-white text-xs font-semibold">For you</button>
+            <button id="texting-following-btn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold opacity-70">Following</button>
+            <span class="ml-auto text-[11px] opacity-60">Like and dislike posts to tune your feed</span>
+          </div>
+          <div id="texting-feed-status" class="hidden text-sm opacity-70 py-4" role="status"></div>
+          <div id="texting-posts" class="space-y-3"></div>
+        </div>
       </div>
     </main>
   </div>
@@ -526,8 +589,8 @@
   </div>
 
   <!-- ==================== 6. USER PROFILE MODAL ==================== -->
-  <div id="profile-modal" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
+  <div id="profile-modal" class="hidden fixed inset-0 z-[75] overflow-y-auto page-enter" style="background-color: var(--bg-main); color: var(--text-primary);">
+    <div class="min-h-full w-full max-w-3xl mx-auto px-5 py-5 sm:px-8 sm:py-8 flex flex-col">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-google text-lg font-bold" id="profile-modal-heading">Profile</h3>
         <button id="close-profile-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
@@ -558,12 +621,16 @@
       </div>
 
       <div id="profile-modal-actions" class="pt-2 flex gap-2"></div>
+      <section class="mt-7 border-t pt-5" style="border-color: var(--border-color);">
+        <h4 class="font-google text-base font-bold mb-3">Posts</h4>
+        <div id="profile-modal-posts" class="space-y-3"></div>
+      </section>
     </div>
   </div>
 
   <!-- ==================== 7. MESSAGE ACTION MODAL (Reply, Forward, Edit, Copy, Delete) ==================== -->
-  <div id="message-action-modal" class="hidden fixed inset-0 z-[80] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-xs rounded-3xl shadow-2xl p-4 space-y-1.5" style="background-color: var(--bg-main); color: var(--text-primary);">
+  <div id="message-action-modal" class="hidden fixed z-[80]">
+    <div class="w-72 max-w-[calc(100vw-24px)] rounded-2xl shadow-2xl p-3 space-y-1.5 border" style="background-color: var(--bg-main); color: var(--text-primary); border-color: var(--border-color);">
       <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color: var(--border-color);">
         <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Message Options</span>
         <button id="close-msg-action-btn" class="p-1 rounded-full hover:bg-black/10 text-xs font-bold">✕</button>
@@ -618,8 +685,8 @@
   </div>
 
   <!-- ==================== 9. ADD FRIEND (EXACT @SIMPLE SEARCH & MUTUAL FRIENDS ONLY) ==================== -->
-  <div id="add-friend-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[85vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
+  <div id="add-friend-modal" class="hidden fixed z-[90] page-enter">
+    <div class="w-full rounded-3xl shadow-2xl p-5 max-h-[85vh] flex flex-col border" style="background-color: var(--bg-main); color: var(--text-primary); border-color: var(--border-color);">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-google text-lg font-bold">Add Friends & Mutuals</h3>
         <button id="close-add-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
@@ -805,11 +872,22 @@
   <!-- ==================== FIREBASE & APP LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where, getDocs, addDoc, onSnapshot, orderBy, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where, getDocs, addDoc, onSnapshot, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-functions.js";
 
     const PROTECT_URL = "https://therealdev123.github.io/simplertalk/protect";
+    const APP_ROUTE_FOLDERS = new Set(["chats", "friends", "smails", "texting", "profile", "gallery", "chat", "group"]);
+
+    function getAppBasePath() {
+      if (window.location.protocol === "file:") return "";
+      const segments = window.location.pathname.split("/").filter(Boolean);
+      if (segments[segments.length - 1] === "index.html") segments.pop();
+      if (APP_ROUTE_FOLDERS.has(segments[segments.length - 1])) segments.pop();
+      return `/${segments.join("/")}${segments.length ? "/" : ""}`;
+    }
+
+    const APP_BASE_PATH = getAppBasePath();
 
     const firebaseConfig = {
       apiKey: "AIzaSyCarfOyuKjX25LwO3M3G0I909mr89FhTRA",
@@ -833,8 +911,17 @@
     // App State
     let currentUser = null;
     let currentUserProfile = null;
+    let isCompletingSignup = false;
+    let isApplyingRoute = false;
     let allUsers = [];
     let activeTab = "chats";
+    let textingPosts = [];
+    let unsubscribeTextingPosts = null;
+    let textingFeedMode = "for-you";
+    let textingTopicFilter = "";
+    let profileReturnRoute = "#/chats";
+    let galleryReturnRoute = "#/chats";
+    let activeProfileUid = null;
     let activeRoomId = null;
     let activePeer = null;
     let currentRoomMessages = [];
@@ -1012,16 +1099,20 @@
         authEmail = `${rawSimple}@simple.simplertalk.local`;
       }
 
+      let createdUser = null;
+      isCompletingSignup = true;
       try {
+        const cred = await createUserWithEmailAndPassword(auth, authEmail, password);
+        createdUser = cred.user;
+
         const q = query(collection(db, "users"), where("handle", "==", rawSimple));
         const existing = await getDocs(q);
         if (!existing.empty) {
-          authError.textContent = `@${rawSimple} is already taken. Choose another @simple.`;
-          authError.classList.remove("hidden");
-          return;
+          await deleteUser(cred.user);
+          createdUser = null;
+          throw new Error(`@${rawSimple} is already taken. Choose another @simple.`);
         }
 
-        const cred = await createUserWithEmailAndPassword(auth, authEmail, password);
         const profileData = {
           uid: cred.user.uid,
           displayName,
@@ -1036,10 +1127,22 @@
         };
 
         await setDoc(doc(db, "users", cred.user.uid), profileData);
+        isCompletingSignup = false;
         sessionStorage.removeItem("st_login_verified");
         redirectToProtectLogin();
       } catch (err) {
-        authError.textContent = err.message;
+        let cleanupError = "";
+        if (createdUser) {
+          try {
+            await deleteUser(createdUser);
+          } catch (removeError) {
+            console.error("Could not remove incomplete signup:", removeError);
+            cleanupError = " The incomplete account could not be removed; contact support before trying again.";
+            await signOut(auth);
+          }
+        }
+        isCompletingSignup = false;
+        authError.textContent = `${err.message}${cleanupError}`;
         authError.classList.remove("hidden");
       }
     });
@@ -1050,14 +1153,18 @@
         if (unsubscribeGroups) unsubscribeGroups();
         if (unsubscribeIncomingCalls) unsubscribeIncomingCalls();
         if (unsubscribeMessages) unsubscribeMessages();
+        if (unsubscribeTextingPosts) unsubscribeTextingPosts();
         cleanupActiveCall();
+        unsubscribeTextingPosts = null;
         groups = [];
         allUsers = [];
+        textingPosts = [];
         activeRoomId = null;
         activePeer = null;
         activeGroup = null;
         currentRoomMessages = [];
         document.getElementById("smails-pane").classList.add("hidden");
+        document.getElementById("texting-pane").classList.add("hidden");
         document.getElementById("sidebar").classList.remove("hidden");
         currentUser = null;
         currentUserProfile = null;
@@ -1067,6 +1174,7 @@
         return;
       }
 
+      if (isCompletingSignup) return;
       currentUser = user;
 
       if (sessionStorage.getItem("st_login_verified") !== "true") {
@@ -1149,6 +1257,7 @@
             renderGroupPinnedBanner();
           }
           renderSidebar();
+          applyCurrentRoute();
         },
         (err) => {
           console.error("Could not load groups:", err);
@@ -1205,7 +1314,266 @@
         renderSmailRecipients();
         renderRequestsModal();
         renderAddFriendModal(document.getElementById("directory-search-input").value);
+        renderTextingFeed();
+        applyCurrentRoute();
       });
+
+      document.getElementById("texting-author-badge").textContent = currentUserProfile.handle.slice(0, 2).toUpperCase();
+      document.getElementById("texting-author-name").textContent = currentUserProfile.displayName || currentUserProfile.handle;
+      document.getElementById("texting-author-handle").textContent = `@${currentUserProfile.handle}`;
+      if (unsubscribeTextingPosts) unsubscribeTextingPosts();
+      unsubscribeTextingPosts = onSnapshot(
+        query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(100)),
+        (snap) => {
+          textingPosts = snap.docs.map(post => ({ id: post.id, ...post.data() }));
+          document.getElementById("texting-feed-status").classList.add("hidden");
+          renderTextingFeed();
+          if (activeProfileUid) renderProfilePosts(activeProfileUid);
+        },
+        (err) => {
+          console.error("Could not load Texting posts:", err);
+          const status = document.getElementById("texting-feed-status");
+          status.textContent = `Could not load the Texting feed: ${err.message}`;
+          status.classList.remove("hidden");
+        }
+      );
+      applyCurrentRoute();
+    }
+
+    function readTopicPreferences() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(`st_texting_topics_${currentUser.uid}`) || '{"likes":{},"dislikes":{}}');
+        return {
+          likes: parsed && parsed.likes && typeof parsed.likes === "object" ? parsed.likes : {},
+          dislikes: parsed && parsed.dislikes && typeof parsed.dislikes === "object" ? parsed.dislikes : {}
+        };
+      } catch (err) {
+        console.warn("Could not read Texting topic preferences:", err);
+        return { likes: {}, dislikes: {} };
+      }
+    }
+
+    function changeTopicPreference(topics, type, amount) {
+      const prefs = readTopicPreferences();
+      topics.forEach(topic => {
+        const key = topic.toLowerCase();
+        prefs[type][key] = Math.max(0, (Number(prefs[type][key]) || 0) + amount);
+      });
+      localStorage.setItem(`st_texting_topics_${currentUser.uid}`, JSON.stringify(prefs));
+    }
+
+    function getPostTopics(post) {
+      return Array.isArray(post.topics)
+        ? post.topics.map(topic => String(topic).toLowerCase())
+        : [...String(post.text || "").matchAll(/#([a-zA-Z0-9_]+)/g)].map(match => match[1].toLowerCase());
+    }
+
+    function getPostTime(post) {
+      if (post.createdAt?.toMillis) return post.createdAt.toMillis();
+      if (post.createdAt?.seconds) return post.createdAt.seconds * 1000;
+      return 0;
+    }
+
+    function formatPostDate(post) {
+      const time = getPostTime(post);
+      if (!time) return "Just now";
+      return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(time));
+    }
+
+    function renderPostText(text) {
+      return escapeHtml(text).replace(/(^|[^\w])(#[a-zA-Z0-9_]+)/g, '$1<button type="button" data-post-topic="$2" class="text-[#0b57d0] dark:text-[#a8c7fa] font-semibold hover:underline">$2</button>');
+    }
+
+    function renderTextingFeed() {
+      const container = document.getElementById("texting-posts");
+      if (!container || !currentUser) return;
+      const prefs = readTopicPreferences();
+      const friendUids = currentUserProfile?.friends || [];
+      let posts = textingPosts.slice();
+
+      if (textingFeedMode === "following") posts = posts.filter(post => friendUids.includes(post.uid) || post.uid === currentUser.uid);
+      if (textingTopicFilter) {
+        const topic = textingTopicFilter.toLowerCase().replace(/^#/, "");
+        posts = posts.filter(post => getPostTopics(post).includes(topic));
+      }
+      if (textingFeedMode === "for-you" && !textingTopicFilter) {
+        posts.sort((a, b) => {
+          const score = post => {
+            const topics = getPostTopics(post);
+            const preference = topics.reduce((sum, topic) => sum + (Number(prefs.likes[topic]) || 0) - (Number(prefs.dislikes[topic]) || 0), 0);
+            const friendBoost = friendUids.includes(post.uid) ? 1 : 0;
+            const ageHours = Math.max(0, (Date.now() - getPostTime(post)) / 3600000);
+            return preference * 3 + friendBoost - Math.min(ageHours / 168, 1);
+          };
+          return score(b) - score(a) || getPostTime(b) - getPostTime(a);
+        });
+      }
+
+      document.getElementById("texting-for-you-btn").className = textingFeedMode === "for-you"
+        ? "px-4 py-2 rounded-full bg-[#0b57d0] text-white text-xs font-semibold"
+        : "px-4 py-2 rounded-full text-xs font-semibold opacity-70";
+      document.getElementById("texting-following-btn").className = textingFeedMode === "following"
+        ? "px-4 py-2 rounded-full bg-[#0b57d0] text-white text-xs font-semibold"
+        : "px-4 py-2 rounded-full text-xs font-semibold opacity-70";
+
+      if (!posts.length) {
+        container.innerHTML = `<p class="py-8 text-center text-sm opacity-65">${textingTopicFilter ? `No posts found for #${escapeHtml(textingTopicFilter.replace(/^#/, ""))}.` : textingFeedMode === "following" ? "No posts from your friends yet." : "No posts yet. Share the first thought with your community!"}</p>`;
+        return;
+      }
+
+      container.innerHTML = posts.map(post => {
+        const topics = getPostTopics(post);
+        const likes = Array.isArray(post.likes) ? post.likes : [];
+        const dislikes = Array.isArray(post.dislikes) ? post.dislikes : [];
+        const liked = likes.includes(currentUser.uid);
+        const disliked = dislikes.includes(currentUser.uid);
+        return `
+          <article class="post-enter rounded-3xl border p-4 sm:p-5" style="background-color: var(--bg-sidebar); border-color: var(--border-color);">
+            <header class="flex items-start gap-3">
+              <button type="button" data-post-profile="${escapeHtml(post.uid)}" class="w-10 h-10 shrink-0 rounded-full bg-[#0b57d0] text-white flex items-center justify-center text-xs font-bold">${escapeHtml((post.handle || "ST").slice(0, 2).toUpperCase())}</button>
+              <div class="min-w-0 flex-1">
+                <button type="button" data-post-profile="${escapeHtml(post.uid)}" class="font-semibold text-sm hover:underline">${escapeHtml(post.displayName || post.handle || "Simpler Talk user")}</button>
+                <p class="text-xs opacity-65">@${escapeHtml(post.handle || "simple")} · ${escapeHtml(formatPostDate(post))}</p>
+              </div>
+            </header>
+            <p class="selectable-text whitespace-pre-wrap break-words text-sm leading-relaxed mt-3">${renderPostText(post.text || "")}</p>
+            <footer class="flex items-center gap-2 mt-4">
+              <button type="button" data-post-reaction="like" data-post-id="${escapeHtml(post.id)}" aria-pressed="${liked}" class="px-3 py-1.5 rounded-full text-xs ${liked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">👍 ${likes.length}</button>
+              <button type="button" data-post-reaction="dislike" data-post-id="${escapeHtml(post.id)}" aria-pressed="${disliked}" class="px-3 py-1.5 rounded-full text-xs ${disliked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">👎 ${dislikes.length}</button>
+              ${topics.length ? `<span class="ml-auto text-[11px] opacity-60">${topics.length} topic${topics.length === 1 ? "" : "s"}</span>` : ""}
+            </footer>
+          </article>`;
+      }).join("");
+
+      container.querySelectorAll("[data-post-profile]").forEach(button => {
+        button.addEventListener("click", () => {
+          const user = button.dataset.postProfile === currentUser.uid
+            ? currentUserProfile
+            : allUsers.find(candidate => candidate.uid === button.dataset.postProfile);
+          if (user) openUserProfile(user);
+        });
+      });
+      container.querySelectorAll("[data-post-topic]").forEach(button => {
+        button.addEventListener("click", () => selectTextingTopic(button.dataset.postTopic));
+      });
+      container.querySelectorAll("[data-post-reaction]").forEach(button => {
+        button.addEventListener("click", () => reactToTextingPost(button.dataset.postId, button.dataset.postReaction));
+      });
+    }
+
+    async function reactToTextingPost(postId, reaction) {
+      const post = textingPosts.find(item => item.id === postId);
+      if (!post) return;
+      const topics = getPostTopics(post);
+      const previous = Array.isArray(post[reaction === "like" ? "likes" : "dislikes"]) ? post[reaction === "like" ? "likes" : "dislikes"] : [];
+      const isRemoving = previous.includes(currentUser.uid);
+      const change = isRemoving ? -1 : 1;
+      try {
+        const fields = reaction === "like"
+          ? { likes: isRemoving ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid), dislikes: arrayRemove(currentUser.uid) }
+          : { dislikes: isRemoving ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid), likes: arrayRemove(currentUser.uid) };
+        await updateDoc(doc(db, "posts", postId), fields);
+        changeTopicPreference(topics, reaction === "like" ? "likes" : "dislikes", change);
+        if (!isRemoving) changeTopicPreference(topics, reaction === "like" ? "dislikes" : "likes", -1);
+      } catch (err) {
+        console.error("Could not update Texting reaction:", err);
+        document.getElementById("texting-feed-status").textContent = `Could not save your reaction: ${err.message}`;
+        document.getElementById("texting-feed-status").classList.remove("hidden");
+      }
+    }
+
+    function selectTextingTopic(topic) {
+      textingTopicFilter = String(topic || "").replace(/^#/, "").toLowerCase();
+      document.getElementById("texting-search").value = textingTopicFilter ? `#${textingTopicFilter}` : "";
+      document.getElementById("texting-search-results").classList.add("hidden");
+      renderTextingFeed();
+      navigateToRoute(textingTopicFilter ? `#/texting?topic=${encodeURIComponent(textingTopicFilter)}` : "#/texting");
+    }
+
+    document.getElementById("texting-post-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const input = document.getElementById("texting-post-input");
+      const status = document.getElementById("texting-post-status");
+      const text = input.value.trim();
+      if (!text) return;
+      status.classList.add("hidden");
+      document.getElementById("texting-post-submit").disabled = true;
+      try {
+        const topics = [...new Set([...text.matchAll(/#([a-zA-Z0-9_]+)/g)].map(match => match[1].toLowerCase()))];
+        await addDoc(collection(db, "posts"), {
+          uid: currentUser.uid,
+          handle: currentUserProfile.handle,
+          displayName: currentUserProfile.displayName || currentUserProfile.handle,
+          text,
+          topics,
+          likes: [],
+          dislikes: [],
+          createdAt: serverTimestamp()
+        });
+        input.value = "";
+      } catch (err) {
+        console.error("Could not create Texting post:", err);
+        status.textContent = `Could not publish your post: ${err.message}`;
+        status.classList.remove("hidden");
+      } finally {
+        document.getElementById("texting-post-submit").disabled = false;
+      }
+    });
+
+    document.getElementById("texting-for-you-btn").addEventListener("click", () => {
+      textingFeedMode = "for-you";
+      renderTextingFeed();
+    });
+    document.getElementById("texting-following-btn").addEventListener("click", () => {
+      textingFeedMode = "following";
+      renderTextingFeed();
+    });
+    document.getElementById("texting-search").addEventListener("input", event => {
+      const value = event.target.value.trim();
+      const results = document.getElementById("texting-search-results");
+      if (value.startsWith("#")) {
+        const needle = value.slice(1).toLowerCase();
+        const topics = [...new Set(textingPosts.flatMap(getPostTopics))].filter(topic => topic.includes(needle)).slice(0, 8);
+        results.innerHTML = topics.map(topic => `<button type="button" data-search-topic="${escapeHtml(topic)}" class="w-full text-left px-3 py-2.5 rounded-xl text-sm hover:bg-black/5">#${escapeHtml(topic)}</button>`).join("");
+      } else if (value) {
+        const users = allUsers.filter(user => `${user.displayName || ""} ${user.handle || ""}`.toLowerCase().includes(value.toLowerCase())).slice(0, 8);
+        results.innerHTML = users.map(user => `<button type="button" data-search-profile="${escapeHtml(user.uid)}" class="w-full text-left px-3 py-2.5 rounded-xl text-sm hover:bg-black/5">${escapeHtml(user.displayName || user.handle)} <span class="opacity-60">@${escapeHtml(user.handle)}</span></button>`).join("");
+      } else {
+        results.innerHTML = "";
+      }
+      results.classList.toggle("hidden", !results.innerHTML);
+      results.querySelectorAll("[data-search-topic]").forEach(button => button.addEventListener("click", () => selectTextingTopic(button.dataset.searchTopic)));
+      results.querySelectorAll("[data-search-profile]").forEach(button => button.addEventListener("click", () => {
+        const user = allUsers.find(candidate => candidate.uid === button.dataset.searchProfile);
+        results.classList.add("hidden");
+        if (user) openUserProfile(user);
+      }));
+      if (value.startsWith("#")) {
+        textingTopicFilter = value.slice(1).toLowerCase();
+        renderTextingFeed();
+      } else {
+        textingTopicFilter = "";
+        renderTextingFeed();
+      }
+    });
+    document.getElementById("texting-search").addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.currentTarget.value.trim().startsWith("#")) {
+        event.preventDefault();
+        selectTextingTopic(event.currentTarget.value.trim());
+      }
+    });
+    document.addEventListener("click", event => {
+      const wrap = document.getElementById("texting-search-wrap");
+      if (!wrap.contains(event.target)) document.getElementById("texting-search-results").classList.add("hidden");
+    });
+
+    function renderProfilePosts(uid) {
+      const container = document.getElementById("profile-modal-posts");
+      const posts = textingPosts.filter(post => post.uid === uid).sort((a, b) => getPostTime(b) - getPostTime(a));
+      container.innerHTML = posts.length
+        ? posts.map(post => `<article class="rounded-2xl border p-4" style="background-color: var(--bg-sidebar); border-color: var(--border-color);"><p class="text-xs opacity-65 mb-2">${escapeHtml(formatPostDate(post))}</p><p class="selectable-text whitespace-pre-wrap break-words text-sm">${renderPostText(post.text || "")}</p></article>`).join("")
+        : `<p class="text-sm opacity-65 py-3">No posts yet.</p>`;
+      container.querySelectorAll("[data-post-topic]").forEach(button => button.addEventListener("click", () => selectTextingTopic(button.dataset.postTopic)));
     }
 
     function updateHeaderBadges() {
@@ -1225,9 +1593,16 @@
     }
 
     // ==================== PROFILES MODAL ====================
-    function openUserProfile(userObj) {
+    function openUserProfile(userObj, updateRoute = true) {
+      if (!userObj) return;
       const isMe = userObj.uid === currentUser.uid;
       const modal = document.getElementById("profile-modal");
+      if (updateRoute) {
+        const currentRoute = getCurrentRoute();
+        profileReturnRoute = currentRoute.startsWith("#/profile/") ? profileReturnRoute : currentRoute;
+        navigateToRoute(`#/profile/${encodeURIComponent(userObj.handle)}`);
+      }
+      activeProfileUid = userObj.uid;
       const heading = document.getElementById("profile-modal-heading");
       const avatar = document.getElementById("profile-modal-avatar");
       const nameEl = document.getElementById("profile-modal-name");
@@ -1259,7 +1634,7 @@
         document.getElementById("save-my-bio-btn").addEventListener("click", async () => {
           const newBio = bioInput.value.trim();
           await updateDoc(doc(db, "users", currentUser.uid), { bio: newBio });
-          modal.classList.add("hidden");
+          closeProfileModal();
         });
       } else {
         bioInput.classList.add("hidden");
@@ -1290,7 +1665,7 @@
             <button id="profile-msg-btn" type="button" class="flex-1 py-2.5 rounded-full bg-[#0b57d0] text-white text-xs font-semibold">Message</button>
           `;
           document.getElementById("profile-msg-btn").addEventListener("click", () => {
-            modal.classList.add("hidden");
+            closeProfileModal();
             startDirectChat(userObj);
           });
         } else if (incoming.includes(userObj.uid)) {
@@ -1299,7 +1674,7 @@
           `;
           document.getElementById("profile-accept-btn").addEventListener("click", async () => {
             await acceptFriendRequest(userObj.uid);
-            modal.classList.add("hidden");
+            closeProfileModal();
           });
         } else if (outgoing.includes(userObj.uid)) {
           actionsEl.innerHTML = `
@@ -1311,12 +1686,19 @@
           `;
           document.getElementById("profile-add-btn").addEventListener("click", async () => {
             await sendFriendRequest(userObj.uid);
-            modal.classList.add("hidden");
+            closeProfileModal();
           });
         }
       }
 
       modal.classList.remove("hidden");
+      renderProfilePosts(userObj.uid);
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profile-modal").classList.add("hidden");
+      activeProfileUid = null;
+      navigateToRoute(profileReturnRoute);
     }
 
     document.getElementById("open-my-profile-btn").addEventListener("click", () => openUserProfile(currentUserProfile));
@@ -1326,7 +1708,7 @@
       openUserProfile(currentUserProfile);
     });
     document.getElementById("close-profile-modal-btn").addEventListener("click", () => {
-      document.getElementById("profile-modal").classList.add("hidden");
+      closeProfileModal();
     });
 
     document.getElementById("chat-header-profile-btn").addEventListener("click", () => {
@@ -1367,15 +1749,36 @@
     }
 
     function openAddFriendModalDirectly() {
-      document.getElementById("add-friend-modal").classList.remove("hidden");
+      const panel = document.getElementById("add-friend-modal");
+      const trigger = document.getElementById("trigger-add-friend-bar");
+      const bounds = trigger.getBoundingClientRect();
+      const width = Math.min(380, window.innerWidth - 24);
+      const left = Math.max(12, Math.min(bounds.left, window.innerWidth - width - 12));
+      const spaceBelow = window.innerHeight - bounds.bottom - 12;
+      const openAbove = spaceBelow < 280 && bounds.top > spaceBelow;
+      panel.style.width = `${width}px`;
+      panel.style.left = `${left}px`;
+      panel.style.top = openAbove ? "auto" : `${Math.min(bounds.bottom + 8, window.innerHeight - 200)}px`;
+      panel.style.bottom = openAbove ? `${window.innerHeight - bounds.top + 8}px` : "auto";
+      panel.firstElementChild.style.maxHeight = `${Math.max(180, Math.min(window.innerHeight - 24, openAbove ? bounds.top - 24 : spaceBelow))}px`;
+      panel.classList.remove("hidden");
+      panel.classList.remove("page-enter");
+      void panel.offsetWidth;
+      panel.classList.add("page-enter");
+      trigger.setAttribute("aria-expanded", "true");
       document.getElementById("directory-search-input").value = "";
       renderAddFriendModal("");
       document.getElementById("directory-search-input").focus();
     }
 
+    function closeAddFriendPanel() {
+      document.getElementById("add-friend-modal").classList.add("hidden");
+      document.getElementById("trigger-add-friend-bar").setAttribute("aria-expanded", "false");
+    }
+
     document.getElementById("trigger-add-friend-bar").addEventListener("click", openAddFriendModalDirectly);
     document.getElementById("close-add-modal-btn").addEventListener("click", () => {
-      document.getElementById("add-friend-modal").classList.add("hidden");
+      closeAddFriendPanel();
     });
 
     document.getElementById("directory-search-input").addEventListener("input", (e) => {
@@ -1460,7 +1863,7 @@
         btn.addEventListener("click", () => {
           const peer = allUsers.find(u => u.uid === btn.dataset.viewProfileUid);
           if (peer) {
-            document.getElementById("add-friend-modal").classList.add("hidden");
+            closeAddFriendPanel();
             openUserProfile(peer);
           }
         });
@@ -1475,7 +1878,7 @@
         btn.addEventListener("click", () => {
           const peer = allUsers.find(u => u.uid === btn.dataset.dmUid);
           if (peer) {
-            document.getElementById("add-friend-modal").classList.add("hidden");
+            closeAddFriendPanel();
             startDirectChat(peer);
           }
         });
@@ -1536,10 +1939,11 @@
       });
     }
 
-    function setSidebarTab(tab) {
+    function setSidebarTab(tab, updateRoute = true) {
       activeTab = tab;
-      ["chats", "friends", "smails"].forEach(name => {
+      ["texting", "chats", "friends", "smails"].forEach(name => {
         const button = document.getElementById(`tab-${name}`);
+        if (!button) return;
         button.className = name === tab
           ? "px-3 py-1.5 rounded-full text-xs font-medium bg-[#0b57d0] text-white"
           : "px-3 py-1.5 rounded-full text-xs font-medium opacity-75";
@@ -1547,17 +1951,24 @@
 
       const chatPane = document.getElementById("chat-pane");
       const smailsPane = document.getElementById("smails-pane");
+      const textingPane = document.getElementById("texting-pane");
       const sidebar = document.getElementById("sidebar");
-      if (tab === "smails") {
+      smailsPane.classList.add("hidden");
+      smailsPane.classList.remove("flex");
+      textingPane.classList.add("hidden");
+      textingPane.classList.remove("flex");
+      chatPane.style.display = "";
+      sidebar.classList.remove("hidden");
+
+      if (tab === "smails" || tab === "texting") {
         chatPane.style.display = "none";
-        smailsPane.classList.remove("hidden");
-        smailsPane.classList.add("flex");
+        const pane = tab === "smails" ? smailsPane : textingPane;
+        pane.classList.remove("hidden");
+        pane.classList.add("flex");
         if (window.innerWidth < 768) sidebar.classList.add("hidden");
-        renderSmailRecipients();
+        if (tab === "smails") renderSmailRecipients();
+        else renderTextingFeed();
       } else {
-        smailsPane.classList.add("hidden");
-        smailsPane.classList.remove("flex");
-        chatPane.style.display = "";
         if (window.innerWidth < 768) {
           sidebar.classList.remove("hidden");
           chatPane.classList.add("hidden");
@@ -1565,12 +1976,133 @@
         }
         renderSidebar();
       }
+      if (updateRoute) navigateToRoute(`#/${tab}`);
     }
 
     document.getElementById("tab-chats").addEventListener("click", () => setSidebarTab("chats"));
     document.getElementById("tab-friends").addEventListener("click", () => setSidebarTab("friends"));
     document.getElementById("tab-smails").addEventListener("click", () => setSidebarTab("smails"));
+    document.getElementById("tab-texting").addEventListener("click", () => setSidebarTab("texting"));
     document.getElementById("smails-back-btn").addEventListener("click", () => setSidebarTab("chats"));
+    document.getElementById("texting-back-btn").addEventListener("click", () => setSidebarTab("chats"));
+
+    function getCurrentRoute() {
+      if (window.location.protocol === "file:" && window.location.hash.startsWith("#/")) {
+        return window.location.hash;
+      }
+      const relativePath = window.location.pathname.slice(APP_BASE_PATH.length).replace(/^\/+|\/+$/g, "");
+      const parts = relativePath ? relativePath.split("/") : [];
+      const params = new URLSearchParams(window.location.search);
+      if (!parts.length) return "#/chats";
+      if (parts[0] === "profile") {
+        const handle = params.get("handle");
+        return handle ? `#/profile/${encodeURIComponent(handle)}` : "#/profile";
+      }
+      if (parts[0] === "chat") {
+        const handle = params.get("handle");
+        return handle ? `#/chat/${encodeURIComponent(handle)}` : "#/chat";
+      }
+      if (parts[0] === "group") {
+        const id = params.get("id");
+        return id ? `#/group/${encodeURIComponent(id)}` : "#/group";
+      }
+      if (parts[0] === "texting" && params.has("topic")) {
+        return `#/texting?topic=${encodeURIComponent(params.get("topic"))}`;
+      }
+      return `#/${parts[0]}`;
+    }
+
+    function routeToUrl(route) {
+      const [path, queryString = ""] = route.slice(2).split("?", 2);
+      const parts = path.split("/").filter(Boolean);
+      const params = new URLSearchParams(queryString);
+      const routeName = parts[0] || "chats";
+      const folder = APP_ROUTE_FOLDERS.has(routeName) ? routeName : "chats";
+      if (routeName === "profile" && parts[1]) params.set("handle", decodeURIComponent(parts[1]));
+      if (routeName === "chat" && parts[1]) params.set("handle", decodeURIComponent(parts[1]));
+      if (routeName === "group" && parts[1]) params.set("id", decodeURIComponent(parts[1]));
+      const search = params.toString();
+      return `${APP_BASE_PATH}${folder}/${search ? `?${search}` : ""}`;
+    }
+
+    function navigateToRoute(route) {
+      if (window.location.protocol === "file:") {
+        if (window.location.hash !== route) window.location.hash = route;
+        return;
+      }
+      const target = routeToUrl(route);
+      if (`${window.location.pathname}${window.location.search}` !== target) {
+        window.history.pushState({}, document.title, target);
+      }
+    }
+
+    function applyCurrentRoute() {
+      if (!currentUser || isApplyingRoute) return;
+      const fullRoute = getCurrentRoute();
+      const [path, queryString = ""] = fullRoute.slice(1).split("?", 2);
+      const parts = path.split("/").filter(Boolean);
+      isApplyingRoute = true;
+      try {
+        const relativePath = window.location.pathname.slice(APP_BASE_PATH.length).replace(/^\/+|\/+$/g, "");
+        if (window.location.protocol !== "file:" && !relativePath) {
+          window.history.replaceState({}, document.title, `${APP_BASE_PATH}chats/`);
+          setSidebarTab("chats", false);
+          return;
+        }
+        if (parts[0] !== "gallery") document.getElementById("gallery-modal").classList.add("hidden");
+        if (parts[0] !== "profile") {
+          document.getElementById("profile-modal").classList.add("hidden");
+          activeProfileUid = null;
+        }
+        if (parts[0] === "profile" && parts[1]) {
+          const handle = decodeURIComponent(parts[1]).toLowerCase();
+          const user = handle === currentUserProfile?.handle
+            ? currentUserProfile
+            : allUsers.find(candidate => candidate.handle === handle);
+          if (user) {
+            openUserProfile(user, false);
+          }
+          return;
+        }
+        if (parts[0] === "chat" && parts[1]) {
+          const peer = allUsers.find(candidate => candidate.handle === decodeURIComponent(parts[1]).toLowerCase());
+          if (peer) {
+            setSidebarTab("chats", false);
+            startDirectChat(peer, false);
+          }
+          return;
+        }
+        if (parts[0] === "group" && parts[1]) {
+          const group = groups.find(candidate => candidate.id === parts[1]);
+          if (group) {
+            setSidebarTab("chats", false);
+            openRoom(group.roomId, null, group);
+          }
+          return;
+        }
+        if (parts[0] === "gallery") {
+          if (galleryPhotos.length) document.getElementById("gallery-modal").classList.remove("hidden");
+          else navigateToRoute("#/chats");
+          return;
+        }
+        if (parts[0] === "texting" || parts[0] === "smails" || parts[0] === "friends" || parts[0] === "chats") {
+          if (parts[0] === "texting") {
+            const params = new URLSearchParams(queryString);
+            textingTopicFilter = (params.get("topic") || "").replace(/^#/, "").toLowerCase();
+            document.getElementById("texting-search").value = textingTopicFilter ? `#${textingTopicFilter}` : "";
+          } else {
+            textingTopicFilter = "";
+          }
+          setSidebarTab(parts[0], false);
+          return;
+        }
+      } finally {
+        isApplyingRoute = false;
+      }
+    }
+
+    window.addEventListener("popstate", applyCurrentRoute);
+    if (window.location.protocol === "file:") window.addEventListener("hashchange", applyCurrentRoute);
 
     function renderSmailRecipients() {
       const select = document.getElementById("smail-recipient");
@@ -1581,8 +2113,8 @@
         `<option value="${escapeHtml(friend.uid)}">${escapeHtml(friend.displayName || friend.handle)} (@${escapeHtml(friend.handle)})</option>`
       ).join("")}`;
       if (friends.some(friend => friend.uid === selectedUid)) select.value = selectedUid;
-      document.getElementById("smail-sender-email").textContent =
-        currentUser?.email || "No email address is available on this sign-in.";
+      document.getElementById("smail-sender-identity").textContent =
+        currentUserProfile?.handle ? `@${currentUserProfile.handle}#Smails` : "No @simple identity is available.";
     }
 
     function setSmailStatus(message, isError = false) {
@@ -1616,7 +2148,12 @@
         document.getElementById("smail-body").value = "";
       } catch (err) {
         console.error("Could not send Smail:", err);
-        setSmailStatus(`Could not send Smail: ${err.message}`, true);
+        const detail = err.code === "functions/not-found"
+          ? "The Smails service has not been deployed yet."
+          : err.code === "functions/internal"
+            ? "The Smails service could not deliver it. Check the Resend API key and verified sender configuration."
+            : err.message;
+        setSmailStatus(`Could not send Smail: ${detail}`, true);
       } finally {
         sendButton.disabled = false;
         sendButton.textContent = "Send Smail";
@@ -1650,6 +2187,12 @@
       if (!menuWrap.contains(event.target)) {
         document.getElementById("sidebar-plus-menu").classList.add("hidden");
         document.getElementById("sidebar-plus-btn").setAttribute("aria-expanded", "false");
+      }
+      const searchPanel = document.getElementById("add-friend-modal");
+      const searchTrigger = document.getElementById("trigger-add-friend-bar");
+      if (!searchPanel.contains(event.target) && !searchTrigger.contains(event.target) &&
+          !event.target.closest("#menu-add-friend-btn")) {
+        closeAddFriendPanel();
       }
     });
     document.getElementById("close-create-group-btn").addEventListener("click", () => {
@@ -1781,7 +2324,10 @@
       list.querySelectorAll("[data-group-id]").forEach(btn => {
         btn.addEventListener("click", () => {
           const group = groups.find(item => item.id === btn.dataset.groupId);
-          if (group) openRoom(group.roomId, null, group);
+          if (group) {
+            navigateToRoute(`#/group/${encodeURIComponent(group.id)}`);
+            openRoom(group.roomId, null, group);
+          }
         });
       });
 
@@ -1803,11 +2349,13 @@
     // ==================== BUILT-IN WEBSITE GALLERY ====================
     function openGalleryWithPhotos(photos, startIdx = 0, titleLabel = "Simpler Talk Gallery") {
       if (!photos || photos.length === 0) return;
+      galleryReturnRoute = getCurrentRoute();
       galleryPhotos = photos;
       galleryIndex = Math.max(0, Math.min(startIdx, photos.length - 1));
       document.getElementById("gallery-title").textContent = titleLabel;
       document.getElementById("gallery-modal").classList.remove("hidden");
       renderGalleryViewer();
+      navigateToRoute("#/gallery");
     }
 
     function renderGalleryViewer() {
@@ -1837,6 +2385,7 @@
 
     document.getElementById("close-gallery-btn").addEventListener("click", () => {
       document.getElementById("gallery-modal").classList.add("hidden");
+      navigateToRoute(galleryReturnRoute);
     });
 
     document.getElementById("gallery-prev-btn").addEventListener("click", () => {
@@ -2042,13 +2591,14 @@
 
           el.addEventListener("contextmenu", (e) => {
             e.preventDefault();
-            openMessageActionModal(msgObj);
+            openMessageActionModal(msgObj, e.clientX, e.clientY);
           });
 
           let pressTimer = null;
-          el.addEventListener("touchstart", () => {
+          el.addEventListener("touchstart", (event) => {
+            const touch = event.touches[0];
             pressTimer = setTimeout(() => {
-              openMessageActionModal(msgObj);
+              openMessageActionModal(msgObj, touch.clientX, touch.clientY);
             }, 500);
           });
           el.addEventListener("touchend", () => {
@@ -2061,7 +2611,7 @@
       });
     }
 
-    function openMessageActionModal(msgObj) {
+    function openMessageActionModal(msgObj, anchorX, anchorY) {
       selectedMessageId = msgObj.id;
       selectedMessageData = msgObj;
 
@@ -2081,11 +2631,24 @@
       document.getElementById("msg-action-pin-label").textContent = pinned ? "Unpin for everyone" : "Pin for everyone";
       document.getElementById("message-reaction-picker").classList.add("hidden");
 
-      document.getElementById("message-action-modal").classList.remove("hidden");
+      const menu = document.getElementById("message-action-modal");
+      menu.classList.remove("hidden");
+      const rect = menu.firstElementChild.getBoundingClientRect();
+      const x = Number.isFinite(anchorX) ? anchorX : window.innerWidth / 2;
+      const y = Number.isFinite(anchorY) ? anchorY : window.innerHeight / 2;
+      menu.style.left = `${Math.max(12, Math.min(x, window.innerWidth - rect.width - 12))}px`;
+      menu.style.top = `${Math.max(12, Math.min(y, window.innerHeight - rect.height - 12))}px`;
+      menu.classList.remove("menu-enter");
+      void menu.offsetWidth;
+      menu.classList.add("menu-enter");
     }
 
     document.getElementById("close-msg-action-btn").addEventListener("click", () => {
       document.getElementById("message-action-modal").classList.add("hidden");
+    });
+    document.addEventListener("click", (event) => {
+      const menu = document.getElementById("message-action-modal");
+      if (!menu.contains(event.target)) menu.classList.add("hidden");
     });
 
     document.getElementById("msg-action-react").addEventListener("click", () => {
@@ -2292,9 +2855,10 @@
       }
     });
 
-    function startDirectChat(peer) {
+    function startDirectChat(peer, updateRoute = true) {
       const roomId = [currentUser.uid, peer.uid].sort().join("_");
       openRoom(roomId, peer);
+      if (updateRoute) navigateToRoute(`#/chat/${encodeURIComponent(peer.handle)}`);
     }
 
     document.getElementById("start-voice-call-btn").addEventListener("click", () => startCall("audio"));

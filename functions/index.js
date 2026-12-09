@@ -76,6 +76,10 @@ exports.sendSmail = onCall(
     if (!senderProfileSnapshot.exists) {
       throw new HttpsError("failed-precondition", "Your Simpler Talk profile is not ready.");
     }
+    const senderHandle = senderProfileSnapshot.get("handle");
+    if (typeof senderHandle !== "string" || !/^[a-z0-9_]{3,20}$/i.test(senderHandle)) {
+      throw new HttpsError("failed-precondition", "Your Simpler Talk @simple identity is not valid.");
+    }
 
     const friendUids = senderProfileSnapshot.get("friends") || [];
     if (!friendUids.includes(recipientUid)) {
@@ -103,12 +107,17 @@ exports.sendSmail = onCall(
       throw new HttpsError("failed-precondition", "Your friend has no email address on their account.");
     }
 
+    const fromAddress = resendFromEmail.value().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromAddress)) {
+      throw new HttpsError("failed-precondition", "Configure RESEND_FROM_EMAIL as a verified email address.");
+    }
     await consumeSmailRateLimit(request.auth.uid);
 
     const resend = new Resend(resendApiKey.value());
+    const senderLabel = JSON.stringify(`@${senderHandle}#Smails`);
     const escapedBody = escapeHtml(body).replace(/\r?\n/g, "<br>");
     const { error } = await resend.emails.send({
-      from: resendFromEmail.value(),
+      from: `${senderLabel} <${fromAddress}>`,
       to: [recipient.email],
       replyTo: sender.email,
       subject,
