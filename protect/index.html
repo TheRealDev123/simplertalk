@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Security Check - Simpler Talk</title>
+  <meta name="theme-color" content="#171827" />
+  <link rel="icon" type="image/svg+xml" href="../assets/simpler-talk-icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lf-vUEuAAAAAHjUFqkXhPbG6gUAbFOXqPrr09fc"></script>
   <style>
     body { font-family: 'Roboto', sans-serif; background-color: #f0f4f9; color: #1f1f1f; }
@@ -32,6 +34,50 @@
     @keyframes stroke {
       100% { stroke-dashoffset: 0; }
     }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #f5f3fb;
+      background-color: #171827;
+      background-image: radial-gradient(ellipse at 15% 5%, rgba(118,88,244,.28), transparent 34%), radial-gradient(ellipse at 100% 100%, rgba(200,243,110,.13), transparent 29%);
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.045em; }
+    body > div {
+      position: relative;
+      width: min(100%, 560px);
+      padding: 44px !important;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1) !important;
+      border-radius: 30px !important;
+      color: #f5f3fb;
+      background: rgba(31,32,50,.92) !important;
+      box-shadow: 0 36px 100px rgba(0,0,0,.38) !important;
+      backdrop-filter: blur(20px);
+    }
+    body > div::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(200,243,110,.14);
+      border-radius: 50%;
+      right: -132px;
+      top: -136px;
+      box-shadow: 0 0 0 24px rgba(200,243,110,.035), 0 0 0 48px rgba(200,243,110,.025);
+      pointer-events: none;
+    }
+    body > div > div:first-child { background: #c8f36e !important; color: #20251a !important; border-radius: 18px !important; box-shadow: 0 12px 30px rgba(200,243,110,.18) !important; }
+    body > div h1 { color: #f8f7ff !important; font-size: 30px !important; }
+    body > div > p { color: #aaa9bb !important; line-height: 1.7; }
+    #captcha-box { background: #27283a !important; border-color: rgba(255,255,255,.1) !important; border-radius: 17px !important; box-shadow: none !important; }
+    #captcha-label { color: #f0eff7 !important; }
+    #checkbox-trigger { background: #171827 !important; border-color: #77768c !important; }
+    #checkbox-trigger:hover { border-color: #c8f36e !important; }
+    #captcha-box > div:last-child { color: #a5a4b7 !important; }
+    #captcha-box > div:last-child svg { color: #b8a9ff !important; }
+    #continue-btn { min-height: 50px; border-radius: 15px !important; background: #c8f36e !important; color: #20251a !important; box-shadow: 0 12px 26px rgba(200,243,110,.17) !important; }
+    #continue-btn:enabled:hover { transform: translateY(-2px); }
+    #error-msg { color: #ff9d9d !important; }
+    @media (max-width: 520px) { body > div { padding: 30px 23px !important; border-radius: 24px !important; } body > div h1 { font-size: 26px !important; } }
   </style>
 </head>
 <body class="h-screen flex items-center justify-center p-4">
