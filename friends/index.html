@@ -5,10 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Simpler Talk</title>
-  <meta name="theme-color" content="#0b57d0" />
+  <meta name="theme-color" content="#171827" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/simpler-talk-icon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-app: #edf2f8;
@@ -23,15 +24,16 @@
       --surface-shadow: 0 18px 55px rgba(35, 52, 84, .08);
     }
     body.dark-mode {
-      --bg-app: #131314;
-      --bg-sidebar: #1e1f20;
-      --bg-main: #131314;
-      --text-primary: #e3e3e3;
-      --text-secondary: #c4c7c5;
-      --border-color: #333537;
-      --accent-color: #a8c7fa;
-      --accent-soft: #004a77;
-      --bubble-them: #282a2c;
+      --bg-app: #10131a;
+      --bg-sidebar: #171c26;
+      --bg-main: #121721;
+      --text-primary: #edf2ff;
+      --text-secondary: #a4afc3;
+      --border-color: #293244;
+      --accent-color: #9aafff;
+      --accent-soft: #252f4f;
+      --bubble-them: #202838;
+      --surface-shadow: 0 18px 55px rgba(0, 0, 0, .28);
     }
     body.oled-mode {
       --bg-app: #000000;
@@ -43,6 +45,7 @@
       --accent-color: #8ab4f8;
       --accent-soft: #003355;
       --bubble-them: #181818;
+      --surface-shadow: none;
     }
 
     body {
@@ -51,6 +54,9 @@
       color: var(--text-primary);
       transition: background-color 0.2s, color 0.2s;
       user-select: none;
+      background-image: radial-gradient(ellipse at 12% 0%, rgba(106, 139, 246, .10), transparent 38%), radial-gradient(ellipse at 100% 100%, rgba(111, 190, 205, .08), transparent 34%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     input, textarea, .selectable-text {
       user-select: text;
@@ -104,7 +110,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
-      /* Polished, shared visual language across every app route. */
+
+    /* Polished, shared visual language across every app route. */
     button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     button { transition: transform 160ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease; }
     button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
@@ -153,8 +160,216 @@
       #auth-screen > div { padding: 28px 22px; border-radius: 26px; }
       #message-form { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
     }
-  
-</style>
+
+    /* Afterglow: a fresh identity for the app, independent of the original Material styling. */
+    :root {
+      --bg-app: #eeede8;
+      --bg-sidebar: #171827;
+      --bg-main: #f8f7f3;
+      --text-primary: #202131;
+      --text-secondary: #777887;
+      --border-color: #e7e4dc;
+      --accent-color: #7658f4;
+      --accent-soft: #eeebff;
+      --bubble-them: #f0eee9;
+      --surface-shadow: 0 24px 72px rgba(28, 28, 44, .09);
+    }
+    body.dark-mode {
+      --bg-app: #10111a;
+      --bg-main: #171824;
+      --text-primary: #f4f2fb;
+      --text-secondary: #a9a8b8;
+      --border-color: #2a2b3a;
+      --accent-color: #a998ff;
+      --accent-soft: #29243f;
+      --bubble-them: #232431;
+      --surface-shadow: 0 24px 72px rgba(0, 0, 0, .3);
+    }
+    body.oled-mode {
+      --bg-app: #050508;
+      --bg-sidebar: #08080d;
+      --bg-main: #050508;
+      --text-primary: #f8f7ff;
+      --text-secondary: #a6a5b3;
+      --border-color: #24232d;
+      --accent-color: #b7a8ff;
+      --accent-soft: #211d32;
+      --bubble-them: #18171f;
+      --surface-shadow: none;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(ellipse at 2% 10%, rgba(118, 88, 244, .11), transparent 28%), radial-gradient(ellipse at 100% 100%, rgba(201, 241, 119, .10), transparent 26%);
+      letter-spacing: -.012em;
+    }
+    h1, h2, h3, h4, .font-google { font-family: 'Space Grotesk', 'DM Sans', sans-serif !important; letter-spacing: -.04em; }
+    #app-screen { gap: 18px; padding: 18px; background: transparent !important; }
+    #sidebar {
+      --bg-sidebar: #171827;
+      --bg-main: #1d1e30;
+      --text-primary: #f6f5fd;
+      --text-secondary: #a6a6bd;
+      --border-color: rgba(255, 255, 255, .09);
+      --accent-color: #c8f36e;
+      --accent-soft: rgba(200, 243, 110, .14);
+      --bubble-them: #242538;
+      flex: 0 0 330px;
+      width: 330px !important;
+      border: 1px solid rgba(255, 255, 255, .08) !important;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(18, 18, 32, .2);
+      color: var(--text-primary);
+    }
+    #sidebar > div:first-child { padding: 22px 20px 16px; }
+    #sidebar #my-avatar-badge { background: linear-gradient(145deg, #c8f36e, #91d74b) !important; color: #20251a !important; border-radius: 14px; box-shadow: 0 8px 24px rgba(200, 243, 110, .18); }
+    #sidebar #open-my-profile-btn span { color: var(--text-primary) !important; }
+    #sidebar button { -webkit-tap-highlight-color: transparent; }
+    #sidebar button:hover { filter: brightness(1.08); }
+    #sidebar button[class*="bg-[#0b57d0]"] { background: #c8f36e !important; color: #20251a !important; }
+    #sidebar button[class*="bg-[#0b57d0]/15"] { background: rgba(200, 243, 110, .13) !important; color: #e3f7bd !important; }
+    #sidebar #trigger-add-friend-bar { border: 1px solid rgba(255, 255, 255, .08); border-radius: 13px; }
+    #sidebar #incoming-requests-banner { background: rgba(200, 243, 110, .13); color: #e3f7bd; }
+    #sidebar [class*="border-b"] { border-color: rgba(255, 255, 255, .09) !important; }
+    #sidebar-list { padding: 10px 12px; }
+    #sidebar-list button[data-peer-uid], #sidebar-list button[data-group-id] { border-radius: 14px; padding: 11px 10px; }
+    #sidebar-list button[data-peer-uid]:hover, #sidebar-list button[data-group-id]:hover { background: rgba(255, 255, 255, .07) !important; }
+    #sidebar-list button[class*="bg-[#0b57d0]/15"] { background: rgba(200, 243, 110, .12) !important; }
+    #sidebar-list button [class*="rounded-full"][class*="bg-[#0b57d0]"] { background: #8068f7 !important; }
+    #sidebar-plus-btn { width: 50px; height: 50px; border-radius: 17px; }
+    #sidebar-plus-menu { background: #222337 !important; border-color: rgba(255,255,255,.1) !important; color: #f6f5fd; }
+    #sidebar-plus-menu button:hover { background: rgba(255,255,255,.08); }
+    #chat-pane, #smails-pane, #texting-pane {
+      background: var(--bg-main) !important;
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      box-shadow: var(--surface-shadow);
+      color: var(--text-primary);
+    }
+    #chat-pane > header, #smails-pane > header, #texting-pane > header {
+      height: 76px;
+      padding-left: 28px;
+      padding-right: 28px;
+      background: color-mix(in srgb, var(--bg-main) 91%, transparent) !important;
+      border-color: var(--border-color) !important;
+      backdrop-filter: blur(18px);
+    }
+    #messages-container {
+      padding: 28px clamp(18px, 5vw, 72px);
+      background-color: var(--bg-main);
+      background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent-soft) 75%, transparent), transparent 47%), radial-gradient(circle at 100% 65%, rgba(200, 243, 110, .06), transparent 30%);
+      scroll-behavior: smooth;
+    }
+    .bubble-me { background: linear-gradient(135deg, #785bf4, #6747e3) !important; color: #fff !important; border-radius: 20px 20px 5px 20px !important; box-shadow: 0 8px 22px rgba(103, 71, 227, .18); }
+    .bubble-them { background: var(--bubble-them) !important; border: 1px solid var(--border-color); border-radius: 20px 20px 20px 5px !important; }
+    #message-form { padding: 17px 22px 20px; background: var(--bg-main) !important; border-color: var(--border-color) !important; }
+    #message-input { min-height: 50px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bubble-them) !important; padding-left: 17px; }
+    #message-input:focus, #texting-pane input:focus, #texting-pane textarea:focus, #smails-pane input:focus, #smails-pane textarea:focus { border-color: var(--accent-color) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 15%, transparent); }
+    #message-form button[type="submit"] { width: 48px; height: 48px; border-radius: 16px; background: #c8f36e !important; color: #20251a !important; box-shadow: 0 8px 22px rgba(200, 243, 110, .22); }
+    #chat-gallery-btn, #view-peer-profile-btn { border-radius: 12px; padding: 9px 14px; background: var(--accent-soft) !important; color: var(--accent-color) !important; }
+    #smails-pane form, #texting-pane form { border-radius: 21px; }
+    #texting-pane .max-w-2xl { max-width: 720px; }
+    #texting-post-form { background: color-mix(in srgb, var(--bg-main) 72%, var(--accent-soft)) !important; box-shadow: 0 14px 34px rgba(32, 33, 49, .05); }
+    #texting-posts article { border-radius: 20px; box-shadow: 0 10px 28px rgba(32, 33, 49, .045); }
+    #auth-screen {
+      align-items: center;
+      padding: 32px;
+      background: #ecebf1 !important;
+      background-image: radial-gradient(ellipse at 10% 0%, rgba(118, 88, 244, .2), transparent 35%), radial-gradient(ellipse at 100% 100%, rgba(200, 243, 110, .15), transparent 30%) !important;
+    }
+    #auth-screen > div {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(240px, .82fr) minmax(320px, 1.18fr);
+      column-gap: clamp(30px, 6vw, 78px);
+      align-items: center;
+      width: min(100%, 940px);
+      max-width: 940px;
+      min-height: 600px;
+      padding: 56px clamp(32px, 6vw, 76px);
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 36px 100px rgba(34, 32, 57, .18);
+      overflow: hidden;
+      backdrop-filter: blur(22px);
+    }
+    #auth-screen > div::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto 0 0;
+      width: 39%;
+      background: radial-gradient(circle at 18% 16%, rgba(200,243,110,.22), transparent 25%), linear-gradient(155deg, #26243b, #171827 68%, #302754);
+    }
+    #auth-screen > div::after {
+      content: "SAY IT\A SIMPLER.";
+      white-space: pre;
+      position: absolute;
+      left: 34px;
+      bottom: 28px;
+      color: rgba(255,255,255,.16);
+      font: 700 clamp(24px, 3vw, 42px)/.95 'Space Grotesk', sans-serif;
+      letter-spacing: -.07em;
+      pointer-events: none;
+    }
+    #auth-screen > div > div:first-child {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      align-self: center;
+      align-items: flex-start;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding-right: 10px;
+      color: #f6f5fd;
+    }
+    #auth-screen > div > div:first-child > div { width: 58px; height: 58px; border-radius: 19px; background: #c8f36e !important; color: #20251a !important; box-shadow: 0 12px 28px rgba(200,243,110,.2); }
+    #auth-screen > div > div:first-child h1 { margin-top: 8px; color: #fff !important; font-size: clamp(28px, 3vw, 38px); }
+    #auth-screen > div > div:first-child p { max-width: 250px; color: #b5b4c8 !important; line-height: 1.65; }
+    #auth-error, #signin-view, #signup-view { grid-column: 2; position: relative; z-index: 1; }
+    #auth-error:not(.hidden) { grid-row: 1; }
+    #signin-view, #signup-view { width: 100%; }
+    #auth-screen button[type="submit"], #auth-screen #google-signin-btn, #auth-screen #github-signin-btn { min-height: 48px; border-radius: 14px; }
+    #auth-screen button[type="submit"] { background: #7658f4 !important; box-shadow: 0 10px 22px rgba(118,88,244,.2); }
+    #auth-screen #google-signin-btn, #auth-screen #github-signin-btn { border-color: #e4e2eb !important; background: #fff !important; color: #262638 !important; }
+    #auth-screen #signin-view > p { color: #6f7082 !important; }
+    #auth-screen input, #auth-screen select { min-height: 48px; border-radius: 13px; border-color: #e2e0e8 !important; background-color: #f8f7fb; }
+    #auth-screen input:focus { background: #fff; border-color: #7658f4 !important; }
+    #settings-modal, #requests-modal, #beta-warning-modal, #create-group-modal, #add-friend-modal, #profile-modal, #forward-modal { backdrop-filter: blur(12px); }
+    #settings-modal > div, #requests-modal > div, #beta-warning-modal > div, #create-group-modal > div, #add-friend-modal > div, #profile-modal > div, #forward-modal > div {
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      box-shadow: 0 32px 100px rgba(15, 15, 28, .26);
+    }
+    button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    button[class*="bg-[#0b57d0]"] { background-color: var(--accent-color) !important; color: #fff !important; }
+    button { transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease; }
+    button:not(:disabled):hover { transform: translateY(-1px); }
+    button:not(:disabled):active { transform: translateY(0) scale(.98); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent-color) 48%, transparent); outline-offset: 2px; }
+    ::selection { background: rgba(118, 88, 244, .25); }
+    ::-webkit-scrollbar-thumb { background: rgba(118, 88, 244, .25); }
+    @media (max-width: 767px) {
+      #app-screen { gap: 0; padding: 0; }
+      #sidebar { width: 100% !important; flex-basis: 100%; border-radius: 0; box-shadow: none; }
+      #chat-pane, #smails-pane, #texting-pane { border-radius: 0; border: 0; box-shadow: none; }
+      #chat-pane > header, #smails-pane > header, #texting-pane > header { height: 64px; padding-left: 14px; padding-right: 14px; }
+      #messages-container { padding: 18px 14px; }
+      #message-form { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+      #auth-screen { padding: 16px; }
+      #auth-screen > div { display: block; width: min(100%, 440px); max-width: 440px; min-height: 0; padding: 28px 23px; border-radius: 24px; }
+      #auth-screen > div::before { inset: 0 0 auto; width: 100%; height: 185px; }
+      #auth-screen > div::after { display: none; }
+      #auth-screen > div > div:first-child { min-height: 138px; margin: 0 0 24px; padding: 0; align-items: center; text-align: center; }
+      #auth-screen > div > div:first-child > div { width: 48px; height: 48px; margin-bottom: 10px; }
+      #auth-screen > div > div:first-child h1 { margin-top: 0; font-size: 27px; }
+      #auth-screen > div > div:first-child p { max-width: 290px; font-size: 12px; }
+      #auth-screen #auth-error, #auth-screen #signin-view, #auth-screen #signup-view { width: 100%; }
+    }
+  </style>
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
 
@@ -415,7 +630,7 @@
       </header>
 
       <div id="group-pinned-banner" class="hidden px-4 py-2 border-b flex items-center gap-2 text-xs" style="border-color: var(--border-color); background-color: var(--accent-soft); color: var(--text-primary);">
-        <span aria-hidden="true">📌</span>
+        <span aria-hidden="true">ðŸ“Œ</span>
         <span class="font-semibold shrink-0">Pinned</span>
         <span id="group-pinned-text" class="truncate flex-1"></span>
       </div>
@@ -454,7 +669,7 @@
             <p id="reply-preview-text" class="text-xs truncate opacity-80"></p>
           </div>
         </div>
-        <button id="cancel-reply-btn" type="button" class="p-1.5 rounded-full hover:bg-black/10 text-xs font-bold shrink-0">✕</button>
+        <button id="cancel-reply-btn" type="button" class="p-1.5 rounded-full hover:bg-black/10 text-xs font-bold shrink-0">âœ•</button>
       </div>
 
       <!-- Image Attachment Preview Strip -->
@@ -466,21 +681,21 @@
             <p class="text-[11px]" style="color: var(--text-secondary);">Compressed for instant messaging</p>
           </div>
         </div>
-        <button id="cancel-image-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-xs font-bold" style="color: var(--text-secondary);">✕</button>
+        <button id="cancel-image-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-xs font-bold" style="color: var(--text-secondary);">âœ•</button>
       </div>
 
       <!-- Quick Emoji Tray -->
       <div id="emoji-tray" class="hidden px-4 py-2 border-t flex items-center gap-2 overflow-x-auto" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">😂</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">❤️</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">🔥</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">👍</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">😭</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">🙌</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">🎉</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">👀</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">💯</button>
-        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">😎</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ˜‚</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">â¤ï¸</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ”¥</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ‘</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ˜­</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ™Œ</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸŽ‰</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ‘€</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ’¯</button>
+        <button type="button" class="emoji-pick text-xl hover:scale-125 transition">ðŸ˜Ž</button>
       </div>
 
       <!-- Real Texting Input Composer -->
@@ -513,7 +728,7 @@
         <form id="smail-form" class="max-w-2xl mx-auto space-y-4">
           <div class="p-4 rounded-2xl border" style="border-color: var(--border-color); background-color: var(--bg-sidebar);">
             <p class="text-xs font-semibold uppercase tracking-wide opacity-70">From</p>
-            <p id="smail-sender-identity" class="mt-1 text-sm font-semibold">Loading identity…</p>
+            <p id="smail-sender-identity" class="mt-1 text-sm font-semibold">Loading identityâ€¦</p>
             <p class="mt-1 text-xs opacity-70">Replies go to your account email; it is not shown as the sender.</p>
           </div>
           <label class="block text-sm font-medium">To
@@ -525,7 +740,7 @@
             <input id="smail-subject" type="text" required maxlength="160" placeholder="What's this Smail about?" class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);" />
           </label>
           <label class="block text-sm font-medium">Message
-            <textarea id="smail-body" required maxlength="10000" rows="10" placeholder="Write your email…" class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none resize-y" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);"></textarea>
+            <textarea id="smail-body" required maxlength="10000" rows="10" placeholder="Write your emailâ€¦" class="mt-1 w-full px-4 py-3 rounded-xl border text-sm focus:outline-none resize-y" style="background-color: var(--bubble-them); color: var(--text-primary); border-color: var(--border-color);"></textarea>
           </label>
           <p id="smail-status" class="hidden text-sm" role="status" aria-live="polite"></p>
           <div class="flex justify-end">
@@ -603,14 +818,14 @@
         <button id="gallery-forward-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#0b57d0] hover:bg-[#0842a0] text-xs font-semibold transition">
           Forward Photo
         </button>
-        <button id="close-gallery-btn" type="button" class="p-2 rounded-full hover:bg-white/10 text-sm font-bold">✕</button>
+        <button id="close-gallery-btn" type="button" class="p-2 rounded-full hover:bg-white/10 text-sm font-bold">âœ•</button>
       </div>
     </div>
 
     <!-- Main Viewer Stage -->
     <div class="flex-1 flex items-center justify-between px-3 sm:px-6 py-4 min-h-0 relative">
       <button id="gallery-prev-btn" type="button" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0">
-        ‹
+        â€¹
       </button>
 
       <div class="flex flex-col items-center justify-center max-h-full max-w-4xl mx-auto px-2">
@@ -622,7 +837,7 @@
       </div>
 
       <button id="gallery-next-btn" type="button" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition shrink-0">
-        ›
+        â€º
       </button>
     </div>
 
@@ -635,7 +850,7 @@
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[80vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-google text-lg font-bold">Forward to Friend</h3>
-        <button id="close-forward-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+        <button id="close-forward-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">âœ•</button>
       </div>
 
       <div class="p-3 rounded-2xl mb-4 flex items-center gap-3 border" style="border-color: var(--border-color); background-color: var(--bubble-them);">
@@ -652,7 +867,7 @@
     <div class="min-h-full w-full max-w-3xl mx-auto px-5 py-5 sm:px-8 sm:py-8 flex flex-col">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-google text-lg font-bold" id="profile-modal-heading">Profile</h3>
-        <button id="close-profile-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+        <button id="close-profile-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">âœ•</button>
       </div>
 
       <div class="flex flex-col items-center text-center pb-5 border-b" style="border-color: var(--border-color);">
@@ -692,24 +907,24 @@
     <div class="w-72 max-w-[calc(100vw-24px)] rounded-2xl shadow-2xl p-3 space-y-1.5 border" style="background-color: var(--bg-main); color: var(--text-primary); border-color: var(--border-color);">
       <div class="px-3 py-2 border-b flex items-center justify-between" style="border-color: var(--border-color);">
         <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Message Options</span>
-        <button id="close-msg-action-btn" class="p-1 rounded-full hover:bg-black/10 text-xs font-bold">✕</button>
+        <button id="close-msg-action-btn" class="p-1 rounded-full hover:bg-black/10 text-xs font-bold">âœ•</button>
       </div>
       <button id="msg-action-reply" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
         <svg class="w-4 h-4 text-[#0b57d0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
         Reply
       </button>
       <button id="msg-action-react" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
-        <span class="w-4 text-center">👍</span>
+        <span class="w-4 text-center">ðŸ‘</span>
         React
       </button>
       <div id="message-reaction-picker" class="hidden px-3 pb-2 flex items-center justify-between gap-1">
-        <button type="button" data-react-emoji="👍" aria-label="React with thumbs up" class="text-xl hover:scale-125 transition">👍</button>
-        <button type="button" data-react-emoji="❤️" aria-label="React with heart" class="text-xl hover:scale-125 transition">❤️</button>
-        <button type="button" data-react-emoji="😂" aria-label="React with laugh" class="text-xl hover:scale-125 transition">😂</button>
-        <button type="button" data-react-emoji="🎉" aria-label="React with celebration" class="text-xl hover:scale-125 transition">🎉</button>
+        <button type="button" data-react-emoji="ðŸ‘" aria-label="React with thumbs up" class="text-xl hover:scale-125 transition">ðŸ‘</button>
+        <button type="button" data-react-emoji="â¤ï¸" aria-label="React with heart" class="text-xl hover:scale-125 transition">â¤ï¸</button>
+        <button type="button" data-react-emoji="ðŸ˜‚" aria-label="React with laugh" class="text-xl hover:scale-125 transition">ðŸ˜‚</button>
+        <button type="button" data-react-emoji="ðŸŽ‰" aria-label="React with celebration" class="text-xl hover:scale-125 transition">ðŸŽ‰</button>
       </div>
       <button id="msg-action-pin" type="button" class="hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
-        <span class="w-4 text-center">📌</span>
+        <span class="w-4 text-center">ðŸ“Œ</span>
         <span id="msg-action-pin-label">Pin for everyone</span>
       </button>
       <button id="msg-action-forward" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 text-sm font-medium transition text-left">
@@ -748,7 +963,7 @@
     <div class="w-full rounded-3xl shadow-2xl p-5 max-h-[85vh] flex flex-col border" style="background-color: var(--bg-main); color: var(--text-primary); border-color: var(--border-color);">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-google text-lg font-bold">Add Friends & Mutuals</h3>
-        <button id="close-add-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+        <button id="close-add-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">âœ•</button>
       </div>
 
       <div class="relative mb-4">
@@ -777,7 +992,7 @@
           <h3 class="font-google text-lg font-bold">Create a group</h3>
           <p class="text-xs opacity-70 mt-1">Start a team or a group chat with friends.</p>
         </div>
-        <button id="close-create-group-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-sm" aria-label="Close">✕</button>
+        <button id="close-create-group-btn" type="button" class="p-2 rounded-full hover:bg-black/10 text-sm" aria-label="Close">âœ•</button>
       </div>
       <form id="create-group-form" class="flex flex-col min-h-0 gap-3">
         <label class="text-xs font-semibold">Group name
@@ -803,7 +1018,7 @@
       <div class="flex items-center justify-between mb-3">
         <div>
           <p id="call-title" class="font-google font-bold">Call</p>
-          <p id="call-status" class="text-sm text-white/70">Connecting…</p>
+          <p id="call-status" class="text-sm text-white/70">Connectingâ€¦</p>
         </div>
         <button id="hangup-call-btn" type="button" class="rounded-full bg-red-600 hover:bg-red-700 px-5 py-3 text-sm font-semibold">End call</button>
       </div>
@@ -827,7 +1042,7 @@
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[80vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-google text-lg font-bold">Friend Requests</h3>
-        <button id="close-requests-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+        <button id="close-requests-modal-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">âœ•</button>
       </div>
       <div id="requests-list" class="overflow-y-auto flex-1 divide-y" style="border-color: var(--border-color);"></div>
     </div>
@@ -838,7 +1053,7 @@
     <div class="w-full max-w-md rounded-3xl shadow-2xl p-6 max-h-[88vh] flex flex-col" style="background-color: var(--bg-main); color: var(--text-primary);">
       <div class="flex items-center justify-between mb-4 shrink-0">
         <h3 class="font-google text-xl font-bold">Settings</h3>
-        <button id="close-settings-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">✕</button>
+        <button id="close-settings-btn" class="p-2 rounded-full hover:bg-black/10 text-sm">âœ•</button>
       </div>
 
       <div class="overflow-y-auto flex-1 space-y-5 pr-1">
@@ -1492,13 +1707,13 @@
               <button type="button" data-post-profile="${escapeHtml(post.uid)}" class="w-10 h-10 shrink-0 rounded-full bg-[#0b57d0] text-white flex items-center justify-center text-xs font-bold">${escapeHtml((post.handle || "ST").slice(0, 2).toUpperCase())}</button>
               <div class="min-w-0 flex-1">
                 <button type="button" data-post-profile="${escapeHtml(post.uid)}" class="font-semibold text-sm hover:underline">${escapeHtml(post.displayName || post.handle || "Simpler Talk user")}</button>
-                <p class="text-xs opacity-65">@${escapeHtml(post.handle || "simple")} · ${escapeHtml(formatPostDate(post))}</p>
+                <p class="text-xs opacity-65">@${escapeHtml(post.handle || "simple")} Â· ${escapeHtml(formatPostDate(post))}</p>
               </div>
             </header>
             <p class="selectable-text whitespace-pre-wrap break-words text-sm leading-relaxed mt-3">${renderPostText(post.text || "")}</p>
             <footer class="flex items-center gap-2 mt-4">
-              <button type="button" data-post-reaction="like" data-post-id="${escapeHtml(post.id)}" aria-pressed="${liked}" class="px-3 py-1.5 rounded-full text-xs ${liked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">👍 ${likes.length}</button>
-              <button type="button" data-post-reaction="dislike" data-post-id="${escapeHtml(post.id)}" aria-pressed="${disliked}" class="px-3 py-1.5 rounded-full text-xs ${disliked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">👎 ${dislikes.length}</button>
+              <button type="button" data-post-reaction="like" data-post-id="${escapeHtml(post.id)}" aria-pressed="${liked}" class="px-3 py-1.5 rounded-full text-xs ${liked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">ðŸ‘ ${likes.length}</button>
+              <button type="button" data-post-reaction="dislike" data-post-id="${escapeHtml(post.id)}" aria-pressed="${disliked}" class="px-3 py-1.5 rounded-full text-xs ${disliked ? "bg-[#d3e3fd] text-[#041e49]" : "bg-black/5 dark:bg-white/10"} hover:opacity-80">ðŸ‘Ž ${dislikes.length}</button>
               ${topics.length ? `<span class="ml-auto text-[11px] opacity-60">${topics.length} topic${topics.length === 1 ? "" : "s"}</span>` : ""}
             </footer>
           </article>`;
@@ -1640,7 +1855,7 @@
       document.getElementById("my-profile-badge").textContent = `@${currentUserProfile.handle}`;
       document.getElementById("my-avatar-badge").textContent = currentUserProfile.handle.slice(0, 2).toUpperCase();
       document.getElementById("settings-display-name").textContent = currentUserProfile.displayName;
-      document.getElementById("settings-handle").textContent = `@${currentUserProfile.handle} • Permanent`;
+      document.getElementById("settings-handle").textContent = `@${currentUserProfile.handle} â€¢ Permanent`;
     }
 
     // ==================== MUTUAL FRIENDS HELPER ====================
@@ -1737,7 +1952,7 @@
           });
         } else if (outgoing.includes(userObj.uid)) {
           actionsEl.innerHTML = `
-            <div class="w-full py-2.5 rounded-full bg-black/10 text-center text-xs font-semibold opacity-75">Friend Request Sent ✓</div>
+            <div class="w-full py-2.5 rounded-full bg-black/10 text-center text-xs font-semibold opacity-75">Friend Request Sent âœ“</div>
           `;
         } else {
           actionsEl.innerHTML = `
@@ -1895,7 +2110,7 @@
       } else if (incoming.includes(u.uid)) {
         actionBtn = `<button data-accept-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-green-600 text-white">Accept</button>`;
       } else if (outgoing.includes(u.uid)) {
-        actionBtn = `<span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/10 opacity-75">Requested ✓</span>`;
+        actionBtn = `<span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/10 opacity-75">Requested âœ“</span>`;
       } else {
         actionBtn = `<button data-send-req-uid="${u.uid}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#d3e3fd] text-[#041e49] hover:bg-[#c2d7fa]">+ Add</button>`;
       }
@@ -2199,7 +2414,7 @@
       if (!recipientUid || !subject || !body) return;
 
       sendButton.disabled = true;
-      sendButton.textContent = "Sending…";
+      sendButton.textContent = "Sendingâ€¦";
       setSmailStatus("");
       try {
         await sendSmailRequest({ recipientUid, subject, body });
@@ -2285,7 +2500,7 @@
       const alias = document.getElementById("group-alias-input").value.trim().toLowerCase().replace(/^[@#]/, "");
       const selectedMembers = [...document.querySelectorAll('input[name="group-member"]:checked')].map(input => input.value);
       if (!/^[a-z0-9_-]{2,24}$/.test(alias)) {
-        error.textContent = "The group mention must be 2–24 letters, numbers, underscores, or hyphens.";
+        error.textContent = "The group mention must be 2â€“24 letters, numbers, underscores, or hyphens.";
         error.classList.remove("hidden");
         return;
       }
@@ -2355,7 +2570,7 @@
             <div class="w-11 h-11 rounded-2xl bg-[#d3e3fd] text-[#041e49] flex items-center justify-center font-bold text-lg">#</div>
             <div class="flex-1 min-w-0">
               <p class="font-semibold text-sm truncate">${escapeHtml(group.name)}</p>
-              <p class="text-xs opacity-70 truncate">@${escapeHtml(group.alias)} · ${(group.members || []).length} members</p>
+              <p class="text-xs opacity-70 truncate">@${escapeHtml(group.alias)} Â· ${(group.members || []).length} members</p>
             </div>
           </button>
         `).join("");
@@ -2425,7 +2640,7 @@
 
       document.getElementById("gallery-active-img").src = current.imageUrl;
       document.getElementById("gallery-caption").textContent = current.caption
-        ? `${current.caption} — from @${current.handle}`
+        ? `${current.caption} â€” from @${current.handle}`
         : `Sent by @${current.handle}`;
       document.getElementById("gallery-counter").textContent = `${galleryIndex + 1} of ${galleryPhotos.length}`;
 
@@ -2522,7 +2737,7 @@
 
       if (peer) {
         document.getElementById("chat-title").textContent = peer.displayName;
-        document.getElementById("chat-subtitle").textContent = `@${peer.handle} • Tap to view profile`;
+        document.getElementById("chat-subtitle").textContent = `@${peer.handle} â€¢ Tap to view profile`;
         document.getElementById("chat-avatar").textContent = peer.handle.slice(0, 2).toUpperCase();
         document.getElementById("chat-online-dot").classList.remove("hidden");
         document.getElementById("view-peer-profile-btn").classList.remove("hidden");
@@ -2531,7 +2746,7 @@
         document.getElementById("start-video-call-btn").classList.remove("hidden");
       } else if (group) {
         document.getElementById("chat-title").textContent = group.name;
-        document.getElementById("chat-subtitle").textContent = `@${group.alias} · ${(group.members || []).length} members · mention @${group.alias} or #${group.alias}`;
+        document.getElementById("chat-subtitle").textContent = `@${group.alias} Â· ${(group.members || []).length} members Â· mention @${group.alias} or #${group.alias}`;
         document.getElementById("chat-avatar").textContent = "#";
         document.getElementById("chat-online-dot").classList.add("hidden");
         document.getElementById("view-peer-profile-btn").classList.add("hidden");
@@ -2563,16 +2778,16 @@
           const isMe = m.uid === currentUser.uid;
           const timeStr = m.createdAt ? new Date(m.createdAt.toDate()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Sending...';
           const isLast = idx === currentRoomMessages.length - 1;
-          const rcsFooter = isMe && isLast && betaPrefs.rcs_status ? ` • Read` : '';
+          const rcsFooter = isMe && isLast && betaPrefs.rcs_status ? ` â€¢ Read` : '';
 
           const forwardedTag = m.forwardedFrom
-            ? `<div class="text-[10px] font-semibold opacity-80 mb-1 flex items-center gap-1">↪ Forwarded from @${escapeHtml(m.forwardedFrom)}</div>`
+            ? `<div class="text-[10px] font-semibold opacity-80 mb-1 flex items-center gap-1">â†ª Forwarded from @${escapeHtml(m.forwardedFrom)}</div>`
             : '';
 
           const replyQuoteHtml = m.replyTo
             ? `<div class="mb-1.5 px-2.5 py-1.5 rounded-xl text-xs border-l-2 ${isMe ? 'bg-white/15 border-white' : 'bg-black/5 dark:bg-white/10 border-[#0b57d0]'}">
                  <p class="font-bold text-[10px] opacity-90">@${escapeHtml(m.replyTo.handle || 'user')}</p>
-                 <p class="truncate opacity-85">${escapeHtml(m.replyTo.text || (m.replyTo.imageUrl ? '📷 Photo' : ''))}</p>
+                 <p class="truncate opacity-85">${escapeHtml(m.replyTo.text || (m.replyTo.imageUrl ? 'ðŸ“· Photo' : ''))}</p>
                </div>`
             : '';
 
@@ -2775,7 +2990,7 @@
       const bar = document.getElementById("reply-preview-bar");
       const thumb = document.getElementById("reply-preview-thumb");
       document.getElementById("reply-preview-author").textContent = `Replying to @${replyingToMessage.handle}`;
-      document.getElementById("reply-preview-text").textContent = replyingToMessage.text || (replyingToMessage.imageUrl ? "📷 Photo" : "");
+      document.getElementById("reply-preview-text").textContent = replyingToMessage.text || (replyingToMessage.imageUrl ? "ðŸ“· Photo" : "");
 
       if (replyingToMessage.imageUrl) {
         thumb.src = replyingToMessage.imageUrl;
@@ -2938,7 +3153,7 @@
         peerName: callData.callerName || callData.callerHandle || "Simpler Talk user"
       };
       document.getElementById("call-title").textContent = `${activeCall.mode === "video" ? "Video" : "Voice"} call from ${activeCall.peerName}`;
-      setCallStatus("Incoming call…");
+      setCallStatus("Incoming callâ€¦");
       document.getElementById("incoming-call-actions").classList.remove("hidden");
       document.getElementById("toggle-call-camera-btn").classList.toggle("hidden", activeCall.mode !== "video");
       document.getElementById("call-modal").classList.remove("hidden");
@@ -3023,7 +3238,7 @@
         peerName: peer.displayName || peer.handle
       };
       document.getElementById("call-title").textContent = `${mode === "video" ? "Video" : "Voice"} call with ${activeCall.peerName}`;
-      setCallStatus("Requesting microphone and camera…");
+      setCallStatus("Requesting microphone and cameraâ€¦");
       document.getElementById("incoming-call-actions").classList.add("hidden");
       document.getElementById("toggle-call-camera-btn").classList.toggle("hidden", mode !== "video");
       document.getElementById("call-modal").classList.remove("hidden");
@@ -3049,7 +3264,7 @@
           offer: { type: offer.type, sdp: offer.sdp },
           createdAt: serverTimestamp()
         });
-        setCallStatus(`Calling @${peer.handle}…`);
+        setCallStatus(`Calling @${peer.handle}â€¦`);
         activeCallDocUnsubscribe = onSnapshot(callRef, async (snap) => {
           if (!snap.exists() || !activeCallPeerConnection) return;
           const call = snap.data();
@@ -3061,7 +3276,7 @@
             try {
               await activeCallPeerConnection.setRemoteDescription(new RTCSessionDescription(call.answer));
               await addPendingIceCandidates();
-              setCallStatus("Connecting…");
+              setCallStatus("Connectingâ€¦");
             } catch (err) {
               console.error("Could not apply the call answer:", err);
               setCallStatus(`Could not connect: ${err.message}`);
@@ -3081,7 +3296,7 @@
       if (!activeCall || activeCall.direction !== "incoming") return;
       const call = activeCall;
       document.getElementById("incoming-call-actions").classList.add("hidden");
-      setCallStatus("Requesting microphone and camera…");
+      setCallStatus("Requesting microphone and cameraâ€¦");
       try {
         activeCallLocalStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
@@ -3110,7 +3325,7 @@
           console.error("Could not follow call status:", err);
           setCallStatus(`Call error: ${err.message}`);
         });
-        setCallStatus("Connecting…");
+        setCallStatus("Connectingâ€¦");
       } catch (err) {
         cleanupActiveCall();
         alert(`Could not answer the call: ${err.message}`);
@@ -3284,7 +3499,7 @@
         }
         deferredInstallPrompt = null;
       } else {
-        helpText.innerHTML = "To install on iPhone/Android or Chrome: tap your browser's <strong>Share</strong> or <strong>Menu (⋮)</strong> button and choose <strong>Add to Home Screen / Install App</strong>.";
+        helpText.innerHTML = "To install on iPhone/Android or Chrome: tap your browser's <strong>Share</strong> or <strong>Menu (â‹®)</strong> button and choose <strong>Add to Home Screen / Install App</strong>.";
         helpText.classList.remove("hidden");
       }
     });
@@ -3387,3 +3602,4 @@
   </script>
 </body>
 </html>
+
